@@ -251,7 +251,7 @@ export function parseConfirmationToPlanItem(
   }
 
   const refMatch = /\b(?:confirmation|conf|ref|booking|pnr|locator)\s*(?:#|:|no\.?|number)?\s*([A-Z0-9-]{4,18})\b/i.exec(clean);
-  const placeMatch = /\b(?:at|@)\s+([A-Z][^,\n.;]{2,50})/.exec(clean);
+  const placeMatch = /\b(?:at|@)\s+([A-Z0-9][^,\n.;]{2,50})/.exec(clean);
   const firstLine = clean.split('\n').map(l => l.trim()).find(Boolean) ?? clean;
   const title = firstLine.slice(0, 80);
   const place = placeMatch ? placeMatch[1].trim() : '';
