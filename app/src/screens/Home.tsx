@@ -4,7 +4,8 @@ import { Modal, Pressable, ScrollView, Text, TextInput, View, useWindowDimension
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSQLiteContext } from 'expo-sqlite';
 import { parseBackup } from '../backup';
-import { importBackup, listTrips, type Trip } from '../data';
+import { buildConciergeProposal, conciergePrompts } from '../concierge';
+import { addPlan, createPlannedTrip, importBackup, listTrips, type Trip } from '../data';
 import { photoForPlaceText } from '../places';
 import { dateLabel } from '../validation';
 import { AppHeader } from '../components/AppHeader';
@@ -74,13 +75,82 @@ export default function Home() {
     }
   }
 
+  async function openSignatureThailandTrip() {
+    if (pasteBusy) return;
+    const existing = trips.find(t => t.destination.toLowerCase().includes('thailand'));
+    if (existing) {
+      router.push({ pathname: '/', params: { section: 'Itinerary', trip: String(existing.id) } });
+      return;
+    }
+    setPasteBusy(true);
+    try {
+      const proposal = buildConciergeProposal(conciergePrompts[0]);
+      const id = await createPlannedTrip(
+        db,
+        { title: proposal.title, destination: proposal.destination, start_date: proposal.start_date, end_date: proposal.end_date, currency: proposal.currency, budget_cents: proposal.budget_cents },
+        proposal.planning,
+      );
+      for (const stop of proposal.stops) {
+        await addPlan(db, { trip_id: id, day: stop.day, time: stop.time, kind: stop.kind, title: stop.title, place: stop.place, note: stop.note, duration_minutes: stop.duration_minutes, completed: false });
+      }
+      const refreshed = await listTrips(db);
+      setTrips(refreshed);
+      router.push({ pathname: '/', params: { section: 'Itinerary', trip: String(id) } });
+    } catch (error) {
+      setImportNotice(error instanceof Error ? error.message : 'Could not load sample Thailand itinerary.');
+    } finally {
+      setPasteBusy(false);
+    }
+  }
+
   return <SafeAreaView style={{ flex: 1, backgroundColor: c.bg }}><AppHeader /><ScrollView role="main" contentContainerStyle={{ width: '100%', maxWidth: 1160, padding: wide ? 36 : 22, alignSelf: 'center', paddingBottom: 50 }}>
-    <View style={{ flexDirection: wide ? 'row' : 'column', alignItems: 'center', gap: 40, paddingVertical: wide ? 58 : 26 }}>
-      <View style={{ flex: 1, gap: 22, width: '100%' }}><Text style={{ color: c.primary, fontSize: 13, fontWeight: '700', letterSpacing: 2 }}>THE WORLD, YOUR WAY.</Text><Text accessibilityRole="header" style={{ fontSize: wide ? 65 : 43, lineHeight: wide ? 74 : 51, fontWeight: '800', color: c.text, letterSpacing: -2 }}>Travel more.{'\n'}Stress less.{'\n'}<Text style={{ color: c.primary }}>Stay on budget.</Text></Text><Text style={{ color: c.muted, fontSize: 18, lineHeight: 28, maxWidth: 470 }}>A little structure. A clearer budget. Build a trip that feels right for you, with every day in one place.</Text><View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}><Button label="Plan My Trip  →" onPress={() => router.push('/create-trip')} /><Button label="AI Concierge & Book Call" secondary onPress={() => router.push('/concierge')} /><Button label="Explore Destinations" secondary onPress={() => router.push('/explore')} /></View><Text style={{ color: c.muted, fontSize: 13 }}>Start without an account. Save your plans on this device.</Text></View>
-      <View accessibilityRole="image" accessibilityLabel="Illustrated sample trip plan: three days for two travelers. This is an example, not live prices." style={{ flex: 1, width: '100%', backgroundColor: c.soft, borderRadius: 30, padding: wide ? 30 : 22, minHeight: 410 }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 28 }}><Text style={{ color: c.primary, fontWeight: '700', fontSize: 12, letterSpacing: 2 }}>YOUR NEXT CHAPTER</Text><Text style={{ color: c.primary, fontSize: 24 }}>↗</Text></View>
-        <View style={{ backgroundColor: c.card, borderRadius: 20, padding: 24, gap: 14, transform: [{ rotate: '-2deg' }] }}><Text style={{ color: c.muted, fontSize: 12, letterSpacing: 1 }}>SAMPLE TRIP · YOUR NUMBERS, YOUR PLAN</Text><Text style={{ color: c.text, fontSize: 27, fontWeight: '700' }}>A long weekend away</Text><Text style={{ color: c.muted, fontSize: 14 }}>3 days · 2 travelers · a slower pace</Text><View style={{ height: 1, backgroundColor: c.border }} />{[['01', 'Arrive & settle in', 'Leave a little room to explore.'], ['02', 'Find your kind of adventure', 'Choose what matters to you.'], ['03', 'One more coffee. Then home.', 'Keep the last day simple.']].map(([n, title, detail]) => <View key={n} style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}><View style={{ backgroundColor: c.soft, borderRadius: 20, width: 40, height: 40, justifyContent: 'center', alignItems: 'center' }}><Text style={{ color: c.primary, fontWeight: '700' }}>{n}</Text></View><View style={{ flex: 1 }}><Text style={{ color: c.text, fontSize: 14, fontWeight: '600' }}>{title}</Text><Text style={{ color: c.muted, fontSize: 12, marginTop: 4 }}>{detail}</Text></View></View>)}</View>
-        <View style={{ backgroundColor: c.primary, borderRadius: 14, padding: 18, marginTop: 20 }}><Text style={{ color: c.onPrimary, fontWeight: '700', fontSize: 16 }}>Know the cost before you go.</Text><Text style={{ color: c.onPrimary, fontSize: 13, marginTop: 6 }}>Clear estimates. Visible unknowns. No invented quotes.</Text></View>
+    <View style={{ flexDirection: wide ? 'row' : 'column', alignItems: 'center', gap: 40, paddingVertical: wide ? 44 : 22 }}>
+      <View style={{ flex: 1, gap: 20, width: '100%' }}>
+        <Text style={{ color: c.primary, fontSize: 12, fontWeight: '700', letterSpacing: 2 }}>CURATED PERSONALLY · ANDY EISENMANN · CERTIFIED FORA PARTNER</Text>
+        <Text accessibilityRole="header" style={{ fontSize: wide ? 58 : 40, lineHeight: wide ? 66 : 47, fontWeight: '800', color: c.text, letterSpacing: -1.6 }}>Travel conducted{'\n'}around you.{'\n'}<Text style={{ color: c.primary }}>Curated Personally.</Text></Text>
+        <Text style={{ color: c.muted, fontSize: 17, lineHeight: 27, maxWidth: 500 }}>Your Tern & Fora style traveler portal: day-by-day itineraries, Fora partner hotel perks, confirmation vault, 4-way group voting, and offline multi-currency budget — stored privately on your device.</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+          <Button label={pasteBusy ? 'Loading...' : 'Open Thailand 2027 Itinerary →'} onPress={() => { void openSignatureThailandTrip(); }} />
+          <Button label="Paste & Go (Import Trip)" secondary onPress={() => { setPasteError(''); setPasteOpen(true); }} />
+          <Button label="+ Plan Custom Trip" secondary onPress={() => router.push('/create-trip')} />
+          <Button label="Advisor Chat & Book Call" secondary onPress={() => router.push('/concierge')} />
+        </View>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {[['01 · Bespoke', 'Private 1-on-1 journeys'], ['02 · Groups', '8–14 traveler circles & retreats'], ['03 · Collections', 'Hosted departures by Andy']].map(([tag, sub]) => (
+            <Pressable key={tag} accessibilityRole="button" onPress={() => router.push('/explore')} style={{ backgroundColor: c.card, borderWidth: 1, borderColor: c.border, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 8 }}>
+              <Text style={{ color: c.primary, fontSize: 12, fontWeight: '700' }}>{tag}</Text>
+              <Text style={{ color: c.muted, fontSize: 11 }}>{sub}</Text>
+            </Pressable>
+          ))}
+        </View>
+      </View>
+      <View accessibilityRole="image" accessibilityLabel="Signature Thailand 2027 itinerary preview with Fora partner perks and offline confirmation vault." style={{ flex: 1, width: '100%', backgroundColor: c.soft, borderRadius: 30, padding: wide ? 28 : 20, minHeight: 410 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 18 }}><Text style={{ color: c.primary, fontWeight: '700', fontSize: 12, letterSpacing: 1.8 }}>TRAVELER COMPANION · OFFLINE VAULT</Text><Text style={{ color: c.primary, fontSize: 12, fontWeight: '700' }}>CST 2174880-50</Text></View>
+        <View style={{ backgroundColor: c.card, borderRadius: 20, padding: 22, gap: 12, borderWidth: 1, borderColor: c.border }}>
+          <Text style={{ color: c.primary, fontSize: 11, fontWeight: '700', letterSpacing: 1.2 }}>SIGNATURE COLLECTION · 14 DAYS · 5 STOPS</Text>
+          <Text style={{ color: c.text, fontSize: 25, fontWeight: '700' }}>From Wisconsin to Thailand</Text>
+          <Text style={{ color: c.muted, fontSize: 13 }}>Bangkok · Kanchanaburi · Chiang Mai · Koh Lanta · Koh Yao Noi</Text>
+          <View style={{ height: 1, backgroundColor: c.border }} />
+          {[
+            ['Day 1', 'Bangkok · Grand Palace & Chao Phraya', 'Stop I · 3 Nights · Temple & river piers'],
+            ['Day 6', 'Chiang Mai · Wat Phra Singh & 137 Pillars', 'Stop III · 4 Nights · Ethical sanctuary & Lanna craft'],
+            ['Day 12', 'Koh Yao Noi · Longtail & Phang Nga Karsts', 'Stop V · Andaman islands & limestone karsts'],
+          ].map(([n, title, detail]) => (
+            <View key={n} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+              <View style={{ backgroundColor: c.soft, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 6, justifyContent: 'center', alignItems: 'center' }}>
+                <Text style={{ color: c.primary, fontWeight: '700', fontSize: 12 }}>{n}</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ color: c.text, fontSize: 14, fontWeight: '600' }}>{title}</Text>
+                <Text style={{ color: c.muted, fontSize: 12, marginTop: 2 }}>{detail}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
+        <View style={{ backgroundColor: c.primary, borderRadius: 14, padding: 16, marginTop: 16 }}>
+          <Text style={{ color: c.onPrimary, fontWeight: '700', fontSize: 15 }}>Fora Partner Perks & Confirmation Vault Included</Text>
+          <Text style={{ color: c.onPrimary, fontSize: 12, marginTop: 4 }}>Daily breakfast · Property credit · Room upgrade · One-tap Day Pills · 4-Way Group Voting.</Text>
+        </View>
       </View>
     </View>
     <View style={{ marginVertical: 14, gap: 16 }}>
@@ -127,7 +197,8 @@ export default function Home() {
           <Text style={{ color: c.text, fontSize: 16, fontWeight: '600' }}>{tripTab === 'upcoming' ? 'No upcoming trips yet' : 'No past trips yet'}</Text>
           <Text style={{ color: c.muted, fontSize: 14, lineHeight: 21 }}>{tripTab === 'upcoming' ? 'Start a new plan on this device or paste a trip JSON backup to open it right away.' : 'Completed trips appear here automatically after their end date.'}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            <Button label="Plan My Trip  →" small onPress={() => router.push('/create-trip')} />
+            <Button label="Open Thailand 2027 Itinerary →" small onPress={() => { void openSignatureThailandTrip(); }} />
+            <Button label="+ Plan Custom Trip" secondary small onPress={() => router.push('/create-trip')} />
             <Button label="Paste & Go" secondary small onPress={() => { setPasteError(''); setPasteOpen(true); }} />
           </View>
         </View>

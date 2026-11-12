@@ -7,9 +7,12 @@ export function AppHeader() {
   const pathname = usePathname(), params = useLocalSearchParams<{ section?: string }>();
   const router = useRouter(), { colors: c, mode, toggle, error } = useTheme();
   const items = [
-    { label: 'My trips', route: '/?section=Trips', active: pathname === '/' && params.section === 'Trips' },
+    { label: 'Trips', route: '/?section=Trips', active: pathname === '/' && (!params.section || params.section === 'Trips' || params.section === 'Overview') },
+    { label: 'Itinerary', route: '/?section=Itinerary', active: pathname === '/' && params.section === 'Itinerary' },
+    { label: 'Documents & Perks', route: '/?section=Documents', active: pathname === '/' && params.section === 'Documents' },
+    { label: 'Budget', route: '/?section=Budget', active: pathname === '/' && params.section === 'Budget' },
     { label: 'Explore', route: '/explore', active: pathname === '/explore' },
-    { label: 'Concierge & Book', route: '/concierge', active: pathname === '/concierge' },
+    { label: 'Advisor Chat & Call', route: '/concierge', active: pathname === '/concierge' },
     { label: 'Settings', route: '/?section=Privacy', active: pathname === '/' && params.section === 'Privacy' },
   ];
   return <View role="banner" style={{ borderBottomWidth: 1, borderColor: c.border, padding: 16, backgroundColor: c.card }}><View style={{ width: '100%', maxWidth: 1160, alignSelf: 'center', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
