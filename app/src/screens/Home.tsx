@@ -9,6 +9,7 @@ import { addPlan, createPlannedTrip, importBackup, listTrips, type Trip } from '
 import { photoForPlaceText } from '../places';
 import { dateLabel } from '../validation';
 import { AppHeader } from '../components/AppHeader';
+import { PrivateExperiences } from '../components/PrivateExperiences';
 import { ThailandTourGallery } from '../components/ThailandTourGallery';
 import { TravelPhoto } from '../components/TravelPhoto';
 import { Button, Notice } from '../components/ui';
@@ -124,11 +125,13 @@ export default function Home() {
           ))}
         </View>
       </View>
-      <View accessibilityRole="image" accessibilityLabel="Signature Thailand 2027 itinerary preview with Fora partner perks and offline confirmation vault." style={{ flex: 1, width: '100%', backgroundColor: c.soft, borderRadius: 30, padding: wide ? 28 : 20, minHeight: 410 }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 18 }}><Text style={{ color: c.primary, fontWeight: '700', fontSize: 12, letterSpacing: 1.8 }}>TRAVELER COMPANION · OFFLINE VAULT</Text><Text style={{ color: c.primary, fontSize: 12, fontWeight: '700' }}>CST 2174880-50</Text></View>
-        <View style={{ backgroundColor: c.card, borderRadius: 20, padding: 22, gap: 12, borderWidth: 1, borderColor: c.border }}>
+      <View accessibilityRole="image" accessibilityLabel="Signature Thailand 2027 itinerary preview with Fora partner perks and offline confirmation vault." style={{ flex: 1, width: '100%', backgroundColor: c.soft, borderRadius: 30, padding: wide ? 26 : 18, minHeight: 410, shadowColor: '#000', shadowOpacity: 0.14, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 4 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 14 }}><Text style={{ color: c.primary, fontWeight: '700', fontSize: 12, letterSpacing: 1.8 }}>TRAVELER COMPANION · OFFLINE VAULT</Text><Text style={{ color: c.primary, fontSize: 12, fontWeight: '700' }}>CST 2174880-50</Text></View>
+        <View style={{ backgroundColor: c.card, borderRadius: 22, overflow: 'hidden', borderWidth: 1, borderColor: c.border }}>
+          <TravelPhoto id="thailand-koh-yao-yai-infinity-pool" height={170} fit="cover" />
+          <View style={{ padding: 20, gap: 11 }}>
           <Text style={{ color: c.primary, fontSize: 11, fontWeight: '700', letterSpacing: 1.2 }}>SIGNATURE COLLECTION · 14 DAYS · 5 STOPS</Text>
-          <Text style={{ color: c.text, fontSize: 25, fontWeight: '700' }}>From Wisconsin to Thailand</Text>
+          <Text style={{ color: c.text, fontSize: 24, fontWeight: '700' }}>From Wisconsin to Thailand</Text>
           <Text style={{ color: c.muted, fontSize: 13 }}>Bangkok · Kanchanaburi · Chiang Mai · Koh Lanta · Koh Yao Noi</Text>
           <View style={{ height: 1, backgroundColor: c.border }} />
           {[
@@ -146,6 +149,7 @@ export default function Home() {
               </View>
             </View>
           ))}
+          </View>
         </View>
         <View style={{ backgroundColor: c.primary, borderRadius: 14, padding: 16, marginTop: 16 }}>
           <Text style={{ color: c.onPrimary, fontWeight: '700', fontSize: 15 }}>Fora Partner Perks & Confirmation Vault Included</Text>
@@ -224,6 +228,7 @@ export default function Home() {
         ))}
       </View>
     </View>
+    <PrivateExperiences />
     <ThailandTourGallery />
     <View style={{ marginTop: 50, borderTopWidth: 1, borderColor: c.border, paddingTop: 24, gap: 10 }}><Brand size={48} wordmark variant={mode === 'dark' ? 'dark' : 'light'} /><Text style={{ color: c.text, fontWeight: '700' }}>The world, your way.</Text><Text style={{ color: c.muted, fontSize: 13, lineHeight: 21 }}>A travel companion by Travel Like Andy, founded by international travel expert Andy. AndyGo is a proposed name, pending clearance.</Text><Text style={{ color: c.muted, fontSize: 13, lineHeight: 21 }}>Planning prototype. No booking or payment collection. AI planning and live travel prices are not connected. AI-generated plans, when available, are not personally reviewed by Andy unless explicitly labeled. Keep sensitive documents out of your plans.</Text></View>
   </ScrollView>

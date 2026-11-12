@@ -3,6 +3,7 @@ import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { AppHeader } from '../components/AppHeader';
+import { PrivateExperiences } from '../components/PrivateExperiences';
 import { ThailandTourGallery } from '../components/ThailandTourGallery';
 import { TravelPhoto } from '../components/TravelPhoto';
 import { Button, Choices, Input } from '../components/ui';
@@ -55,6 +56,7 @@ export default function Explore() {
       <Input label="Search places and photos" value={query} onChangeText={value => { setQuery(value); setShown(12); }} maxLength={120} placeholder="Try Nepal, Sydney, Japan, Lisbon or sunset" />
       <Choices label="Explore collection" values={['Places to plan', 'All photos']} value={collection} onChange={setCollection} />
       <ThailandTourGallery />
+      <PrivateExperiences />
       {collection === 'Places to plan' ? <>
         <Choices label="Your kind of place" values={['All', 'Culture', 'Outdoors', 'Stays']} value={filter} onChange={setFilter} />
         <Text accessibilityRole="header" aria-level={2} style={{ color: c.text, fontSize: 28, fontWeight: '700', marginBottom: 10 }}>Places from the photo collection</Text>
