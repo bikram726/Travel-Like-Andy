@@ -81,7 +81,44 @@ export function PlaceIdeas({ trip, selected, onAdded }: { trip: Trip; selected: 
             />
           )}
           <Choices label="Group vote" values={voteStates} value={rec.vote_state} onChange={value => updateRecord(place.id, { vote_state: value as VoteState })} />
-          <Button label={busy ? 'Saving…' : `Add ${place.title} to ${dateLabel(day)}`} disabled={busy} onPress={() => { void add(place.id); }} />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            <Button label={busy ? 'Saving…' : `Add ${place.title} to ${dateLabel(day)}`} disabled={busy} onPress={() => { void add(place.id); }} />
+            {rec.status === 'option' && (
+              <>
+                <Button
+                  label="Select Option"
+                  secondary
+                  small
+                  disabled={busy}
+                  onPress={() => {
+                    const groupId = rec.option_group_id;
+                    setRecords(prev => {
+                      const next = { ...prev, [place.id]: { ...rec, status: 'confirmed' as PlaceStatus, option_group_id: null } };
+                      if (groupId) {
+                        for (const [otherId, other] of Object.entries(next)) {
+                          if (otherId !== place.id && other.option_group_id === groupId && other.status === 'option') {
+                            next[otherId] = { ...other, status: 'idea', option_group_id: null };
+                          }
+                        }
+                      }
+                      return next;
+                    });
+                    setMessage(`Selected "${place.title}" as confirmed.`);
+                  }}
+                />
+                <Button
+                  label="Choose Later"
+                  secondary
+                  small
+                  disabled={busy}
+                  onPress={() => {
+                    updateRecord(place.id, { status: 'idea', option_group_id: null });
+                    setMessage(`Deferred "${place.title}" to Choose Later.`);
+                  }}
+                />
+              </>
+            )}
+          </View>
         </View>
       </View>;
     })}
