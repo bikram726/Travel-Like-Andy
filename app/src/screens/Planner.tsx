@@ -9,7 +9,7 @@ import { DailyBudget } from '../components/DailyBudget';
 import { FormField as Field } from '../components/FormField';
 import { PrivacyPanel } from '../components/PrivacyPanel';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { cents, currencyOK, dateOK, tripDays, currencies, dateLabel } from '../validation';
+import { cents, currencyOK, dateOK, tripDays, currencies, dateLabel, daysBetween } from '../validation';
 import { formatDuration, formatTimeRange } from '../itinerary';
 import { tripFromParam } from '../navigation';
 import { ExpenseAmount } from '../components/ExpenseAmount';
@@ -23,7 +23,7 @@ import { SpendingTracker } from '../components/SpendingTracker';
 import { PlaceIdeas } from '../components/PlaceIdeas';
 
 const color = { bg: '#071017', card: '#14232A', line: '#304044', gold: '#D4AF37', cream: '#F5F2EB', muted: '#ADB9B6', red: '#E6A19B' };
-type Section = 'Trips' | 'Overview' | 'Itinerary' | 'Budget' | 'Privacy';
+type Section = 'Trips' | 'Overview' | 'Itinerary' | 'Documents' | 'Budget' | 'Privacy';
 type Form = 'trip' | 'plan' | 'expense' | null;
 function cash(v: number, c: string) { try { return new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).format(v / 100); } catch { return c + ' ' + (v / 100).toFixed(2); } }
 function Action({ label, onPress, outline = false, disabled = false }: { label: string; onPress: () => void; outline?: boolean; disabled?: boolean }) { const { legacy: color } = useTheme(); const styles = useThemedStyles(baseStyles); return <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={[styles.action, outline && styles.outline, disabled && { opacity: .5 }]}><Text style={[styles.actionText, outline && { color: color.cream }]}>{label}</Text></Pressable>; }
@@ -34,7 +34,7 @@ export default function Planner() {
   const styles = useThemedStyles(baseStyles);
   const router = useRouter();
   const params = useLocalSearchParams<{ section?: string; trip?: string }>();
-  const section: Section = ['Trips', 'Overview', 'Itinerary', 'Budget', 'Privacy'].includes(params.section ?? '') ? params.section as Section : 'Overview';
+  const section: Section = ['Trips', 'Overview', 'Itinerary', 'Documents', 'Budget', 'Privacy'].includes(params.section ?? '') ? params.section as Section : 'Overview';
   function setSection(value: Section, selectedTrip = tripId) { router.push({ pathname: '/', params: { section: value, ...(selectedTrip ? { trip: String(selectedTrip) } : {}) } }); }
   const db = useSQLiteContext();
   const savingRef = useRef(false);
@@ -53,6 +53,8 @@ export default function Planner() {
   const [name, setName] = useState(''), [destination, setDestination] = useState(''), [start, setStart] = useState(''), [end, setEnd] = useState(''), [budget, setBudget] = useState(''), [currency, setCurrency] = useState('USD');
   const [entry, setEntry] = useState(''), [day, setDay] = useState(''), [time, setTime] = useState('09:00'), [kind, setKind] = useState('Activity'), [place, setPlace] = useState(''), [amount, setAmount] = useState(''), [category, setCategory] = useState('Food'), [durationText, setDurationText] = useState(''), [completed, setCompleted] = useState(false);
   const active = trips.find(t => t.id === tripId);
+  const tripDayList = active ? daysBetween(active.start_date, active.end_date) : [];
+  const vaultItems = items.filter(i => i.place.trim() || i.note.trim());
   const [daySelection, setDaySelection] = useState({ trip: '', day: 'All days' });
   const daySelectionKey = String(tripId) + ':' + (active?.start_date ?? '') + ':' + (active?.end_date ?? '');
   const selectedDay = daySelection.trip === daySelectionKey ? daySelection.day : 'All days';
@@ -163,9 +165,53 @@ export default function Planner() {
       {loading && <Text accessibilityLiveRegion="polite" style={styles.muted}>Loading your trips...</Text>}{!!error && form === null && <Text accessibilityRole="alert" style={{ color: color.red }}>{error}</Text>}
       {!active || section === 'Trips' ? section !== 'Privacy' && !loading && <TripDashboard trips={trips} onSelect={selectTrip} onCreate={() => open('trip')} onEdit={t => editTrip(t)} onDelete={t => remove('This trip, its plans, and expenses will be permanently deleted.', () => deleteTrip(db, t.id))} /> : <>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 20 }}><Text style={[styles.muted, { flexShrink: 1, marginTop: 14 }]}>{active.title} · saved on this device</Text><Action label="Edit trip" outline onPress={() => editTrip(active)} /></View>
-        <ScrollView horizontal role="tablist" accessibilityLabel="Trip sections" contentContainerStyle={styles.nav}>{(['Overview', 'Itinerary', 'Budget', 'Privacy'] as Section[]).map(v => <Pressable key={v} accessibilityRole="tab" accessibilityState={{ selected: section === v }} onPress={() => setSection(v)} style={[styles.navItem, section === v && styles.navOn]}><Text style={{ color: section === v ? color.gold : color.muted, fontSize: 12 }}>{v}</Text></Pressable>)}</ScrollView>
+        <ScrollView horizontal role="tablist" accessibilityLabel="Trip sections" contentContainerStyle={styles.nav}>{(['Overview', 'Itinerary', 'Documents', 'Budget', 'Privacy'] as Section[]).map(v => <Pressable key={v} accessibilityRole="tab" accessibilityState={{ selected: section === v }} onPress={() => setSection(v)} style={[styles.navItem, section === v && styles.navOn]}><Text style={{ color: section === v ? color.gold : color.muted, fontSize: 12 }}>{v === 'Documents' ? 'Documents & Perks' : v}</Text></Pressable>)}</ScrollView>
         {section === 'Overview' && <><Text style={styles.heading}>At a glance</Text><View style={styles.stats}><View style={styles.stat}><Text style={styles.kicker}>PLANNED MOMENTS</Text><Text style={styles.statBig}>{items.length}</Text><Text style={styles.muted}>{items.filter(i => i.completed).length} completed</Text></View><View style={styles.stat}><Text style={styles.kicker}>UNSPENT TARGET</Text><Text style={styles.statSmall}>{cash(active.budget_cents - spent, active.currency)}</Text></View></View><TripPreferencesCard key={active.id} trip={active} /><Text style={styles.heading}>Trip preview</Text>{items.length ? items.slice(0, 3).map(i => <View key={i.id} style={styles.row}><Text style={styles.date}>{dateLabel(i.day)}</Text><View style={{ flex: 1 }}><Text style={styles.rowTitle}>{i.completed ? '✓ ' : ''}{i.title}</Text><Text style={styles.muted}>{formatTimeRange(i.time, i.duration_minutes)}{i.duration_minutes > 0 ? ' (' + formatDuration(i.duration_minutes) + ')' : ''} · {i.kind}</Text></View></View>) : <Text style={styles.muted}>Your itinerary is open. Add a first stop.</Text>}<Action label="+ Add a plan" onPress={() => open('plan')} /><Action label="AI Concierge & Book Consultation" outline onPress={() => router.push({ pathname: '/concierge', params: { trip: String(active.id) } })} /><Action label="View budget & spending" outline onPress={() => setSection('Budget')} /><Action label="+ Log an expense" outline onPress={() => { setEntry(''); open('expense'); }} /></>}
-        {section === 'Itinerary' && <><ItinerarySection trip={active} items={items} selected={selectedDay} busy={saving} onSelect={setSelectedDay} onAdd={() => open('plan')} onEdit={editPlan} onDelete={item => remove('This plan will be permanently removed.', () => deletePlan(db, item.id))} onToggleComplete={item => { void togglePlanComplete(item); }} onMove={(item, direction) => { void movePlan(item, direction); }} /><PlaceIdeas key={active.id} trip={active} selected={selectedDay} onAdded={() => refresh()} /></>}
+        {section === 'Itinerary' && <>
+          <ScrollView horizontal accessibilityLabel="Day navigation" contentContainerStyle={styles.dayFilters}>
+            <Pressable accessibilityRole="button" accessibilityState={{ selected: selectedDay === 'All days' }} onPress={() => setSelectedDay('All days')} style={[styles.pill, selectedDay === 'All days' && styles.pillOn]}>
+              <Text style={{ color: selectedDay === 'All days' ? color.onGold : color.cream, fontSize: 12, fontWeight: '600' }}>All days</Text>
+            </Pressable>
+            {tripDayList.map((d, idx) => (
+              <Pressable key={d} accessibilityRole="button" accessibilityState={{ selected: selectedDay === d }} onPress={() => setSelectedDay(d)} style={[styles.pill, selectedDay === d && styles.pillOn]}>
+                <Text style={{ color: selectedDay === d ? color.onGold : color.cream, fontSize: 12, fontWeight: '600' }}>{`Day ${idx + 1} · ${dateLabel(d)}`}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+          <ItinerarySection trip={active} items={items} selected={selectedDay} busy={saving} onSelect={setSelectedDay} onAdd={() => open('plan')} onEdit={editPlan} onDelete={item => remove('This plan will be permanently removed.', () => deletePlan(db, item.id))} onToggleComplete={item => { void togglePlanComplete(item); }} onMove={(item, direction) => { void movePlan(item, direction); }} /><PlaceIdeas key={active.id} trip={active} selected={selectedDay} onAdded={() => refresh()} />
+        </>}
+        {section === 'Documents' && <>
+          <Text accessibilityRole="header" aria-level={2} style={styles.heading}>Documents & Perks</Text>
+          <Text style={styles.muted}>Confirmation Vault · saved locally on this device for {active.title}.</Text>
+          <View style={styles.card}>
+            <Text style={styles.kicker}>FORA PARTNER PERKS</Text>
+            <Text style={[styles.rowTitle, { marginTop: 8, marginBottom: 8 }]}>Complimentary partner benefits at participating properties</Text>
+            <Text style={styles.muted}>• Daily breakfast for two</Text>
+            <Text style={styles.muted}>• Property credit (resort, spa, or dining)</Text>
+            <Text style={styles.muted}>• Room upgrade upon availability</Text>
+            <Text style={styles.muted}>• Early check-in & late check-out upon availability</Text>
+          </View>
+          <Text style={styles.label}>SAVED CONFIRMATIONS & PROPERTY LOCATIONS</Text>
+          {vaultItems.length ? vaultItems.map(item => {
+            const dayIdx = tripDayList.indexOf(item.day);
+            return (
+              <View key={item.id} style={styles.row}>
+                <View style={{ flex: 1, gap: 4 }}>
+                  <Text style={styles.kicker}>{item.kind.toUpperCase()} · {dayIdx >= 0 ? `DAY ${dayIdx + 1} · ` : ''}{dateLabel(item.day)} · {item.time}</Text>
+                  <Text style={styles.rowTitle}>{item.title}</Text>
+                  {!!item.place && <Text style={styles.muted}>Property / Location: {item.place}</Text>}
+                  {!!item.note && <Text style={styles.muted}>Confirmation / Notes: {item.note}</Text>}
+                </View>
+                <Pressable accessibilityRole="button" accessibilityLabel={'Edit ' + item.title} onPress={() => editPlan(item)} style={styles.editButton}><Text style={styles.gold}>Edit</Text></Pressable>
+              </View>
+            );
+          }) : <Text style={styles.empty}>No saved confirmation notes or property locations yet. Add a Stay or stop with a place or note in Itinerary.</Text>}
+          <Action label="+ Add a plan or stay" outline onPress={() => open('plan')} />
+          <View style={styles.card}>
+            <Text style={styles.kicker}>DISCLOSURE · CST 2174880-50</Text>
+            <Text style={[styles.muted, { marginTop: 6 }]}>Travel Like Andy LLC · California Seller of Travel CST 2174880-50. No-contract notice: this app is a local planning vault only — no bookings, payments, or travel contracts are executed here.</Text>
+          </View>
+        </>}
         {section === 'Budget' && <><SpendingTracker trip={active} expenses={expenses} onLogExpense={() => open('expense')} onEditTarget={() => editTrip(active)} /><CostPlanner key={String(active.id) + ':' + active.currency + ':' + active.start_date + ':' + active.end_date} trip={active} actual={spent} expenses={expenses} /><Text style={styles.heading}>By category</Text>{categoryTotals.length ? categoryTotals.map(value => <View key={value.category} style={styles.row}><Text style={[styles.rowTitle, { flex: 1 }]}>{value.category}</Text><Text style={styles.gold}>{cash(value.amount, active.currency)}</Text></View>) : <Text style={styles.muted}>Category totals appear when you add expenses.</Text>}<DailyBudget trip={active} expenses={expenses} selected={selectedDay} onSelect={setSelectedDay} /><Text style={[styles.heading, { marginTop: 24 }]}>{selectedDay === 'All days' ? 'Expenses' : 'Expenses · ' + dateLabel(selectedDay)}</Text><Action label="+ Log an expense" onPress={() => { setEntry(''); open('expense'); }} />{filteredExpenses.length ? filteredExpenses.map(e => <View key={e.id} style={styles.row}><View style={{ flex: 1 }}><Text style={styles.rowTitle}>{e.label}</Text><Text style={styles.muted}>{e.category} · {dateLabel(e.day)}</Text>{e.conversion && <Text style={styles.muted}>{cash(e.conversion.original_cents, e.conversion.original_currency)} originally · 1 {e.conversion.original_currency} = {e.conversion.rate} {active.currency} · {e.conversion.rate_date} · {e.conversion.source}</Text>}<Pressable accessibilityRole="button" accessibilityLabel={'Edit ' + e.label} onPress={() => editExpense(e)} style={styles.editButton}><Text style={styles.gold}>Edit expense</Text></Pressable></View><Text style={styles.rowTitle}>{cash(e.amount_cents, active.currency)}</Text><Pressable accessibilityRole="button" style={styles.iconButton} accessibilityLabel={'Delete ' + e.label} onPress={() => remove('This expense will be permanently removed.', () => deleteExpense(db, e.id))}><Text style={styles.x}>×</Text></Pressable></View>) : <Text style={styles.empty}>{selectedDay === 'All days' ? 'No expenses logged yet.' : 'No expenses logged for this day.'}</Text>}</>}
       </>}
       {section === 'Privacy' && <PrivacyPanel
