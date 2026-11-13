@@ -1,5 +1,5 @@
 import type { PlanItem, Trip } from './data.ts';
-import { tripDays } from './validation.ts';
+import { dateOK, tripDays } from './validation.ts';
 
 export type ItineraryFilter = 'all' | 'today' | 'next' | 'pending' | 'completed';
 
@@ -236,7 +236,8 @@ export function parseConfirmationToPlanItem(
     'Activity';
 
   const isoMatch = /\b(\d{4}-\d{2}-\d{2})\b/.exec(clean);
-  let day = isoMatch ? isoMatch[1] : (fallbackDay && fallbackDay >= trip.start_date && fallbackDay <= trip.end_date ? fallbackDay : trip.start_date);
+  const parsedDay = isoMatch && dateOK(isoMatch[1]) ? isoMatch[1] : null;
+  let day = parsedDay ?? (fallbackDay && dateOK(fallbackDay) && fallbackDay >= trip.start_date && fallbackDay <= trip.end_date ? fallbackDay : trip.start_date);
   if (day < trip.start_date || day > trip.end_date) day = trip.start_date;
 
   let time = kind === 'Stay' ? '15:00' : '09:00';

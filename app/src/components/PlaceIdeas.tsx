@@ -93,7 +93,8 @@ export function PlaceIdeas({ trip, selected, onAdded }: { trip: Trip; selected: 
                   onPress={() => {
                     const groupId = rec.option_group_id;
                     setRecords(prev => {
-                      const next = { ...prev, [place.id]: { ...rec, status: 'confirmed' as PlaceStatus, option_group_id: null } };
+                      const current = prev[place.id] ?? rec;
+                      const next = { ...prev, [place.id]: { ...current, status: 'confirmed' as PlaceStatus, option_group_id: null } };
                       if (groupId) {
                         for (const [otherId, other] of Object.entries(next)) {
                           if (otherId !== place.id && other.option_group_id === groupId && other.status === 'option') {

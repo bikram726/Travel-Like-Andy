@@ -80,7 +80,7 @@ export default function Planner() {
     const requested = tripFromParam(params.trip);
     if (requested !== null && requested !== selectedTripRef.current) refresh(requested).catch(() => setError('Could not load the selected trip.'));
   }, [params.trip, refresh]);
-  function open(next: Form) { if (next === 'trip') { router.push('/create-trip'); return; } formTripRef.current = active?.id ?? null; setError(''); setEditingTrip(false); setEditingId(null); setNote(''); setEntry(''); setPlace(''); setAmount(''); setConversion(null); setTime('09:00'); setKind('Activity'); setCategory('Food'); setDurationText(''); setCompleted(false); setForm(next); setDay(selectedDay !== 'All days' ? selectedDay : active?.start_date ?? ''); }
+  function open(next: Form) { if (next === 'trip') { router.push('/create-trip'); return; } formTripRef.current = active?.id ?? null; setError(''); setEditingTrip(false); setEditingId(null); setNote(''); setEntry(''); setPlace(''); setAmount(''); setConversion(null); setTime('09:00'); setKind('Activity'); setCategory('Food'); setDurationText(''); setCompleted(false); setPasteDraft(''); setForm(next); setDay(selectedDay !== 'All days' ? selectedDay : active?.start_date ?? ''); }
   function selectTrip(id: number) {
     setError('');
     setSection('Overview', id);
@@ -135,7 +135,7 @@ export default function Planner() {
         const parsedDuration = trimmedDuration === '' ? 0 : Number(trimmedDuration);
         const planValue = { trip_id: active.id, title: entry.trim(), day, time, kind, place: place.trim(), note: note.trim(), duration_minutes: parsedDuration, completed };
         if (editingId !== null) await updatePlan(db, editingId, planValue); else await addPlan(db, planValue);
-        setEntry(''); setPlace(''); setDurationText(''); setCompleted(false); setError(''); setForm(null); setSection('Itinerary'); await refreshAfterSave();
+        setEntry(''); setPlace(''); setDurationText(''); setCompleted(false); setPasteDraft(''); setError(''); setForm(null); setSection('Itinerary'); await refreshAfterSave();
       } else if (form === 'expense' && active) {
         const value = cents(amount);
         if (!entry.trim() || !dateOK(day) || day < active.start_date || day > active.end_date || value === null || value <= 0) throw Error('Enter a label, trip date, and positive amount.');

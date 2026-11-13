@@ -148,6 +148,9 @@ test('parseConfirmationToPlanItem extracts Stay/Transport/Dining metadata and cl
   assert.equal(flight.time, '09:00');
   assert.match(flight.note, /Confirmation XYZ789/);
 
+  const badCalendar = parseConfirmationToPlanItem('Dinner 2027-03-35 at Vertigo', trip);
+  assert.equal(badCalendar.day, '2027-03-01');
+
   assert.throws(() => parseConfirmationToPlanItem('   ', trip), /Paste a confirmation/);
 });
 
