@@ -13,6 +13,7 @@ import { cents, currencyOK, dateOK, tripDays, currencies, dateLabel, daysBetween
 import { formatDuration, formatTimeRange, parseConfirmationToPlanItem } from '../itinerary';
 import { tripFromParam } from '../navigation';
 import { ExpenseAmount } from '../components/ExpenseAmount';
+import { calculateGroupSettlement, splitModes, type SplitMode } from '../budget';
 import type { ExpenseConversion } from '../currency';
 import { useTheme, useThemedStyles } from '../theme';
 import { AppHeader } from '../components/AppHeader';
@@ -51,7 +52,7 @@ export default function Planner() {
   const [trips, setTrips] = useState<Trip[]>([]), [items, setItems] = useState<PlanItem[]>([]), [expenses, setExpenses] = useState<Expense[]>([]);
   const [tripId, setTripId] = useState<number | null>(tripFromParam(params.trip)), [form, setForm] = useState<Form>(null), [error, setError] = useState('');
   const [name, setName] = useState(''), [destination, setDestination] = useState(''), [start, setStart] = useState(''), [end, setEnd] = useState(''), [budget, setBudget] = useState(''), [currency, setCurrency] = useState('USD');
-  const [entry, setEntry] = useState(''), [day, setDay] = useState(''), [time, setTime] = useState('09:00'), [kind, setKind] = useState('Activity'), [place, setPlace] = useState(''), [amount, setAmount] = useState(''), [category, setCategory] = useState('Food'), [durationText, setDurationText] = useState(''), [completed, setCompleted] = useState(false), [pasteDraft, setPasteDraft] = useState('');
+  const [entry, setEntry] = useState(''), [day, setDay] = useState(''), [time, setTime] = useState('09:00'), [kind, setKind] = useState('Activity'), [place, setPlace] = useState(''), [amount, setAmount] = useState(''), [category, setCategory] = useState('Food'), [durationText, setDurationText] = useState(''), [completed, setCompleted] = useState(false), [pasteDraft, setPasteDraft] = useState(''), [paidBy, setPaidBy] = useState(''), [splitMode, setSplitMode] = useState<SplitMode>('equal'), [groupMembersText, setGroupMembersText] = useState('Andy, Guest');
   const active = trips.find(t => t.id === tripId);
   const tripDayList = active ? daysBetween(active.start_date, active.end_date) : [];
   const vaultItems = items.filter(i => i.place.trim() || i.note.trim());
@@ -64,6 +65,20 @@ export default function Planner() {
   const filteredExpenses = selectedDay === 'All days' ? expenses : expenses.filter(expense => expense.day === selectedDay);
   const spent = expenses.reduce((sum, e) => sum + e.amount_cents, 0);
   const categoryTotals = ['Stay', 'Transport', 'Food', 'Experience', 'Other'].map(category => ({ category, amount: expenses.filter(e => e.category === category).reduce((sum, e) => sum + e.amount_cents, 0) })).filter(value => value.amount > 0);
+  const sharedExpenses = expenses.filter(e => Boolean(e.paid_by?.trim()));
+  const settlementMembers = [...new Set([
+    ...groupMembersText.split(',').map(m => m.trim().slice(0, 80)).filter(Boolean),
+    ...sharedExpenses.map(e => (e.paid_by ?? '').trim().slice(0, 80)).filter(Boolean),
+  ])];
+  let groupSettlement: ReturnType<typeof calculateGroupSettlement> | null = null;
+  if (sharedExpenses.length > 0 && settlementMembers.length > 0) {
+    try {
+      groupSettlement = calculateGroupSettlement(
+        sharedExpenses.map(e => ({ amount_cents: e.amount_cents, paid_by: (e.paid_by ?? '').trim().slice(0, 80), split_mode: e.split_mode ?? 'equal' })),
+        settlementMembers,
+      );
+    } catch { groupSettlement = null; }
+  }
   const selectedTripRef = useRef(tripId);
   const refresh = useCallback(async (requested?: number | null) => {
     const sequence = ++refreshSequence.current;
@@ -80,14 +95,14 @@ export default function Planner() {
     const requested = tripFromParam(params.trip);
     if (requested !== null && requested !== selectedTripRef.current) refresh(requested).catch(() => setError('Could not load the selected trip.'));
   }, [params.trip, refresh]);
-  function open(next: Form) { if (next === 'trip') { router.push('/create-trip'); return; } formTripRef.current = active?.id ?? null; setError(''); setEditingTrip(false); setEditingId(null); setNote(''); setEntry(''); setPlace(''); setAmount(''); setConversion(null); setTime('09:00'); setKind('Activity'); setCategory('Food'); setDurationText(''); setCompleted(false); setPasteDraft(''); setForm(next); setDay(selectedDay !== 'All days' ? selectedDay : active?.start_date ?? ''); }
+  function open(next: Form) { if (next === 'trip') { router.push('/create-trip'); return; } formTripRef.current = active?.id ?? null; setError(''); setEditingTrip(false); setEditingId(null); setNote(''); setEntry(''); setPlace(''); setAmount(''); setConversion(null); setTime('09:00'); setKind('Activity'); setCategory('Food'); setDurationText(''); setCompleted(false); setPasteDraft(''); setPaidBy(''); setSplitMode('equal'); setForm(next); setDay(selectedDay !== 'All days' ? selectedDay : active?.start_date ?? ''); }
   function selectTrip(id: number) {
     setError('');
     setSection('Overview', id);
   }
   function editTrip(target = active) { if (!target) return; formTripRef.current = target.id; if (target.id !== tripId) { selectedTripRef.current = target.id; setTripId(target.id); router.setParams({ trip: String(target.id) }); } setName(target.title); setDestination(target.destination); setStart(target.start_date); setEnd(target.end_date); setBudget((target.budget_cents / 100).toFixed(2)); setCurrency(target.currency); setError(''); setEditingTrip(true); setForm('trip'); }
   function editPlan(item: PlanItem) { open('plan'); setEditingId(item.id); setEntry(item.title); setDay(item.day); setTime(item.time); setKind(item.kind); setPlace(item.place); setNote(item.note); setDurationText(item.duration_minutes ? String(item.duration_minutes) : ''); setCompleted(Boolean(item.completed)); }
-  function editExpense(item: Expense) { open('expense'); setEditingId(item.id); setEntry(item.label); setDay(item.day); setCategory(item.category); setAmount((item.amount_cents / 100).toFixed(2)); setConversion(item.conversion ?? null); }
+  function editExpense(item: Expense) { open('expense'); setEditingId(item.id); setEntry(item.label); setDay(item.day); setCategory(item.category); setAmount((item.amount_cents / 100).toFixed(2)); setConversion(item.conversion ?? null); setPaidBy(item.paid_by ?? ''); setSplitMode(item.split_mode ?? 'equal'); }
   async function refreshAfterSave(id?: number) {
     try { await refresh(id); }
     catch { setError('Saved successfully, but the trip list could not refresh. Reopen the app to see your changes.'); }
@@ -139,9 +154,9 @@ export default function Planner() {
       } else if (form === 'expense' && active) {
         const value = cents(amount);
         if (!entry.trim() || !dateOK(day) || day < active.start_date || day > active.end_date || value === null || value <= 0) throw Error('Enter a label, trip date, and positive amount.');
-        const expenseValue = { trip_id: active.id, label: entry.trim(), day, category, amount_cents: value, conversion };
+        const expenseValue = { trip_id: active.id, label: entry.trim(), day, category, amount_cents: value, conversion, paid_by: paidBy.trim(), split_mode: splitMode };
         if (editingId !== null) await updateExpense(db, editingId, expenseValue); else await addExpense(db, expenseValue);
-        setEntry(''); setAmount(''); setError(''); setForm(null); setSection('Budget'); await refreshAfterSave();
+        setEntry(''); setAmount(''); setPaidBy(''); setSplitMode('equal'); setError(''); setForm(null); setSection('Budget'); await refreshAfterSave();
       }
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not save.'); }
     finally { savingRef.current = false; setSaving(false); }
@@ -212,7 +227,7 @@ export default function Planner() {
             <Text style={[styles.muted, { marginTop: 6 }]}>Travel Like Andy LLC · California Seller of Travel CST 2174880-50. No-contract notice: this app is a local planning vault only — no bookings, payments, or travel contracts are executed here.</Text>
           </View>
         </>}
-        {section === 'Budget' && <><SpendingTracker trip={active} expenses={expenses} onLogExpense={() => open('expense')} onEditTarget={() => editTrip(active)} /><CostPlanner key={String(active.id) + ':' + active.currency + ':' + active.start_date + ':' + active.end_date} trip={active} actual={spent} expenses={expenses} /><Text style={styles.heading}>By category</Text>{categoryTotals.length ? categoryTotals.map(value => <View key={value.category} style={styles.row}><Text style={[styles.rowTitle, { flex: 1 }]}>{value.category}</Text><Text style={styles.gold}>{cash(value.amount, active.currency)}</Text></View>) : <Text style={styles.muted}>Category totals appear when you add expenses.</Text>}<DailyBudget trip={active} expenses={expenses} selected={selectedDay} onSelect={setSelectedDay} /><Text style={[styles.heading, { marginTop: 24 }]}>{selectedDay === 'All days' ? 'Expenses' : 'Expenses · ' + dateLabel(selectedDay)}</Text><Action label="+ Log an expense" onPress={() => { setEntry(''); open('expense'); }} />{filteredExpenses.length ? filteredExpenses.map(e => <View key={e.id} style={styles.row}><View style={{ flex: 1 }}><Text style={styles.rowTitle}>{e.label}</Text><Text style={styles.muted}>{e.category} · {dateLabel(e.day)}</Text>{e.conversion && <Text style={styles.muted}>{cash(e.conversion.original_cents, e.conversion.original_currency)} originally · 1 {e.conversion.original_currency} = {e.conversion.rate} {active.currency} · {e.conversion.rate_date} · {e.conversion.source}</Text>}<Pressable accessibilityRole="button" accessibilityLabel={'Edit ' + e.label} onPress={() => editExpense(e)} style={styles.editButton}><Text style={styles.gold}>Edit expense</Text></Pressable></View><Text style={styles.rowTitle}>{cash(e.amount_cents, active.currency)}</Text><Pressable accessibilityRole="button" style={styles.iconButton} accessibilityLabel={'Delete ' + e.label} onPress={() => remove('This expense will be permanently removed.', () => deleteExpense(db, e.id))}><Text style={styles.x}>×</Text></Pressable></View>) : <Text style={styles.empty}>{selectedDay === 'All days' ? 'No expenses logged yet.' : 'No expenses logged for this day.'}</Text>}</>}
+        {section === 'Budget' && <><SpendingTracker trip={active} expenses={expenses} onLogExpense={() => open('expense')} onEditTarget={() => editTrip(active)} /><CostPlanner key={String(active.id) + ':' + active.currency + ':' + active.start_date + ':' + active.end_date} trip={active} actual={spent} expenses={expenses} /><Text style={styles.heading}>By category</Text>{categoryTotals.length ? categoryTotals.map(value => <View key={value.category} style={styles.row}><Text style={[styles.rowTitle, { flex: 1 }]}>{value.category}</Text><Text style={styles.gold}>{cash(value.amount, active.currency)}</Text></View>) : <Text style={styles.muted}>Category totals appear when you add expenses.</Text>}<DailyBudget trip={active} expenses={expenses} selected={selectedDay} onSelect={setSelectedDay} /><View style={styles.card}><Text style={styles.kicker}>GROUP SETTLEMENT</Text><Field label="Travelers sharing expenses (comma-separated)" value={groupMembersText} set={setGroupMembersText} limit={240} hint="e.g. Andy, Jordan, Maya" />{groupSettlement && groupSettlement.transfers.length > 0 ? groupSettlement.transfers.map((tr, idx) => <Text key={idx} style={styles.rowTitle}>{`${tr.from} → ${tr.to}: ${cash(tr.amount_cents, active.currency)}`}</Text>) : <Text style={styles.muted}>{sharedExpenses.length > 0 ? 'All shared expenses are settled.' : 'Add a "Paid by" traveler on an expense to calculate group transfers.'}</Text>}</View><Text style={[styles.heading, { marginTop: 24 }]}>{selectedDay === 'All days' ? 'Expenses' : 'Expenses · ' + dateLabel(selectedDay)}</Text><Action label="+ Log an expense" onPress={() => { setEntry(''); open('expense'); }} />{filteredExpenses.length ? filteredExpenses.map(e => <View key={e.id} style={styles.row}><View style={{ flex: 1 }}><Text style={styles.rowTitle}>{e.label}</Text><Text style={styles.muted}>{e.category} · {dateLabel(e.day)}{e.paid_by ? ` · Paid by ${e.paid_by} (${e.split_mode ?? 'equal'})` : ''}</Text>{e.conversion && <Text style={styles.muted}>{cash(e.conversion.original_cents, e.conversion.original_currency)} originally · 1 {e.conversion.original_currency} = {e.conversion.rate} {active.currency} · {e.conversion.rate_date} · {e.conversion.source}</Text>}<Pressable accessibilityRole="button" accessibilityLabel={'Edit ' + e.label} onPress={() => editExpense(e)} style={styles.editButton}><Text style={styles.gold}>Edit expense</Text></Pressable></View><Text style={styles.rowTitle}>{cash(e.amount_cents, active.currency)}</Text><Pressable accessibilityRole="button" style={styles.iconButton} accessibilityLabel={'Delete ' + e.label} onPress={() => remove('This expense will be permanently removed.', () => deleteExpense(db, e.id))}><Text style={styles.x}>×</Text></Pressable></View>) : <Text style={styles.empty}>{selectedDay === 'All days' ? 'No expenses logged yet.' : 'No expenses logged for this day.'}</Text>}</>}
       </>}
       {section === 'Privacy' && <PrivacyPanel
         onImported={() => refresh()}
@@ -239,7 +254,7 @@ export default function Planner() {
           </View>
         )}
         <Field label="Plan title" value={entry} set={setEntry} hint="Dinner by the harbor" /><Text style={styles.label}>TYPE</Text><Options values={['Activity', 'Stay', 'Transport', 'Dining']} value={kind} set={setKind} /><Field label="Date (YYYY-MM-DD)" value={day} set={setDay} limit={10} /><Field label="Time (HH:MM)" value={time} set={setTime} limit={5} /><Field label="Duration (minutes, optional)" value={durationText} set={setDurationText} limit={4} inputMode="numeric" hint="Leave blank or enter 0-9999" /><Field label="Place (optional)" value={place} set={setPlace} /><Field label="Notes (optional)" value={note} set={setNote} limit={500} multiline /><Pressable accessibilityRole="checkbox" accessibilityState={{ checked: completed }} onPress={() => setCompleted(v => !v)} style={styles.checkbox}><Text style={styles.checkboxText}>{completed ? '✓ Completed' : 'Mark as completed'}</Text></Pressable></>}
-      {form === 'expense' && <><Field label="Expense" value={entry} set={setEntry} hint="Lunch" /><Text style={styles.label}>CATEGORY</Text><Options values={['Stay', 'Transport', 'Food', 'Experience', 'Other']} value={category} set={setCategory} /><Field label="Date (YYYY-MM-DD)" value={day} set={setDay} limit={10} /><ExpenseAmount key={String(editingId) + ':' + (active?.currency ?? 'USD')} currency={active?.currency ?? 'USD'} amount={amount} conversion={conversion} disabled={saving} onChange={(value, details) => { setAmount(value); setConversion(details); }} /></>}
+      {form === 'expense' && <><Field label="Expense" value={entry} set={setEntry} hint="Lunch" /><Text style={styles.label}>CATEGORY</Text><Options values={['Stay', 'Transport', 'Food', 'Experience', 'Other']} value={category} set={setCategory} /><Field label="Date (YYYY-MM-DD)" value={day} set={setDay} limit={10} /><ExpenseAmount key={String(editingId) + ':' + (active?.currency ?? 'USD')} currency={active?.currency ?? 'USD'} amount={amount} conversion={conversion} disabled={saving} onChange={(value, details) => { setAmount(value); setConversion(details); }} /><Field label="Paid by (optional, for group split)" value={paidBy} set={setPaidBy} limit={80} hint="e.g. Andy" /><Text style={styles.label}>SPLIT MODE</Text><Options values={[...splitModes]} value={splitMode} set={v => setSplitMode(v as SplitMode)} /></>}
       {!!error && <Text accessibilityRole="alert" style={{ color: color.red, marginBottom: 12 }}>{error}</Text>}<Action disabled={saving} label={saving ? 'Saving…' : form === 'trip' ? (editingTrip ? 'Save trip' : 'Create trip') : form === 'plan' ? (editingId !== null ? 'Save plan' : 'Add to itinerary') : (editingId !== null ? 'Save expense' : 'Log expense')} onPress={save} /></ScrollView></KeyboardAvoidingView></SafeAreaView></Modal>
   </SafeAreaView>;
 }

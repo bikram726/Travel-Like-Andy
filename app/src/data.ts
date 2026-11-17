@@ -1,14 +1,14 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { parseBackup, type Backup } from './backup.ts';
 import { validateConversion, type ExpenseConversion } from './currency.ts';
-import { defaultPlanning, validatePlanning, type Planning } from './budget.ts';
+import { defaultPlanning, validatePlanning, type Planning, type SplitMode } from './budget.ts';
 import { applyV2Migration, planningMigration } from './migrations.ts';
 import { placeById } from './places.ts';
 
 export type Trip = { id: number; title: string; destination: string; start_date: string; end_date: string; currency: string; budget_cents: number; created_at: string };
 export type PlanItem = { id: number; trip_id: number; day: string; time: string; kind: string; title: string; place: string; note: string; duration_minutes: number; sort_order: number; completed: boolean };
 export type PlanWrite = Omit<PlanItem, 'id' | 'duration_minutes' | 'sort_order' | 'completed'> & { duration_minutes?: number; sort_order?: number; completed?: boolean };
-export type Expense = { id: number; trip_id: number; day: string; category: string; label: string; amount_cents: number; conversion?: ExpenseConversion | null };
+export type Expense = { id: number; trip_id: number; day: string; category: string; label: string; amount_cents: number; conversion?: ExpenseConversion | null; paid_by?: string; split_mode?: SplitMode };
 
 // All app database access goes through this per-connection queue. Expo's async
 // transactions otherwise allow unrelated awaited queries to join a transaction.
@@ -146,9 +146,15 @@ async function addPlanInternal(db: SQLiteDatabase, value: PlanWrite) {
     value.trip_id, value.day, value.time, value.kind, value.title, value.place, value.note, value.duration_minutes ?? 0, sortOrder, value.completed ? 1 : 0,
   );
 }
+function normalizeExpenseSplit(value: Pick<Expense, 'paid_by' | 'split_mode'>): { paidBy: string; splitMode: SplitMode } {
+  const paidBy = (value.paid_by ?? '').trim().slice(0, 80);
+  const splitMode: SplitMode = value.split_mode === 'room' || value.split_mode === 'personal' ? value.split_mode : 'equal';
+  return { paidBy, splitMode };
+}
 async function addExpenseInternal(db: SQLiteDatabase, value: Omit<Expense, 'id'>) {
   const conversion = await validateExpenseWrite(db, value);
-  return db.runAsync('INSERT INTO expenses(trip_id,day,category,label,amount_cents,conversion_json) VALUES(?,?,?,?,?,?)', value.trip_id, value.day, value.category, value.label, value.amount_cents, conversion);
+  const { paidBy, splitMode } = normalizeExpenseSplit(value);
+  return db.runAsync('INSERT INTO expenses(trip_id,day,category,label,amount_cents,conversion_json,paid_by,split_mode) VALUES(?,?,?,?,?,?,?,?)', value.trip_id, value.day, value.category, value.label, value.amount_cents, conversion, paidBy, splitMode);
 }
 const deletePlanInternal = (db: SQLiteDatabase, id: number) => db.runAsync('DELETE FROM plan_items WHERE id = ?', id);
 const deleteExpenseInternal = (db: SQLiteDatabase, id: number) => db.runAsync('DELETE FROM expenses WHERE id = ?', id);
@@ -193,9 +199,10 @@ async function reorderPlanInternal(db: SQLiteDatabase, tripId: number, planId: n
 }
 async function updateExpenseInternal(db: SQLiteDatabase, id: number, value: Omit<Expense, 'id'>) {
   const conversion = await validateExpenseWrite(db, value);
+  const { paidBy, splitMode } = normalizeExpenseSplit(value);
   const result = await db.runAsync(
-  'UPDATE expenses SET day = ?, category = ?, label = ?, amount_cents = ?, conversion_json = ? WHERE id = ? AND trip_id = ?',
-  value.day, value.category, value.label, value.amount_cents, conversion, id, value.trip_id,
+  'UPDATE expenses SET day = ?, category = ?, label = ?, amount_cents = ?, conversion_json = ?, paid_by = ?, split_mode = ? WHERE id = ? AND trip_id = ?',
+  value.day, value.category, value.label, value.amount_cents, conversion, paidBy, splitMode, id, value.trip_id,
 );
   if (result.changes !== 1) throw Error('This expense no longer exists in the selected trip. Reopen the trip before editing.');
   return result;

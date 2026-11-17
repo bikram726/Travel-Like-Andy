@@ -3,6 +3,9 @@ import { Text, View, useWindowDimensions } from 'react-native';
 import { TravelPhoto } from './TravelPhoto';
 import { Button } from './ui';
 import { useTheme } from '../theme';
+import { createGalleryCache, thailandHotelGalleryManifest } from '../content/thailandGalleryCache';
+
+const galleryCache = createGalleryCache(async url => url);
 
 const THAILAND_STOPS = [
   ['I · Bangkok · 3 Nights', 'The Grand Palace and Wat Pho, a Chao Phraya river cruise, floating markets, and rooftop views.'],
@@ -55,15 +58,19 @@ export function ThailandTourGallery() {
             <Text accessibilityRole="header" aria-level={3} style={{ color: c.text, fontSize: 18, fontWeight: '700' }}>Scenes & sanctuaries beside the route.</Text>
           </View>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            {THAILAND_GALLERY.map(([id, loc, title]) => (
+            {THAILAND_GALLERY.map(([id, loc, title]) => {
+              const isHotelSanctuary = thailandHotelGalleryManifest.some(item => item.id === id);
+              if (isHotelSanctuary) void galleryCache.prefetchPhoto(id);
+              return (
               <View key={id} style={{ flexBasis: wide ? 130 : 145, flexGrow: 1, flexShrink: 1, borderRadius: 10, overflow: 'hidden', borderWidth: 1, borderColor: c.border, backgroundColor: c.card }}>
                 <TravelPhoto id={id} height={88} />
                 <View style={{ paddingHorizontal: 8, paddingVertical: 6, gap: 1 }}>
-                  <Text numberOfLines={1} style={{ color: c.primary, fontSize: 9, fontWeight: '700', letterSpacing: 0.8 }}>{loc.toUpperCase()}</Text>
+                  <Text numberOfLines={1} style={{ color: c.primary, fontSize: 9, fontWeight: '700', letterSpacing: 0.8 }}>{loc.toUpperCase()}{isHotelSanctuary ? ' · SANCTUARY' : ''}</Text>
                   <Text numberOfLines={1} style={{ color: c.text, fontSize: 12, fontWeight: '700' }}>{title}</Text>
                 </View>
               </View>
-            ))}
+              );
+            })}
           </View>
         </View>
       </View>

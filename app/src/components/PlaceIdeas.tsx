@@ -92,6 +92,9 @@ export function PlaceIdeas({ trip, selected, onAdded }: { trip: Trip; selected: 
                   disabled={busy}
                   onPress={() => {
                     const groupId = rec.option_group_id;
+                    const demoted = groupId
+                      ? ideas.filter(other => other.id !== place.id && recordFor(other.id).option_group_id === groupId && recordFor(other.id).status === 'option')
+                      : [];
                     setRecords(prev => {
                       const current = prev[place.id] ?? rec;
                       const next = { ...prev, [place.id]: { ...current, status: 'confirmed' as PlaceStatus, option_group_id: null } };
@@ -104,6 +107,12 @@ export function PlaceIdeas({ trip, selected, onAdded }: { trip: Trip; selected: 
                       }
                       return next;
                     });
+                    void (async () => {
+                      await syncPlaceMetadata(place.title, { ...rec, status: 'confirmed', option_group_id: null });
+                      for (const other of demoted) {
+                        await syncPlaceMetadata(other.title, { ...recordFor(other.id), status: 'idea', option_group_id: null });
+                      }
+                    })();
                     setMessage(`Selected "${place.title}" as confirmed.`);
                   }}
                 />
@@ -114,6 +123,7 @@ export function PlaceIdeas({ trip, selected, onAdded }: { trip: Trip; selected: 
                   disabled={busy}
                   onPress={() => {
                     updateRecord(place.id, { status: 'idea', option_group_id: null });
+                    void syncPlaceMetadata(place.title, { ...rec, status: 'idea', option_group_id: null });
                     setMessage(`Deferred "${place.title}" to Choose Later.`);
                   }}
                 />
