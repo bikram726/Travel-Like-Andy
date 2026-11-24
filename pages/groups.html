@@ -80,7 +80,7 @@
 .tla-groups .tlgr-departure-head .tlgr-eyebrow { color:var(--gold-deep); display:block; margin:0 0 1rem; }
 .tla-groups .tlgr-departure-head h2 { color:var(--midnight); }
 .tla-groups .tlgr-departure-head p { color:var(--muted-on-light); margin-top:1rem; }
-.tla-groups .tlgr-facts { max-width:760px; margin:2rem auto 0; display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; text-align:center; }
+.tla-groups .tlgr-facts { max-width:860px; margin:2rem auto 0; display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; text-align:center; }
 .tla-groups .tlgr-fact { background:var(--sandstone); border-radius:12px; padding:1.4rem 1rem; }
 .tla-groups .tlgr-fact-label { display:block; font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted-on-light); margin-bottom:0.4rem; }
 .tla-groups .tlgr-fact-value { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; color:var(--midnight); font-size:1.3rem; }
@@ -97,15 +97,15 @@
 .tla-groups .tlgr-thailand-gallery-head h3 { color:var(--midnight); font-size:1.35rem; margin:0; width:100%; }
 .tla-groups .tlgr-thailand-gallery-head h3 em { color:var(--gold-deep); font-style:italic; }
 .tla-groups .tlgr-thailand-gallery-head p { color:var(--muted-on-light); font-size:0.82rem; line-height:1.5; margin:0; }
-.tla-groups .tlgr-thailand-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.65rem; }
-.tla-groups .tlgr-thailand-grid .tlab-place { position:relative; overflow:hidden; display:flex; flex-direction:column; width:100%; margin:0; padding:0; border-radius:9px; border:1px solid rgba(18,53,91,0.1); background:var(--white); font:inherit; text-align:left; cursor:zoom-in; appearance:none; -webkit-appearance:none; transition:transform 0.28s cubic-bezier(.22,.61,.36,1), box-shadow 0.28s cubic-bezier(.22,.61,.36,1); }
+.tla-groups .tlgr-thailand-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.65rem; }
+.tla-groups .tlgr-thailand-grid .tlab-place { position:relative; overflow:hidden; display:flex; flex-direction:column; width:100%; margin:0; padding:0; border-radius:9px; border:1px solid rgba(18,53,91,0.1); background:var(--white); font:inherit; text-align:left; text-decoration:none; cursor:zoom-in; appearance:none; -webkit-appearance:none; transition:transform 0.28s cubic-bezier(.22,.61,.36,1), box-shadow 0.28s cubic-bezier(.22,.61,.36,1); }
 .tla-groups .tlgr-thailand-grid .tlab-place:hover { transform:translateY(-3px); box-shadow:0 12px 24px rgba(18,53,91,0.14); }
 .tla-groups .tlgr-thailand-grid .tlab-place:focus-visible { outline:2px solid var(--voyage); outline-offset:2px; }
 .tla-groups .tlgr-thailand-grid .tlab-place img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block; transition:transform 0.6s ease; }
 .tla-groups .tlgr-thailand-grid .tlab-place:hover img { transform:scale(1.05); }
-.tla-groups .tlgr-thailand-cap { display:block; padding:0.42rem 0.5rem 0.48rem; background:var(--white); }
-.tla-groups .tlgr-thailand-loc { display:block; font-size:0.54rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:0.1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.tla-groups .tlgr-thailand-title { display:block; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:0.86rem; color:var(--midnight); line-height:1.18; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tla-groups .tlgr-thailand-cap { display:block; flex:1; padding:0.48rem 0.55rem 0.55rem; background:var(--white); }
+.tla-groups .tlgr-thailand-loc { display:block; font-size:0.54rem; line-height:1.3; font-weight:600; letter-spacing:0.11em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:0.15rem; }
+.tla-groups .tlgr-thailand-title { display:block; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:0.88rem; color:var(--midnight); line-height:1.22; }
 .tla-groups .tlab-lightbox { position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:5vh 1.5rem; background:rgba(18,53,91,0.94); }
 .tla-groups .tlab-lightbox.tlab-lb-open { display:flex; }
 .tla-groups .tlab-lb-dialog { position:relative; max-width:min(1100px,92vw); max-height:90vh; }
@@ -174,8 +174,8 @@
     </div>
     <p class="tlgr-eyebrow">Corporate &middot; Meetings &middot; Incentives &middot; Weddings &middot; Friend Groups &middot; Curated Events</p>
     <h1>Travel Together. <em>Go Deeper.</em></h1>
-    <p class="tlgr-deck">From a team retreat to a wedding, a gathering of friends to a curated event — every group journey is planned personally, around the people traveling together.</p>
-    <a href="/contact" class="tlgr-btn tlgr-btn-primary">Send an Inquiry</a>
+    <p class="tlgr-deck">From an executive retreat to a destination wedding or a private circle of friends — every group journey is conducted personally by Andy, with unlisted access, private buyouts, and new seasonal tours now open for priority allocation.</p>
+    <a href="/contact" class="tlgr-btn tlgr-btn-primary">Reserve Priority Allocation</a>
     <a href="/contact" class="tlgr-btn tlgr-btn-secondary">Start the Conversation</a>
   </div></section>
 
@@ -219,14 +219,14 @@
 
   <section class="tlgr-departure tlgr-reveal">
     <div class="tlgr-departure-head">
-      <span class="tlgr-eyebrow">First Group Departure</span>
+      <span class="tlgr-eyebrow">Signature Thailand Journey &middot; New Bookings Open</span>
       <h2>From Wisconsin to <em>Thailand.</em></h2>
-      <p>Temples, history, mountains, and islands — fourteen days across four destinations, organized for a Wisconsin travel circle and built to feel like a shared journey, not a tour group.</p>
+      <p>Temples, private river sanctuaries, mountain estates, and quiet Andaman islands &mdash; fourteen days across four destinations, capped strictly at 8&ndash;14 guests. Our inaugural journey filled immediately; new bookings and private buyouts are now open for priority allocation.</p>
     </div>
     <div class="tlgr-facts">
-      <div class="tlgr-fact"><span class="tlgr-fact-label">Dates</span><span class="tlgr-fact-value">Oct 25 &ndash; Nov 7, 2027</span></div>
-      <div class="tlgr-fact"><span class="tlgr-fact-label">Group Size</span><span class="tlgr-fact-value">8&ndash;14 Travelers</span></div>
-      <div class="tlgr-fact"><span class="tlgr-fact-label">Status</span><span class="tlgr-fact-value">Sold Out</span></div>
+      <div class="tlgr-fact"><span class="tlgr-fact-label">Duration</span><span class="tlgr-fact-value">14 Days &middot; Private Buyout</span></div>
+      <div class="tlgr-fact"><span class="tlgr-fact-label">Private Capacity</span><span class="tlgr-fact-value">Strictly 8&ndash;14 Guests</span></div>
+      <div class="tlgr-fact"><span class="tlgr-fact-label">Availability</span><span class="tlgr-fact-value">New Bookings Open</span></div>
     </div>
     <div class="tlgr-tour-split">
       <div class="tlgr-stops">
@@ -300,9 +300,9 @@
       </div>
     </div>
     <div class="tlgr-departure-cta">
-      <p style="margin:0 0 0.5rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#7A5A2E;">Sold Out</p>
-      <p style="margin:0 0 1rem; font-size:0.95rem; line-height:1.6; color:rgba(18,53,91,0.88); max-width:560px;">This Thailand journey is currently full. Join the wait list now to be the first invited if a spot opens or a second departure is announced.</p>
-      <a href="/contact" class="tlgr-btn tlgr-btn-primary">Join the Wait List</a>
+      <p style="margin:0 0 0.5rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#7A5A2E;">Inaugural Journey Filled &middot; New Bookings Open</p>
+      <p style="margin:0 auto 1.4rem; font-size:0.95rem; line-height:1.65; color:rgba(18,53,91,0.88); max-width:580px;">Andy personally conducts only a select number of Thailand journeys each season so every sanctuary suite, private longtail charter, and hosted table is held exclusively for your party. Reserve your private allocation or group buyout before seasonal capacity closes.</p>
+      <a href="/contact" class="tlgr-btn tlgr-btn-primary">Reserve Private Allocation</a>
     </div>
   </section>
 
