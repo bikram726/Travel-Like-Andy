@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01T17:00:49.797Z",
+  "url": "https://www.travellikeandy.com/",
+  "viewport": 390,
+  "axeVersion": "4.14.1",
+  "counts": {
+    "violations": 1,
+    "incomplete": 1,
+    "passes": 24
+  },
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            "#tlah-explore > .tlah-section-head > .tlah-eyebrow"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.59 (foreground color: #6c7f93, background color: #f4efe6, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".tlah-behaviors > .tlah-section-head > .tlah-eyebrow"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.75 (foreground color: #71869d, background color: #ffffff, font size: 9.4pt (12.48px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".tla-footer-cue"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.09 (foreground color: #a4926a, background color: #12355b, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodeCount": 24
+    }
+  ]
+}

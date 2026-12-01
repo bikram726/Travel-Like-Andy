@@ -1,0 +1,269 @@
+{
+  "url": "https://www.travellikeandy.com",
+  "viewport": 390,
+  "date": "2026-12-01T17:24:44.050Z",
+  "tagScope": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "results": [
+    {
+      "path": "/",
+      "axeVersion": "4.14.1",
+      "passes": 24,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            [
+              "#tlah-explore > .tlah-section-head > .tlah-eyebrow"
+            ],
+            [
+              "#tlah-explore > .tlah-section-head > h2"
+            ],
+            [
+              "h2 > em"
+            ],
+            [
+              ".tlah-quote"
+            ],
+            [
+              ".tlah-quote > span"
+            ],
+            [
+              ".tlah-affiliation"
+            ],
+            [
+              ".tlah-behaviors > .tlah-section-head > .tlah-eyebrow"
+            ],
+            [
+              ".tlah-behaviors > .tlah-section-head > h2"
+            ],
+            [
+              ".tlah-behavior:nth-child(1) > h3"
+            ],
+            [
+              ".tlah-behavior:nth-child(1) > p"
+            ],
+            [
+              ".tlah-behavior:nth-child(2) > h3"
+            ],
+            [
+              ".tlah-behavior:nth-child(2) > p"
+            ],
+            [
+              ".tlah-behavior:nth-child(3) > h3"
+            ],
+            [
+              ".tlah-behavior:nth-child(3) > p"
+            ],
+            [
+              ".tlah-behavior:nth-child(4) > h3"
+            ],
+            [
+              ".tlah-behavior:nth-child(4) > p"
+            ],
+            [
+              ".tlah-invite > h2"
+            ],
+            [
+              ".tlah-invite > .tlah-btn.tlah-btn-primary[href$=\"contact\"]"
+            ],
+            [
+              ".tlah-signature-line"
+            ],
+            [
+              ".tla-footer-cue"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 24
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "axeVersion": "4.14.1",
+      "passes": 23,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            [
+              ".tla-footer-cue"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/bespoke",
+      "axeVersion": "4.14.1",
+      "passes": 23,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            [
+              ".tla-footer-cue"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/corporate",
+      "axeVersion": "4.14.1",
+      "passes": 26,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            [
+              ".tla-footer-cue"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodeCount": 2
+        }
+      ]
+    },
+    {
+      "path": "/collections",
+      "axeVersion": "4.14.1",
+      "passes": 26,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            [
+              ".tla-footer-cue"
+            ]
+          ]
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "help": "Links must be distinguishable without relying on color",
+          "nodes": [
+            [
+              "#tlco-sqs-form > p > a[href$=\"privacy-policy\"]"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 1
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "path": "/contact",
+      "axeVersion": "4.14.1",
+      "passes": 27,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            [
+              ".tlact-form-hint > a[href$=\"privacy-policy\"]"
+            ],
+            [
+              ".tla-footer-cue"
+            ]
+          ]
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "path": "/journal",
+      "axeVersion": "4.14.1",
+      "passes": 22,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            [
+              ".tla-footer-cue"
+            ]
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 15
+        }
+      ]
+    },
+    {
+      "path": "/access-and-care",
+      "axeVersion": "4.14.1",
+      "passes": 22,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            [
+              ".tla-footer-cue"
+            ]
+          ]
+        }
+      ],
+      "incomplete": []
+    }
+  ]
+}

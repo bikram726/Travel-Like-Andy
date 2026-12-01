@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "",
+    "about",
+    "bespoke",
+    "corporate",
+    "collections",
+    "contact",
+    "journal",
+    "access-and-care"
+  ],
+  "internal_unique_links": 20,
+  "checked": 20,
+  "failures": [
+    {
+      "url": "https://www.travellikeandy.com/advisor-resources",
+      "status": 404,
+      "error": "HTTPError"
+    },
+    {
+      "url": "https://www.travellikeandy.com/travel-book",
+      "status": 404,
+      "error": "HTTPError"
+    }
+  ]
+}

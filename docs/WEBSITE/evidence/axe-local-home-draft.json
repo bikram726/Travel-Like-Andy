@@ -1,0 +1,52 @@
+{
+  "url": "local draft",
+  "viewport": 390,
+  "axeVersion": "4.14.1",
+  "counts": {
+    "violations": 2,
+    "incomplete": 2,
+    "passes": 15
+  },
+  "violations": [
+    {
+      "id": "document-title",
+      "impact": "serious",
+      "help": "Documents must have <title> element to aid in navigation",
+      "nodes": [
+        {
+          "target": [
+            "html"
+          ],
+          "summary": "Fix any of the following:\n  Document does not have a non-empty <title> element"
+        }
+      ]
+    },
+    {
+      "id": "html-has-lang",
+      "impact": "serious",
+      "help": "<html> element must have a lang attribute",
+      "nodes": [
+        {
+          "target": [
+            "html"
+          ],
+          "summary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+        }
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "help": "Elements must only use permitted ARIA attributes",
+      "nodeCount": 1
+    },
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodeCount": 7
+    }
+  ]
+}

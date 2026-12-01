@@ -1,0 +1,30 @@
+# Website Engineering Progress
+
+**Updated:** 2026-12-01
+
+## Completed this cycle
+
+- Re-read the master website mission and audited the root Squarespace source map without touching AndyGo or the nested demo repo.
+- Captured the current public homepage HTML and desktop/mobile screenshots before any publication attempt.
+- Verified eight live pages return HTTP 200 and crawled 20 unique internal links; found `/travel-book` and `/advisor-resources` 404.
+- Ran Chromium responsive checks at 320/390/768/1280/1440 on the live homepage and integrated draft. No horizontal overflow was observed. Live mobile nav opened/closed.
+- Ran Lighthouse 13.6.0 on live mobile and desktop; ran axe-core 4.14.1 on eight live pages.
+- Fixed unsupported claims in the integrated draft, added a standalone-preview width correction, pinned the hero image to an immutable commit, and saved local draft screenshots.
+- Completed source-only security review; found advisor portal content without source-level access control and kept it out of the release scope.
+
+## Current status
+
+**Production release: HOLD.** Squarespace OAuth reauthentication is required; the computer-use browser host is unavailable. The live `tlah-*` homepage Code Block does not match the tracked local homepage source. No live edits or publication occurred.
+
+## Next actions
+
+1. Reconnect the Squarespace app and open the existing Travel Like Andy site in an authorized browser session.
+2. Back up live Home Code Block, native navigation, footer, CSS, and injections; reconcile the live block with the integrated draft.
+3. Fix unsupported live story copy, use Plan My Trip, point About to `/#meet-andy`, resolve the two 404 links, and address shared contrast issues.
+4. Improve mobile hero image delivery and defer/remove unused homepage scripts where supported by Squarespace.
+5. Keep advisor trade reports unpublished until native page/file protection is confirmed.
+6. Publish only the reviewed website files; rerun live browser, axe, Lighthouse, forms, and route checks.
+
+## Scope guard
+
+No files under `app/` or `sites/travellikeandy-demo/` were changed. Existing unrelated modified/untracked files remain in the working tree and must not be staged as part of the website-only release.

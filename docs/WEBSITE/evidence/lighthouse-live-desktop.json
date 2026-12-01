@@ -1,0 +1,40 @@
+{
+  "lighthouseVersion": "13.6.0",
+  "url": "https://www.travellikeandy.com/",
+  "finalUrl": "https://www.travellikeandy.com/",
+  "formFactor": "desktop",
+  "categories": {
+    "performance": 85,
+    "accessibility": 96,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "largest-contentful-paint": "2.4\u00a0s",
+    "first-contentful-paint": "1.0\u00a0s",
+    "total-blocking-time": "50\u00a0ms",
+    "cumulative-layout-shift": "0.006",
+    "speed-index": "1.4\u00a0s",
+    "interactive": "2.5\u00a0s"
+  },
+  "opportunities": [
+    {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0,
+      "displayValue": "Est savings of 839\u00a0KiB"
+    },
+    {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 313\u00a0KiB"
+    }
+  ],
+  "lcpElement": {
+    "selector": "div.tlah-visual > div.tlah-photo-stage > div.tlah-photo-frame > img.tlah-photo",
+    "snippet": "<img class=\"tlah-photo is-active\" data-scene=\"0\" src=\"https://raw.githubusercontent.com/bikram726/Travel-Like-Andy/c81d03c/asset\u2026\" width=\"1431\" height=\"1073\" alt=\"A longtail boat on the sea near Koh Yao Noi, Thailand\" fetchpriority=\"high\">",
+    "fetchpriority": null
+  },
+  "imageDeliveryEstimatedSavingsBytes": null
+}
