@@ -1,4 +1,3 @@
-<meta charset="utf-8">
 <!--
 Travel Like Andy — integrated homepage draft
 Paste into a centered Squarespace 7.1 Fluid Engine Code Block only after review.
@@ -124,6 +123,58 @@ This file is a draft; saving it to Squarespace is a separate publication step.
 @media (prefers-reduced-motion: reduce) {
   .tla-home-draft *, .tla-home-draft *::before, .tla-home-draft *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Preserve the complete photograph and its caption at every viewport. */
+.tla-home-draft__photo {
+  min-height: 0;
+  aspect-ratio: 1431 / 1073;
+}
+.tla-home-draft__photo img {
+  object-fit: contain;
+  transform: none;
+  transition: none;
+}
+.tla-home-draft__photo:hover img { transform: none; }
+
+/* The site's tablet and mobile header overlays the Fluid Engine region. */
+@media (max-width: 800px) {
+  .tla-home-draft__hero { padding-top: 148px; }
+}
+@media (max-width: 680px) {
+  .tla-home-draft__hero { padding-top: 104px; }
+}
+
+/* Andy's field portrait keeps its original upright framing. */
+.tla-home-draft__andy-grid {
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1fr);
+  grid-template-areas: "portrait heading" "portrait story";
+  row-gap: 24px;
+  align-content: center;
+}
+.tla-home-draft .tla-home-draft__andy h2 { color: var(--tla-paper) !important; }
+.tla-home-draft__andy-aside { grid-area: heading; align-self: end; }
+.tla-home-draft__andy-copy { grid-area: story; align-self: start; }
+.tla-home-draft__portrait { grid-area: portrait; align-self: center; width: min(100%, 380px); }
+.tla-home-draft__portrait img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; }
+.tla-home-draft__portrait figcaption {
+  display: flex; align-items: center; gap: 12px; padding-top: 12px;
+  color: var(--tla-gold); font-size: .82rem; letter-spacing: .04em;
+}
+.tla-home-draft__portrait figcaption::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+@media (max-width: 760px) {
+  .tla-home-draft__andy-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "heading" "portrait" "story";
+    row-gap: 28px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tla-home-draft__portrait.is-in-view { animation: tla-portrait-arrive .65s ease-out both; }
+  @keyframes tla-portrait-arrive {
+    from { transform: translateY(8px); opacity: .88; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
 </style>
 
 <div class="tla-home-draft">
@@ -179,6 +230,10 @@ This file is a draft; saving it to Squarespace is a separate publication step.
         <p class="tla-home-draft__eyebrow">The person behind the plan</p>
         <h2 id="tla-home-andy-title">Travel is personal. So is the planning.</h2>
       </div>
+      <figure class="tla-home-draft__portrait">
+        <img src="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/697dd58b-30f4-4b61-bfca-d43ca3e66896/andy-la-fortuna-UPRIGHT.jpg" alt="Andy at the base of La Fortuna Waterfall in Costa Rica" width="1431" height="1908" loading="lazy" decoding="async">
+        <figcaption>La Fortuna, Costa Rica</figcaption>
+      </figure>
       <div class="tla-home-draft__andy-copy">
         <p>I’m Andy Eisenmann, a <strong>Certified Fora Travel Partner</strong>. I’ve sung opera for the King of Thailand, hiked in the Himalayas, hunted down crispy pork at midnight street stalls in Chiang Mai, and inspected oceanfront suites from Baja to the Andaman Sea.</p>
         <p>My approach is simple: listen to what excites you, recommend hotels where I know how the stay genuinely feels, unlock Fora Travel partner perks where they matter, and leave breathing room for the unscripted moments you’ll talk about for decades.</p>
@@ -203,3 +258,17 @@ This file is a draft; saving it to Squarespace is a separate publication step.
     </div>
   </section>
 </div>
+<script>
+(() => {
+  const portrait = document.querySelector('#meet-andy .tla-home-draft__portrait');
+  if (!portrait || !('IntersectionObserver' in window) ||
+      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      portrait.classList.add('is-in-view');
+      observer.disconnect();
+    }
+  }, { threshold: 0.15 });
+  observer.observe(portrait);
+})();
+</script>
