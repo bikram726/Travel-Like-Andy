@@ -9,6 +9,7 @@
 - `pages/home-integrated-draft.html` is the reviewed one-page homepage draft. Its anecdotal copy now matches the current About source, and its hero image URL is pinned.
 - Live public baseline and current HTML backup are in `docs/WEBSITE/evidence/`; screenshots are in `docs/WEBSITE/screenshots/`.
 - The actual live homepage remains unchanged. It still has a separate About nav route and unverified travel anecdotes.
+- Website-only source/docs were pushed to `origin/claude/quirky-ritchie-z102u6` at commit `7d1a06f`; no app/demo files were included.
 
 ## Verification
 

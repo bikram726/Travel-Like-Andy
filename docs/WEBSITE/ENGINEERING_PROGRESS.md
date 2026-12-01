@@ -16,6 +16,8 @@
 
 **Production release: HOLD.** Squarespace OAuth reauthentication is required; the computer-use browser host is unavailable. The live `tlah-*` homepage Code Block does not match the tracked local homepage source. No live edits or publication occurred.
 
+The website-only preparation package was committed and pushed to `origin/claude/quirky-ritchie-z102u6` as `7d1a06f` (`Prepare Travel Like Andy homepage release`). No app/demo files were part of that commit.
+
 ## Next actions
 
 1. Reconnect the Squarespace app and open the existing Travel Like Andy site in an authorized browser session.

@@ -8,6 +8,8 @@
 
 The approved integrated homepage has been improved locally and verified at five CSS viewport widths. The current live Squarespace website was audited and backed up before editing. It has not been changed: the Squarespace connection requires reauthentication, the browser automation host is unavailable, and the live homepage Code Block does not match the repository's existing `pages/home.html` source.
 
+The website-only preparation package was pushed to GitHub in commit `7d1a06f` on `claude/quirky-ritchie-z102u6`. No app/demo files were included. This push is not a Squarespace publication.
+
 ## Implemented locally
 
 - Integrated homepage draft with the approved headline, Plan My Trip action, three service routes, Meet Andy anchor, destination inspiration, and closing inquiry action.
