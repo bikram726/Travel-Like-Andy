@@ -1,0 +1,205 @@
+<meta charset="utf-8">
+<!--
+Travel Like Andy — integrated homepage draft
+Paste into a centered Squarespace 7.1 Fluid Engine Code Block only after review.
+This file is a draft; saving it to Squarespace is a separate publication step.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+:root:not(:has(#siteWrapper)) { overflow-x: clip; }
+:root:not(:has(#siteWrapper)) body { margin: 0; }
+:root:not(:has(#siteWrapper)) .tla-home-draft { width: 100% !important; left: 0 !important; }
+
+.tla-home-draft {
+  --tla-ink: #111820;
+  --tla-midnight: #12355B;
+  --tla-gold: #C9A96E;
+  --tla-paper: #F4EFE6;
+  --tla-white: #FFFFFF;
+  --tla-muted: #59636A;
+  --tla-rule: rgba(17, 24, 32, .18);
+  width: var(--tla-viewport-width, 100vw) !important;
+  max-width: none !important;
+  position: relative !important;
+  left: calc(50% - var(--tla-viewport-width, 100vw) / 2) !important;
+  overflow: hidden !important;
+  background: var(--tla-paper) !important;
+  color: var(--tla-ink) !important;
+  font: 400 17px/1.65 'Source Sans 3', 'Segoe UI', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+}
+.tla-home-draft *, .tla-home-draft *::before, .tla-home-draft *::after { box-sizing: border-box; }
+.tla-home-draft :is(h1,h2,h3,p,figure,blockquote) { margin: 0; }
+.tla-home-draft a { color: inherit; }
+.tla-home-draft h1, .tla-home-draft h2, .tla-home-draft h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.025em;
+}
+.tla-home-draft h1 { max-width: 11ch; font-size: clamp(3.3rem, 7.4vw, 7.1rem); }
+.tla-home-draft h2 { font-size: clamp(2.8rem, 5.7vw, 5.4rem); }
+.tla-home-draft h3 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); }
+.tla-home-draft__inner { width: min(1200px, calc(100% - 2 * clamp(22px, 6vw, 84px))); margin: 0 auto; }
+.tla-home-draft__eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  color: #725A20; font-size: .75rem; font-weight: 700; letter-spacing: .15em; line-height: 1.4; text-transform: uppercase;
+}
+.tla-home-draft__eyebrow::before { width: 28px; height: 1px; background: currentColor; content: ''; }
+.tla-home-draft__hero { padding: clamp(46px, 7vw, 92px) 0 clamp(70px, 10vw, 132px); }
+.tla-home-draft__hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: clamp(44px, 8vw, 112px); }
+.tla-home-draft__hero-copy { padding: 16px 0; }
+.tla-home-draft__hero h1 { margin-top: 26px; }
+.tla-home-draft__hero h1 span { color: #8D7025; }
+.tla-home-draft__intro { max-width: 48ch; margin-top: 24px; color: #3F4A50; font-size: clamp(1.08rem, 1.5vw, 1.3rem); }
+.tla-home-draft__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 28px; margin-top: 32px; }
+.tla-home-draft__button {
+  display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 16px;
+  padding: 13px 22px; border: 1px solid var(--tla-midnight); background: var(--tla-midnight); color: white !important;
+  font-size: .79rem; font-weight: 700; letter-spacing: .11em; text-decoration: none !important; text-transform: uppercase;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.tla-home-draft__button:hover, .tla-home-draft__button:focus-visible { border-color: #725A20; background: #725A20; transform: translateY(-2px); }
+.tla-home-draft__text-link { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.tla-home-draft__text-link span { transition: transform .2s ease; }
+.tla-home-draft__text-link:hover span, .tla-home-draft__text-link:focus-visible span { transform: translateX(4px); }
+.tla-home-draft__signature { margin-top: 34px !important; color: var(--tla-muted); font-size: .93rem; }
+.tla-home-draft__photo { position: relative; min-height: 540px; overflow: hidden; background: #D5D1C8; }
+.tla-home-draft__photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.tla-home-draft__photo:hover img { transform: scale(1.025); }
+.tla-home-draft__photo figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 44px 22px 18px; background: linear-gradient(transparent, rgba(5,7,11,.72)); color: white; font-size: .84rem; letter-spacing: .04em; }
+.tla-home-draft__offerings { padding: clamp(68px, 9vw, 112px) 0; background: var(--tla-white); }
+.tla-home-draft__section-head { display: grid; grid-template-columns: 1fr .65fr; align-items: end; gap: 36px; margin-bottom: 42px; }
+.tla-home-draft__section-head h2 { max-width: 11ch; margin-top: 18px; }
+.tla-home-draft__section-head > p { max-width: 42ch; color: var(--tla-muted); }
+.tla-home-draft__service { display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(210px, .55fr) 32px; align-items: center; gap: 22px; padding: 24px 0; border-top: 1px solid var(--tla-rule); text-decoration: none; }
+.tla-home-draft__service:last-child { border-bottom: 1px solid var(--tla-rule); }
+.tla-home-draft__number { color: #8D7025; font-size: .77rem; font-weight: 700; letter-spacing: .12em; }
+.tla-home-draft__service p { max-width: 36ch; color: var(--tla-muted); font-size: .96rem; }
+.tla-home-draft__service-arrow { justify-self: end; font-size: 1.4rem; transition: transform .2s ease; }
+.tla-home-draft__service:hover .tla-home-draft__service-arrow, .tla-home-draft__service:focus-visible .tla-home-draft__service-arrow { transform: translateX(5px); }
+.tla-home-draft__andy { padding: clamp(76px, 11vw, 140px) 0; background: var(--tla-midnight); color: var(--tla-paper); }
+.tla-home-draft__andy-grid { display: grid; grid-template-columns: .7fr 1fr; gap: clamp(48px, 10vw, 144px); align-items: start; }
+.tla-home-draft__andy-aside { position: static; }
+.tla-home-draft__andy .tla-home-draft__eyebrow { color: var(--tla-gold); }
+.tla-home-draft__andy h2 { margin-top: 22px; }
+.tla-home-draft__andy-copy { max-width: 62ch; color: rgba(245,242,235,.83); }
+.tla-home-draft__andy-copy p + p { margin-top: 20px; }
+.tla-home-draft__andy-copy strong { color: var(--tla-white); font-weight: 600; }
+.tla-home-draft__andy-mark { margin-top: 32px !important; color: var(--tla-gold); font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.tla-home-draft__places { padding: clamp(62px, 8vw, 96px) 0; background: #EAE5DA; }
+.tla-home-draft__places-row { display: grid; grid-template-columns: .65fr 1fr; align-items: center; gap: 40px; }
+.tla-home-draft__places h2 { margin-top: 15px; font-size: clamp(2.5rem, 4vw, 3.8rem); }
+.tla-home-draft__places-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.tla-home-draft__place { padding: 8px 15px; border: 1px solid rgba(17,24,32,.28); color: #283138; font-size: .86rem; }
+.tla-home-draft__closing { padding: clamp(78px, 11vw, 138px) 0; background: var(--tla-paper); text-align: center; }
+.tla-home-draft__closing .tla-home-draft__eyebrow { justify-content: center; }
+.tla-home-draft__closing h2 { max-width: 13ch; margin: 22px auto 0; }
+.tla-home-draft__closing p { max-width: 48ch; margin: 22px auto 0; color: var(--tla-muted); }
+.tla-home-draft__closing .tla-home-draft__button { margin-top: 30px; }
+.tla-home-draft :focus-visible { outline: 3px solid #9A771E; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .tla-home-draft { font-size: 16px; }
+  .tla-home-draft__hero { padding-top: 38px; }
+  .tla-home-draft__hero-grid, .tla-home-draft__section-head, .tla-home-draft__andy-grid, .tla-home-draft__places-row { grid-template-columns: 1fr; }
+  .tla-home-draft__hero-grid { gap: 34px; }
+  .tla-home-draft__hero h1 { max-width: 10ch; font-size: clamp(3.45rem, 13vw, 5.3rem); }
+  .tla-home-draft__photo { min-height: 0; aspect-ratio: 4 / 4.6; }
+  .tla-home-draft__photo img { min-height: 0; height: 100%; }
+  .tla-home-draft__section-head { gap: 18px; margin-bottom: 28px; }
+  .tla-home-draft__service { grid-template-columns: 34px minmax(0, 1fr) 24px; gap: 10px 14px; }
+  .tla-home-draft__service p { grid-column: 2; }
+  .tla-home-draft__service-arrow { grid-column: 3; grid-row: 1 / span 2; }
+  .tla-home-draft__andy-aside { position: static; }
+  .tla-home-draft__places-row { gap: 25px; }
+  .tla-home-draft__places-list { justify-content: flex-start; }
+}
+@media (max-width: 420px) {
+  .tla-home-draft__inner { width: calc(100% - 40px); }
+  .tla-home-draft__actions { align-items: flex-start; flex-direction: column; gap: 17px; }
+  .tla-home-draft__photo { aspect-ratio: 1 / 1.08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tla-home-draft *, .tla-home-draft *::before, .tla-home-draft *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+</style>
+
+<div class="tla-home-draft">
+  <section class="tla-home-draft__hero" aria-labelledby="tla-home-title">
+    <div class="tla-home-draft__inner tla-home-draft__hero-grid">
+      <div class="tla-home-draft__hero-copy">
+        <p class="tla-home-draft__eyebrow">Andy Eisenmann · Personal Travel Advisor</p>
+        <h1 id="tla-home-title">Travel, conducted <span>around you.</span></h1>
+        <p class="tla-home-draft__intro">Andy listens first and shapes the trip around the traveler’s interests, pace and people.</p>
+        <div class="tla-home-draft__actions">
+          <a class="tla-home-draft__button" href="/contact">Plan My Trip <span aria-hidden="true">→</span></a>
+          <a class="tla-home-draft__text-link" href="#meet-andy">Meet Andy <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="tla-home-draft__signature">Curated Personally.</p>
+      </div>
+      <figure class="tla-home-draft__photo">
+        <picture>
+          <source type="image/webp" srcset="https://raw.githubusercontent.com/bikram726/Travel-Like-Andy/7b8290bec7d18a1fb8e2a3f6421b4e60f4ce3361/assets/photos/optimized/leisure-koh-yao-noi-longtail-boat-480.webp 480w, https://raw.githubusercontent.com/bikram726/Travel-Like-Andy/7b8290bec7d18a1fb8e2a3f6421b4e60f4ce3361/assets/photos/optimized/leisure-koh-yao-noi-longtail-boat-768.webp 768w, https://raw.githubusercontent.com/bikram726/Travel-Like-Andy/7b8290bec7d18a1fb8e2a3f6421b4e60f4ce3361/assets/photos/optimized/leisure-koh-yao-noi-longtail-boat-1431.webp 1431w" sizes="(max-width: 420px) calc(100vw - 40px), (max-width: 760px) calc(100vw - 44px), (max-width: 1280px) 44vw, 600px">
+          <img src="https://raw.githubusercontent.com/bikram726/Travel-Like-Andy/3a6bb26cc4a11840acdcef8429e235f32134d2aa/assets/photos/leisure-koh-yao-noi-longtail-boat.jpg" alt="A traditional longtail boat crossing turquoise water near Koh Yao Noi, Thailand" width="1431" height="1073" fetchpriority="high">
+        </picture>
+        <figcaption>Koh Yao Noi · Andaman Sea, Thailand</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tla-home-draft__offerings" aria-labelledby="tla-home-services-title">
+    <div class="tla-home-draft__inner">
+      <div class="tla-home-draft__section-head">
+        <div>
+          <p class="tla-home-draft__eyebrow">Ways to travel</p>
+          <h2 id="tla-home-services-title">A good trip starts with what matters to you.</h2>
+        </div>
+        <p>From the first idea to the details that make a stay feel right, choose the kind of help you need and start a conversation.</p>
+      </div>
+      <a class="tla-home-draft__service" href="/bespoke">
+        <span class="tla-home-draft__number">01</span><h3>Private journeys</h3>
+        <p>Made-to-measure travel shaped around your pace, interests, and people.</p><span class="tla-home-draft__service-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="tla-home-draft__service" href="/corporate">
+        <span class="tla-home-draft__number">02</span><h3>Group travel</h3>
+        <p>Small-group journeys and shared experiences, planned with care.</p><span class="tla-home-draft__service-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="tla-home-draft__service" href="/collections">
+        <span class="tla-home-draft__number">03</span><h3>Andy's Stay Edits</h3>
+        <p>Firsthand hotel perspective, room guidance, and thoughtful recommendations.</p><span class="tla-home-draft__service-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="tla-home-draft__andy" id="meet-andy" aria-labelledby="tla-home-andy-title">
+    <div class="tla-home-draft__inner tla-home-draft__andy-grid">
+      <div class="tla-home-draft__andy-aside">
+        <p class="tla-home-draft__eyebrow">The person behind the plan</p>
+        <h2 id="tla-home-andy-title">Travel is personal. So is the planning.</h2>
+      </div>
+      <div class="tla-home-draft__andy-copy">
+        <p>I’m Andy Eisenmann, a <strong>Certified Fora Travel Partner</strong>. I’ve sung opera for the King of Thailand, hiked in the Himalayas, hunted down crispy pork at midnight street stalls in Chiang Mai, and inspected oceanfront suites from Baja to the Andaman Sea.</p>
+        <p>My approach is simple: listen to what excites you, recommend hotels where I know how the stay genuinely feels, unlock Fora Travel partner perks where they matter, and leave breathing room for the unscripted moments you’ll talk about for decades.</p>
+        <p class="tla-home-draft__andy-mark">No call centers. No templates. Just great planning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tla-home-draft__places" aria-labelledby="tla-home-places-title">
+    <div class="tla-home-draft__inner tla-home-draft__places-row">
+      <div><p class="tla-home-draft__eyebrow">Start anywhere</p><h2 id="tla-home-places-title">Where are you drawn to?</h2></div>
+      <p class="tla-home-draft__places-list" aria-label="Destination inspiration"><span class="tla-home-draft__place">Italy</span><span class="tla-home-draft__place">Japan</span><span class="tla-home-draft__place">Thailand</span><span class="tla-home-draft__place">Greece</span><span class="tla-home-draft__place">Somewhere new</span></p>
+    </div>
+  </section>
+
+  <section class="tla-home-draft__closing" aria-labelledby="tla-home-closing-title">
+    <div class="tla-home-draft__inner">
+      <p class="tla-home-draft__eyebrow">Your trip, your way</p>
+      <h2 id="tla-home-closing-title">Tell me what you have in mind.</h2>
+      <p>A place you can’t stop thinking about, a reason to get everyone together, or simply a feeling you want the trip to have. We can start there.</p>
+      <a class="tla-home-draft__button" href="/contact">Plan My Trip <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</div>
