@@ -8,14 +8,14 @@
 
 The approved integrated homepage has been improved locally and verified at five CSS viewport widths. The current live Squarespace website was audited and backed up before editing. It has not been changed: the Squarespace connection requires reauthentication, the browser automation host is unavailable, and the live homepage Code Block does not match the repository's existing `pages/home.html` source.
 
-The website-only preparation package was pushed to GitHub in commit `7d1a06f` on `claude/quirky-ritchie-z102u6`. No app/demo files were included. This push is not a Squarespace publication.
+The website-only preparation package was pushed to GitHub in commit `7d1a06f` on `claude/quirky-ritchie-z102u6`; optimized hero derivatives followed in `7b8290b`. No app/demo files were included. This push is not a Squarespace publication.
 
 ## Implemented locally
 
 - Integrated homepage draft with the approved headline, Plan My Trip action, three service routes, Meet Andy anchor, destination inspiration, and closing inquiry action.
 - Replaced unsupported anecdotes in the draft with facts supported by the current About page.
 - Added a local preview width override; verified no horizontal overflow at 320, 390, 768, 1280, and 1440 CSS px.
-- Pinned the genuine hero image URL to commit `3a6bb26cc4a11840acdcef8429e235f32134d2aa`.
+- Added three metadata-free, responsive WebP derivatives of Andy's authentic hero photo; the largest is 79% smaller than the original JPEG. WebP sources are commit-pinned, with the original JPEG as fallback.
 - Added architecture, audit, code review, security, QA, asset, tool evaluation, handoff, and release documentation.
 
 ## Live baseline

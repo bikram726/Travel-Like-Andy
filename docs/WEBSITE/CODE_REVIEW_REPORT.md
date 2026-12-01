@@ -24,7 +24,8 @@ The integrated draft is structurally reviewable, but it is not yet a verified Sq
 
 - One `h1`, unique IDs, meaningful `alt`, intrinsic image dimensions, high-priority hero image, and approved route links.
 - CSS-only hover/focus feedback and `prefers-reduced-motion` override; no animation dependency or JavaScript.
-- Hero photo URL is pinned to commit `3a6bb26cc4a11840acdcef8429e235f32134d2aa`; an HTTP check returned `200 image/jpeg`.
+- Hero photo uses WebP `srcset` derivatives pinned to commit `7b8290bec7d18a1fb8e2a3f6421b4e60f4ce3361`, with the original JPEG pinned as fallback to commit `3a6bb26cc4a11840acdcef8429e235f32134d2aa`; HTTP checks returned 200 for all four assets.
+- The three metadata-free derivatives keep the original 4:3 photo composition. The 1431px WebP is 76,494 bytes versus 358,072 bytes for the source JPEG.
 - The source story was corrected to align with the current About page.
 
 ## Checks not completed

@@ -22,6 +22,8 @@
 
 The self-contained draft was rendered using Chrome DevTools Protocol device emulation (Chromium 158). A local wrapper supplied the viewport meta tag that Squarespace normally provides outside a Code Block.
 
+The hero `picture` loaded at every tested width. At device scale 1 it selected the 480px derivative at 320/390/768 and the 768px derivative at 1280/1440; at 390px and device scale 2 it selected the 768px derivative. The original JPEG remains the fallback.
+
 | CSS width | `innerWidth` | document `scrollWidth` | overflowing child elements |
 | ---: | ---: | ---: | ---: |
 | 320 | 320 | 320 | 0 |
