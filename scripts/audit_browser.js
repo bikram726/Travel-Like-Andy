@@ -8,12 +8,14 @@
   const ratio = (a,b) => (Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
   const lowContrast = [];
   const root = document.documentElement;
-  const scope = document.querySelector('[class^="tla-"][class$="-wrap"]');
+  const scope = document.querySelector('.tla-home-draft, [class^="tla-"][class$="-wrap"]');
   for (const el of document.querySelectorAll('p,label,a,button,h1,h2,h3,figcaption,[class*="eyebrow"],[class*="fact-value"],[class*="fact-label"]')) {
     if (!(scope?.contains(el) || el.closest('.tla-footer'))) continue;
     const style = getComputedStyle(el), r = el.getBoundingClientRect();
     if (!r.width || !r.height || style.visibility === 'hidden') continue;
     if (!el.textContent.trim()) continue;
+    if (el.children.length === 1 && el.firstElementChild.matches('a') &&
+        el.textContent.trim() === el.firstElementChild.textContent.trim()) continue;
     const chain = [];
     for (let parent=el; parent; parent=parent.parentElement) chain.unshift(parent);
     let bg=[255,255,255], opacity=1, hasImage=false;
