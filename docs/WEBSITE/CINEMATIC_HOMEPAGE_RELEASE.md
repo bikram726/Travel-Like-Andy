@@ -20,7 +20,7 @@ The following staged filenames correspond to the five site-relative media paths 
 | `tla-cinematic-chiang-mai.webp` | Balcony view from Eastin Tan room 721 |
 | `tla-cinematic-koh-lanta.webp` | Sunset from the personal travel archive |
 
-After clearance, upload the files to the existing site's file storage or its approved media host. Copy the actual served URLs into both homepage sources if the host assigns different names. The `/s/` paths are proposed upload destinations. Confirm all four images decode and the MP4 responds to a byte-range request before deploying the block.
+Squarespace now hosts all five files at the listed `/s/` paths. Each returned HTTP 200 and matched the local file byte for byte. The MP4 also returned HTTP 206 to a byte-range request. The staging duplicate is named Cinematic Homepage Preview at `/home-2`. It uses a page password and Hide Page from Search Results. Anonymous access returned the Squarespace password prompt.
 
 ## Verification
 
@@ -30,7 +30,7 @@ At 390 pixels the three-run Chrome median LCP was 2.09 seconds versus 2.12 secon
 
 For a repeatable smoke test with Chrome and Playwright available, run `node scripts/check_homepage_film.cjs <preview-url>`. It checks the primary heading, contrast, width, deferred loading and keyboard playback and replay.
 
-The current public home, About, Bespoke, Groups, Collections, Contact and Privacy Policy routes all returned HTTP 200. All three homepage inquiry CTAs target `/contact`. The existing Stay Edits link targets `/collections`, where the public heading is “Small-group departures, personally led.” Resolve that content mismatch with Andy before signoff. The native About navigation currently points at `/about`; the homepage “Meet Andy” link targets its integrated story.
+The current public home, About, Bespoke, Groups, Collections, Contact and Privacy Policy routes all returned HTTP 200. All three homepage inquiry CTAs target `/contact`. The staging version keeps the Stay Edits description visible as plain text. The old service link led to the group departures page and the candidate hotel-review route returned HTTP 404. The native About navigation currently points at `/about`; the homepage “Meet Andy” link targets its integrated story.
 
 ## Production and rollback
 
