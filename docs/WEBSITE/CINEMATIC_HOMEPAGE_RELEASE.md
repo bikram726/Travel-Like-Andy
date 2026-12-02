@@ -24,6 +24,8 @@ Squarespace now hosts all five files at the listed `/s/` paths. Each returned HT
 
 ## Verification
 
+The reviewed Code Block was saved to the password-protected duplicate on December 2. A visitor entered its review password on the public domain, played the complete film and restarted it with Replay film. Squarespace’s mobile preview displayed the portrait, poster and moving footage. The public root still serves the previous homepage. Physical iPhone Safari testing and approval of this hosted preview are pending.
+
 The private preview uses the public site's captured header, Fluid Engine container, footer and styles. Platform scripts and analytics are excluded from the private copy. QA covered Chrome and Windows WebKit at 320, 360, 390, 768, 1280 and 1440 CSS pixels. Both engines loaded the poster, deferred the MP4 until interaction, played and replayed the film, and entered fullscreen. All twelve checks found one H1, working keyboard focus and no measured horizontal overflow or page errors. Chrome also passed a full-duration viewing, a forced media error and recovery, and a check of the direct link with scripting disabled. The review recording shows playback inside this homepage.
 
 At 390 pixels the three-run Chrome median LCP was 2.09 seconds versus 2.12 seconds for the prior block, on the same local shell with 4× CPU throttling, 75 ms latency and a 10 Mbps download limit. In a separate unthrottled Windows WebKit comparison, median LCP was 4.49 seconds versus 3.15 seconds for the previous block. Its largest element was the existing hero image. This exceeds the 2.5-second goal. Check actual iPhone Safari performance on the protected Squarespace preview before release. Production field performance remains unmeasured.
