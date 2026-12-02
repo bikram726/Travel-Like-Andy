@@ -264,7 +264,8 @@
     ['Custom Vacation', 'Private journey'],
     ['Destination Planning', 'Private journey']
   ]);
-  var requestedType = journeyTypes.get(new URLSearchParams(location.search).get('topic'));
+  var specialty = new URLSearchParams(location.search).get('topic');
+  var requestedType = journeyTypes.get(specialty);
   var journeySelect = field('trip_type');
   if (requestedType && !journeySelect.value) journeySelect.value = requestedType;
 
@@ -345,11 +346,12 @@
     var controller = new AbortController();
     var timeout = window.setTimeout(function(){ controller.abort(); }, 20000);
 
-    var payload = JSON.stringify(Object.fromEntries(new FormData(form)));
+    var payload = Object.fromEntries(new FormData(form));
+    if (requestedType && payload.trip_type === requestedType) payload.bespoke_specialty = specialty;
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: payload,
+      body: JSON.stringify(payload),
       signal: controller.signal
     })
     .then(function(res){ return res.json().then(function(json){ return { ok: res.ok, json: json }; }); })

@@ -11,9 +11,10 @@ async function main() {
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
       if (url.host !== 'preview.test') return route.abort();
+      if (!['/bespoke', '/contact'].includes(url.pathname)) return route.fulfill({ status: 404, body: 'Unknown page' });
       const name = url.pathname === '/bespoke' ? 'bespoke' : 'contact';
       const html = fs.readFileSync(path.join(__dirname, '../pages', name + '.html'), 'utf8');
-      await route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>' + html });
+      await route.fulfill({ contentType: 'text/html; charset=utf-8', body: '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style>' + html });
     });
     const cases = {
       luxury: 'Private journey', 'ultra-luxe': 'Private journey',
@@ -24,14 +25,39 @@ async function main() {
       await page.goto('https://preview.test/bespoke');
       const service = page.locator('details#' + id);
       if (await service.getAttribute('open') === null) await service.locator('summary').press('Enter');
-      await service.getByRole('link').press('Enter');
+      await Promise.all([
+        page.waitForURL(url => url.pathname === '/contact', { waitUntil: 'load' }),
+        service.getByRole('link').press('Enter')
+      ]);
       assert.equal(await page.locator('[name=trip_type]').inputValue(), expected, id);
     }
     for (const query of ['', '?topic=unknown', '?topic=constructor']) {
       await page.goto('https://preview.test/contact' + query);
       assert.equal(await page.locator('[name=trip_type]').inputValue(), '');
     }
-    console.log('Seven journey links and default inquiry states passed.');
+    let submission;
+    await page.route('https://api.web3forms.com/submit', async route => {
+      submission = route.request().postDataJSON();
+      await route.fulfill({ json: { success: true } });
+    });
+    for (const [query, override, expectedType, specialty] of [
+      ['?topic=Ultra-Luxe%20Travel', '', 'Private journey', 'Ultra-Luxe Travel'],
+      ['?topic=Luxury%20Travel', 'Family travel', 'Family travel', undefined],
+      ['?topic=unknown', '', '', undefined]
+    ]) {
+      await page.goto('https://preview.test/contact' + query);
+      const form = page.locator('#tlact-form');
+      await form.locator('[name=name]').fill('Preview Traveler');
+      await form.locator('[name=email]').fill('preview@example.com');
+      await form.locator('[name=destination]').fill('Los Cabos');
+      if (override) await form.locator('[name=trip_type]').selectOption(override);
+      submission = undefined;
+      await form.getByRole('button', { name: /send/i }).click();
+      await page.getByText(/Thank you — Andy will be in touch/).waitFor();
+      assert.equal(submission.trip_type, expectedType);
+      assert.equal(submission.bespoke_specialty, specialty);
+    }
+    console.log('Seven journey links, default states and simulated inquiry submissions passed.');
   } finally {
     await browser.close();
   }
