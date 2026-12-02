@@ -1,0 +1,336 @@
+<!--
+Travel Like Andy — integrated homepage draft
+Paste into a centered Squarespace 7.1 Fluid Engine Code Block only after review.
+This file is a draft; saving it to Squarespace is a separate publication step.
+-->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+:root:not(:has(#siteWrapper)) { overflow-x: clip; }
+:root:not(:has(#siteWrapper)) body { margin: 0; }
+:root:not(:has(#siteWrapper)) .tla-home-draft { width: 100% !important; left: 0 !important; }
+
+.tla-home-draft {
+  --tla-ink: #111820;
+  --tla-midnight: #12355B;
+  --tla-gold: #C9A96E;
+  --tla-paper: #F4EFE6;
+  --tla-white: #FFFFFF;
+  --tla-muted: #59636A;
+  --tla-rule: rgba(17, 24, 32, .18);
+  width: var(--tla-viewport-width, 100vw) !important;
+  max-width: none !important;
+  position: relative !important;
+  left: calc(50% - var(--tla-viewport-width, 100vw) / 2) !important;
+  overflow: hidden !important;
+  background: var(--tla-paper) !important;
+  color: var(--tla-ink) !important;
+  font: 400 17px/1.65 'Source Sans 3', 'Segoe UI', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+}
+.tla-home-draft *, .tla-home-draft *::before, .tla-home-draft *::after { box-sizing: border-box; }
+.tla-home-draft :is(h1,h2,h3,p,figure,blockquote) { margin: 0; }
+.tla-home-draft a { color: inherit; }
+.tla-home-draft h1, .tla-home-draft h2, .tla-home-draft h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.025em;
+}
+.tla-home-draft h1 { max-width: 11ch; font-size: clamp(3.3rem, 7.4vw, 7.1rem); }
+.tla-home-draft h2 { font-size: clamp(2.8rem, 5.7vw, 5.4rem); }
+.tla-home-draft h3 { font-size: clamp(1.9rem, 2.8vw, 2.6rem); }
+.tla-home-draft__inner { width: min(1200px, calc(100% - 2 * clamp(22px, 6vw, 84px))); margin: 0 auto; }
+.tla-home-draft__eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  color: #725A20; font-size: .75rem; font-weight: 700; letter-spacing: .15em; line-height: 1.4; text-transform: uppercase;
+}
+.tla-home-draft__eyebrow::before { width: 28px; height: 1px; background: currentColor; content: ''; }
+.tla-home-draft__hero { padding: clamp(46px, 7vw, 92px) 0 clamp(70px, 10vw, 132px); }
+.tla-home-draft__hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: clamp(44px, 8vw, 112px); }
+.tla-home-draft__hero-copy { padding: 16px 0; }
+.tla-home-draft__hero h1 { margin-top: 26px; }
+.tla-home-draft__hero h1 span { color: #8D7025; }
+.tla-home-draft__intro { max-width: 48ch; margin-top: 24px; color: #3F4A50; font-size: clamp(1.08rem, 1.5vw, 1.3rem); }
+.tla-home-draft__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 28px; margin-top: 32px; }
+.tla-home-draft__button {
+  display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 16px;
+  padding: 13px 22px; border: 1px solid var(--tla-midnight); background: var(--tla-midnight); color: white !important;
+  font-size: .79rem; font-weight: 700; letter-spacing: .11em; text-decoration: none !important; text-transform: uppercase;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.tla-home-draft__button:hover, .tla-home-draft__button:focus-visible { border-color: #725A20; background: #725A20; transform: translateY(-2px); }
+.tla-home-draft__text-link { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.tla-home-draft__text-link span { transition: transform .2s ease; }
+.tla-home-draft__text-link:hover span, .tla-home-draft__text-link:focus-visible span { transform: translateX(4px); }
+.tla-home-draft__signature { margin-top: 34px !important; color: var(--tla-muted); font-size: .93rem; }
+.tla-home-draft__photo { position: relative; min-height: 540px; overflow: hidden; background: #D5D1C8; }
+.tla-home-draft__photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.tla-home-draft__photo:hover img { transform: scale(1.025); }
+.tla-home-draft__photo figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 44px 22px 18px; background: linear-gradient(transparent, rgba(5,7,11,.72)); color: white; font-size: .84rem; letter-spacing: .04em; }
+.tla-home-draft__offerings { padding: clamp(68px, 9vw, 112px) 0; background: var(--tla-white); }
+.tla-home-draft__section-head { display: grid; grid-template-columns: 1fr .65fr; align-items: end; gap: 36px; margin-bottom: 42px; }
+.tla-home-draft__section-head h2 { max-width: 11ch; margin-top: 18px; }
+.tla-home-draft__section-head > p { max-width: 42ch; color: var(--tla-muted); }
+.tla-home-draft__service { display: grid; grid-template-columns: minmax(200px, .8fr) 1fr 32px; align-items: center; gap: 22px; padding: 24px 0; border-top: 1px solid var(--tla-rule); text-decoration: none; }
+.tla-home-draft__service:last-child { border-bottom: 1px solid var(--tla-rule); }
+.tla-home-draft__service p { max-width: 36ch; color: var(--tla-muted); font-size: .96rem; }
+.tla-home-draft__service-arrow { justify-self: end; font-size: 1.4rem; transition: transform .2s ease; }
+.tla-home-draft__service:hover .tla-home-draft__service-arrow, .tla-home-draft__service:focus-visible .tla-home-draft__service-arrow { transform: translateX(5px); }
+.tla-home-draft__andy { padding: clamp(76px, 11vw, 140px) 0; background: var(--tla-midnight); color: var(--tla-paper); }
+.tla-home-draft__andy-grid { display: grid; grid-template-columns: .7fr 1fr; gap: clamp(48px, 10vw, 144px); align-items: start; }
+.tla-home-draft__andy .tla-home-draft__eyebrow { color: var(--tla-gold); }
+.tla-home-draft__andy h2 { margin-top: 22px; }
+.tla-home-draft__andy-copy { max-width: 62ch; color: rgba(245,242,235,.83); }
+.tla-home-draft__andy-copy p + p { margin-top: 20px; }
+.tla-home-draft__andy-copy strong { color: var(--tla-white); font-weight: 600; }
+.tla-home-draft__place { padding: 8px 15px; border: 1px solid rgba(17,24,32,.28); color: #283138; font-size: .86rem; }
+.tla-home-draft :focus-visible { outline: 3px solid #9A771E; outline-offset: 4px; }
+@media (max-width: 760px) {
+  .tla-home-draft { font-size: 16px; }
+  .tla-home-draft__hero { padding-top: 38px; }
+  .tla-home-draft__hero-grid, .tla-home-draft__section-head, .tla-home-draft__andy-grid { grid-template-columns: 1fr; }
+  .tla-home-draft__hero-grid { gap: 34px; }
+  .tla-home-draft__hero h1 { max-width: 10ch; font-size: clamp(3.45rem, 13vw, 5.3rem); }
+  .tla-home-draft__photo { min-height: 0; aspect-ratio: 4 / 4.6; }
+  .tla-home-draft__photo img { min-height: 0; height: 100%; }
+  .tla-home-draft__section-head { gap: 18px; margin-bottom: 28px; }
+  .tla-home-draft__service { grid-template-columns: minmax(0, 1fr) 24px; gap: 10px 14px; }
+  .tla-home-draft__service p { grid-column: 1; }
+  .tla-home-draft__service-arrow { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 420px) {
+  .tla-home-draft__inner { width: calc(100% - 40px); }
+  .tla-home-draft__actions { align-items: flex-start; flex-direction: column; gap: 17px; }
+  .tla-home-draft__photo { aspect-ratio: 1 / 1.08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tla-home-draft *, .tla-home-draft *::before, .tla-home-draft *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Preserve the complete photograph and its caption at every viewport. */
+.tla-home-draft__photo {
+  min-height: 0;
+  aspect-ratio: 1431 / 1073;
+}
+.tla-home-draft__photo img {
+  object-fit: contain;
+  transform: none;
+  transition: none;
+}
+.tla-home-draft__photo:hover img { transform: none; }
+
+/* The site's tablet and mobile header overlays the Fluid Engine region. */
+@media (max-width: 800px) {
+  .tla-home-draft__hero { padding-top: 148px; }
+}
+@media (max-width: 680px) {
+  .tla-home-draft__hero { padding-top: 104px; }
+}
+
+.tla-home-draft__andy-grid {
+  width: min(1080px, calc(100% - 2 * clamp(22px, 6vw, 84px)));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+}
+.tla-home-draft .tla-home-draft__andy h2 { color: var(--tla-paper) !important; font-size: clamp(2.6rem, 3.7vw, 3.5rem); }
+.tla-home-draft__andy-copy p { margin-top: 16px; }
+.tla-home-draft__andy-copy .tla-home-draft__question { font: 500 clamp(1.5rem, 2.3vw, 2.1rem)/1.15 'Cormorant Garamond', Georgia, serif; color: var(--tla-paper); }
+.tla-home-draft__portrait img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
+.tla-home-draft__portrait figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; border-bottom: 1px solid #63788c; color: var(--tla-paper); font-size: .86rem; }
+.tla-home-draft__signoff { color: var(--tla-gold); border-top: 1px solid #63788c; padding-top: 16px; }
+.tla-home-draft__andy .tla-home-draft__button { margin-top: 20px; background: var(--tla-paper); border-color: var(--tla-paper); color: var(--tla-midnight) !important; }
+.tla-home-draft__andy .tla-home-draft__button:hover { background: white; }
+.tla-home-draft #meet-andy { scroll-margin-top: 80px; }
+@media (max-width: 760px) {
+  .tla-home-draft__andy-grid { grid-template-columns: 1fr; gap: 24px; }
+  .tla-home-draft__andy-copy { display: contents; }
+  .tla-home-draft__andy-intro { grid-row: 1; }
+  .tla-home-draft__portrait { grid-row: 2; width: min(100%, 420px); }
+}
+
+.tla-cinema,.tla-album,.tla-conversation { padding-block:clamp(54px,7vw,100px); }
+.tla-cinema { background:var(--tla-paper); }
+.tla-cinema h2,.tla-album h2,.tla-conversation h2 { font-size:clamp(2.35rem,5vw,4.8rem); }
+.tla-cinema__intro { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:12px 30px; margin-bottom:28px; }
+.tla-cinema__intro p { max-width:32ch; color:#44515a; }
+.tla-cinema__stage { position:relative; isolation:isolate; background:#10283d; aspect-ratio:16 / 9; }
+.tla-cinema__stage :is(img,video) { width:100%; height:100%; display:block; object-fit:contain; }
+.tla-cinema [hidden] { display:none !important; }
+.tla-cinema__play { position:absolute; right:clamp(10px,3vw,34px); bottom:clamp(10px,3vw,34px); display:flex; align-items:center; gap:10px; min-height:44px; padding:9px 16px; color:#fff; background:#132e46; border:1px solid #d2b781; border-radius:30px; cursor:pointer; font:600 .92rem/1.25 'Source Sans 3',sans-serif; }
+.tla-cinema__play::before { content:''; border-style:solid; border-width:6px 0 6px 10px; border-color:transparent transparent transparent var(--tla-gold); }
+.tla-cinema__meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; align-items:baseline; padding:10px 0; border-bottom:1px solid #b5a998; color:#364653; font-size:.93rem; }
+.tla-cinema__meta summary { min-height:44px; padding-block:10px; cursor:pointer; }
+.tla-cinema__meta details p { max-width:58ch; margin-bottom:12px; }
+.tla-cinema__meta a { text-underline-offset:3px; }
+.tla-album { background:#fff; }
+.tla-album__grid { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:clamp(16px,3vw,40px); margin-top:30px; }
+.tla-album figure img { display:block; width:100%; height:auto; }
+.tla-album figcaption { padding-block:12px; font-size:1.05rem; color:#344753; }
+.tla-conversation { color:var(--tla-paper); background:var(--tla-midnight); text-align:center; }
+.tla-home-draft .tla-conversation h2 { color:var(--tla-paper) !important; max-width:19ch; margin:0 auto; }
+.tla-conversation .tla-home-draft__button { margin-top:24px; background:var(--tla-paper); color:var(--tla-midnight) !important; border-color:var(--tla-paper); }
+.tla-conversation h2::before { content:''; display:block; width:52px; height:1px; margin:0 auto 24px; background:var(--tla-gold); }
+@media(max-width:680px) { .tla-album__grid { grid-template-columns:1fr; } .tla-cinema__play { font-size:.8rem; padding:6px 12px; } }
+
+.tla-home-draft__signature { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.tla-home-draft__signature svg { width:150px; height:30px; margin-inline:-16px -12px; }
+.tla-conversation .tla-home-draft__button:is(:hover,:focus-visible) { background:#fff; color:var(--tla-midnight) !important; }
+@media (prefers-reduced-motion:reduce) {
+  .tla-home-draft :is(a:hover,a:focus-visible,a:hover span,a:focus-visible span) { transform:none !important; }
+}
+</style>
+
+<div class="tla-home-draft">
+  <section class="tla-home-draft__hero" aria-labelledby="tla-home-title">
+    <div class="tla-home-draft__inner tla-home-draft__hero-grid">
+      <div class="tla-home-draft__hero-copy">
+        <p class="tla-home-draft__eyebrow">Andy Eisenmann · Personal Travel Advisor</p>
+        <h1 id="tla-home-title">Travel, conducted <span>around you.</span></h1>
+        <p class="tla-home-draft__intro">Private journeys, group travel, and firsthand hotel advice. I’ll shape the details around who’s coming along and how you want each day to feel.</p>
+        <div class="tla-home-draft__actions">
+          <a class="tla-home-draft__button" href="/contact">Plan My Trip <span aria-hidden="true">→</span></a>
+          <a class="tla-home-draft__text-link" href="#meet-andy">Meet Andy <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="tla-home-draft__signature"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 100" role="img" aria-label="travellikeandy">
+  <text x="260" y="66" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="400" font-size="52" letter-spacing="2" fill="#12355B">travellikeandy</text>
+</svg><span>Curated Personally.</span></div>
+      </div>
+      <figure class="tla-home-draft__photo">
+        <picture>
+          <source type="image/webp" srcset="https://raw.githubusercontent.com/bikram726/Travel-Like-Andy/7b8290bec7d18a1fb8e2a3f6421b4e60f4ce3361/assets/photos/optimized/leisure-koh-yao-noi-longtail-boat-480.webp 480w, https://raw.githubusercontent.com/bikram726/Travel-Like-Andy/7b8290bec7d18a1fb8e2a3f6421b4e60f4ce3361/assets/photos/optimized/leisure-koh-yao-noi-longtail-boat-768.webp 768w, https://raw.githubusercontent.com/bikram726/Travel-Like-Andy/7b8290bec7d18a1fb8e2a3f6421b4e60f4ce3361/assets/photos/optimized/leisure-koh-yao-noi-longtail-boat-1431.webp 1431w" sizes="(max-width: 420px) calc(100vw - 40px), (max-width: 760px) calc(100vw - 44px), (max-width: 1280px) 44vw, 600px">
+          <img src="https://raw.githubusercontent.com/bikram726/Travel-Like-Andy/3a6bb26cc4a11840acdcef8429e235f32134d2aa/assets/photos/leisure-koh-yao-noi-longtail-boat.jpg" alt="A traditional longtail boat crossing turquoise water near Koh Yao Noi, Thailand" width="1431" height="1073" fetchpriority="high">
+        </picture>
+        <figcaption>Koh Yao Noi · Andaman Sea, Thailand</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="tla-home-draft__offerings" aria-labelledby="tla-home-services-title">
+    <div class="tla-home-draft__inner">
+      <div class="tla-home-draft__section-head">
+        <div>
+          <p class="tla-home-draft__eyebrow">Ways to travel</p>
+          <h2 id="tla-home-services-title">How would you like to travel?</h2>
+        </div>
+        <p>Start with a place you love, a reason to get everyone together, or a hotel you’ve been curious about.</p>
+      </div>
+      <a class="tla-home-draft__service" href="/bespoke">
+        <h3>Private journeys</h3>
+        <p>A food-led week in Japan or slow mornings on the Greek coast, with an itinerary built around your interests.</p><span class="tla-home-draft__service-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="tla-home-draft__service" href="/corporate">
+        <h3>Group travel</h3>
+        <p>Bring friends, family, or colleagues together. I’ll coordinate the stays, transfers, and time you share.</p><span class="tla-home-draft__service-arrow" aria-hidden="true">→</span>
+      </a>
+      <div class="tla-home-draft__service">
+        <h3>Andy's Stay Edits</h3>
+        <p>From Chiang Mai to Baja, I share which rooms I’d book again and what to know before checking in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tla-home-draft__andy" id="meet-andy" aria-labelledby="tla-home-andy-title">
+    <div class="tla-home-draft__inner tla-home-draft__andy-grid">
+      <figure class="tla-home-draft__portrait">
+        <img src="https://raw.githubusercontent.com/bikram726/Travel-Like-Andy/22667b0a064c44007efb797b7b50b5be8479ee39/assets/photos/corrected/andy-red-carpet-UPRIGHT.jpg" alt="Andy smiling in a navy suit at the Asia Pillars Film Connection" width="1430" height="1907" loading="lazy" decoding="async">
+        <figcaption>Asia Pillars Film Connection</figcaption>
+      </figure>
+      <div class="tla-home-draft__andy-copy">
+        <div class="tla-home-draft__andy-intro">
+          <span class="tla-home-draft__eyebrow">Meet Andy</span>
+          <h2 id="tla-home-andy-title">Welcome.<br>I’m Andy Eisenmann.</h2>
+          <p class="tla-home-draft__question">What do you remember most about your last great trip?</p>
+        </div>
+        <div>
+          <p>Perhaps it was a remarkable dinner, or a moment you never could have planned.</p>
+          <p>Before I planned travel, I was a classical conductor. I learned to listen closely. As a Certified Fora Travel Partner, that’s where I start with you.</p>
+          <p>The film below is a little of what I bring home from a trip. A room I’d ask for again. A stretch of coast where I’d stay another night.</p>
+          <p class="tla-home-draft__signoff">No call centers. No templates. Just great planning.</p>
+          <a class="tla-home-draft__button" href="/contact">Plan My Trip <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tla-cinema" id="cinematic-film" aria-labelledby="tla-cinema-title">
+    <div class="tla-home-draft__inner">
+      <div class="tla-cinema__intro">
+        <h2 id="tla-cinema-title">The world through Andy's eyes.</h2>
+        <p>Remarkable places. Exceptional stays. Experiences worth remembering.</p>
+      </div>
+      <div class="tla-cinema__stage">
+        <img src="/s/tla-cinematic-poster.webp" loading="lazy" decoding="async" width="1280" height="720" alt="A boat in a sheltered lagoon. The world is extraordinary. Make it yours.">
+        <video id="tla-cinema-player" hidden controls playsinline muted preload="none" tabindex="0" width="1280" height="720" aria-labelledby="tla-cinema-title" aria-describedby="tla-cinema-description"></video>
+        <button class="tla-cinema__play" type="button" hidden aria-controls="tla-cinema-player">Play film</button>
+      </div>
+      <div class="tla-cinema__meta">
+        <details><summary>Film description</summary>
+          <p id="tla-cinema-description">The silent film opens on a Thai lagoon, then visits a Bangkok dining room, a temple and a Chiang Mai suite. Andy appears beside hotel artwork before the film turns to the sea at Koh Lanta. It closes with “Extraordinary journeys begin with a conversation.”</p>
+        </details>
+        <span>Silent film · 18 seconds · <a href="/s/tla-cinematic-film.mp4">Open film</a></span>
+      </div>
+      <p role="status" class="tla-cinema__status"></p>
+    </div>
+  </section>
+  <section class="tla-album" aria-labelledby="tla-album-title">
+    <div class="tla-home-draft__inner">
+      <h2 id="tla-album-title">From Andy’s travel album.</h2>
+      <div class="tla-album__grid">
+        <figure><img loading="lazy" decoding="async" src="/s/tla-cinematic-phi-phi.webp" width="740" height="416" alt="Boats in a turquoise cove between limestone cliffs"><figcaption>Phi Phi Islands, Thailand</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="/s/tla-cinematic-chiang-mai.webp" width="740" height="483" alt="Rooftops and mountain views from an Eastin Tan hotel room"><figcaption>Chiang Mai, Thailand</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="/s/tla-cinematic-koh-lanta.webp" width="740" height="416" alt="The Andaman Sea at sunset off Koh Lanta"><figcaption>Koh Lanta, Thailand</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="tla-conversation" aria-labelledby="tla-conversation-title">
+    <div class="tla-home-draft__inner">
+      <h2 id="tla-conversation-title">Extraordinary journeys begin with a conversation.</h2>
+      <a class="tla-home-draft__button" href="/contact">Plan My Trip <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const section = document.getElementById('cinematic-film');
+  if (!section) return;
+  const video = section.querySelector('video');
+  const poster = section.querySelector('img');
+  const button = section.querySelector('button');
+  const status = section.querySelector('[role="status"]');
+  function showPoster(label) {
+    video.hidden = true;
+    poster.hidden = false;
+    button.textContent = label;
+    button.hidden = false;
+  }
+  button.hidden = false;
+  function playbackError() {
+    if (video.hidden) return;
+    const hadFocus = document.activeElement === video;
+    showPoster('Try again');
+    status.textContent = 'The film could not play here. Use Open film to watch it directly.';
+    if (hadFocus) button.focus();
+  }
+  video.addEventListener('error', playbackError);
+  button.addEventListener('click', async () => {
+    const retry = Boolean(status.textContent);
+    button.hidden = true;
+    poster.hidden = true;
+    video.hidden = false;
+    status.textContent = '';
+    video.focus();
+    try {
+      if (retry || !video.hasAttribute('src')) video.src = section.querySelector('.tla-cinema__meta a').href;
+      await video.play();
+    } catch { playbackError(); }
+  });
+  video.addEventListener('ended', () => {
+    const hadFocus = document.activeElement === video;
+    showPoster('Replay film');
+    if (hadFocus) button.focus();
+  });
+})();
+</script>
