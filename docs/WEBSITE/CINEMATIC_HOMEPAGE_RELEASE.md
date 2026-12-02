@@ -4,7 +4,7 @@
 
 The December 2 private preview places the supplied silent film after Andy Eisenmann’s original portrait. Visitors start the film with a button and can use native playback and fullscreen controls. The text description, poster and direct MP4 link are available independently of the script. The release preserves the native site shell and uses the repository wordmark within the homepage.
 
-Commercial permissions for the supplied film and poster and the origin of the footage are pending. Review the source photographs and export history with Andy. The supplied MP4 has SHA-256 `0d65ef6d1f0a18e591f7b7f49497b9aa8ef6fc31a033b050768a5bf17e1b5aab`. The original poster JPEG has SHA-256 `c99035e6d757ded642d23153b6b68fd30bda65ec64ca5a7fbbf5685ea47e51ad`. The previous portrait clip is a separate asset. The media and review screenshots are held privately.
+On December 2, 2026, the site owner approved the homepage design and confirmed both checks for this release. The film, poster and gallery photographs are cleared for commercial use on the Travel Like Andy website. The owner confirmed that the film contains no Autodesk Education-plan footage. This record reflects the owner's confirmation. The supplied MP4 has SHA-256 `0d65ef6d1f0a18e591f7b7f49497b9aa8ef6fc31a033b050768a5bf17e1b5aab`. The original poster JPEG has SHA-256 `c99035e6d757ded642d23153b6b68fd30bda65ec64ca5a7fbbf5685ea47e51ad`.
 
 ## Source and media
 
