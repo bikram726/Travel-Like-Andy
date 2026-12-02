@@ -73,47 +73,32 @@ This file is a draft; saving it to Squarespace is a separate publication step.
 .tla-home-draft__section-head { display: grid; grid-template-columns: 1fr .65fr; align-items: end; gap: 36px; margin-bottom: 42px; }
 .tla-home-draft__section-head h2 { max-width: 11ch; margin-top: 18px; }
 .tla-home-draft__section-head > p { max-width: 42ch; color: var(--tla-muted); }
-.tla-home-draft__service { display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(210px, .55fr) 32px; align-items: center; gap: 22px; padding: 24px 0; border-top: 1px solid var(--tla-rule); text-decoration: none; }
+.tla-home-draft__service { display: grid; grid-template-columns: minmax(200px, .8fr) 1fr 32px; align-items: center; gap: 22px; padding: 24px 0; border-top: 1px solid var(--tla-rule); text-decoration: none; }
 .tla-home-draft__service:last-child { border-bottom: 1px solid var(--tla-rule); }
-.tla-home-draft__number { color: #8D7025; font-size: .77rem; font-weight: 700; letter-spacing: .12em; }
 .tla-home-draft__service p { max-width: 36ch; color: var(--tla-muted); font-size: .96rem; }
 .tla-home-draft__service-arrow { justify-self: end; font-size: 1.4rem; transition: transform .2s ease; }
 .tla-home-draft__service:hover .tla-home-draft__service-arrow, .tla-home-draft__service:focus-visible .tla-home-draft__service-arrow { transform: translateX(5px); }
 .tla-home-draft__andy { padding: clamp(76px, 11vw, 140px) 0; background: var(--tla-midnight); color: var(--tla-paper); }
 .tla-home-draft__andy-grid { display: grid; grid-template-columns: .7fr 1fr; gap: clamp(48px, 10vw, 144px); align-items: start; }
-.tla-home-draft__andy-aside { position: static; }
 .tla-home-draft__andy .tla-home-draft__eyebrow { color: var(--tla-gold); }
 .tla-home-draft__andy h2 { margin-top: 22px; }
 .tla-home-draft__andy-copy { max-width: 62ch; color: rgba(245,242,235,.83); }
 .tla-home-draft__andy-copy p + p { margin-top: 20px; }
 .tla-home-draft__andy-copy strong { color: var(--tla-white); font-weight: 600; }
-.tla-home-draft__andy-mark { margin-top: 32px !important; color: var(--tla-gold); font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.5rem); }
-.tla-home-draft__places { padding: clamp(62px, 8vw, 96px) 0; background: #EAE5DA; }
-.tla-home-draft__places-row { display: grid; grid-template-columns: .65fr 1fr; align-items: center; gap: 40px; }
-.tla-home-draft__places h2 { margin-top: 15px; font-size: clamp(2.5rem, 4vw, 3.8rem); }
-.tla-home-draft__places-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 .tla-home-draft__place { padding: 8px 15px; border: 1px solid rgba(17,24,32,.28); color: #283138; font-size: .86rem; }
-.tla-home-draft__closing { padding: clamp(78px, 11vw, 138px) 0; background: var(--tla-paper); text-align: center; }
-.tla-home-draft__closing .tla-home-draft__eyebrow { justify-content: center; }
-.tla-home-draft__closing h2 { max-width: 13ch; margin: 22px auto 0; }
-.tla-home-draft__closing p { max-width: 48ch; margin: 22px auto 0; color: var(--tla-muted); }
-.tla-home-draft__closing .tla-home-draft__button { margin-top: 30px; }
 .tla-home-draft :focus-visible { outline: 3px solid #9A771E; outline-offset: 4px; }
 @media (max-width: 760px) {
   .tla-home-draft { font-size: 16px; }
   .tla-home-draft__hero { padding-top: 38px; }
-  .tla-home-draft__hero-grid, .tla-home-draft__section-head, .tla-home-draft__andy-grid, .tla-home-draft__places-row { grid-template-columns: 1fr; }
+  .tla-home-draft__hero-grid, .tla-home-draft__section-head, .tla-home-draft__andy-grid { grid-template-columns: 1fr; }
   .tla-home-draft__hero-grid { gap: 34px; }
   .tla-home-draft__hero h1 { max-width: 10ch; font-size: clamp(3.45rem, 13vw, 5.3rem); }
   .tla-home-draft__photo { min-height: 0; aspect-ratio: 4 / 4.6; }
   .tla-home-draft__photo img { min-height: 0; height: 100%; }
   .tla-home-draft__section-head { gap: 18px; margin-bottom: 28px; }
-  .tla-home-draft__service { grid-template-columns: 34px minmax(0, 1fr) 24px; gap: 10px 14px; }
-  .tla-home-draft__service p { grid-column: 2; }
-  .tla-home-draft__service-arrow { grid-column: 3; grid-row: 1 / span 2; }
-  .tla-home-draft__andy-aside { position: static; }
-  .tla-home-draft__places-row { gap: 25px; }
-  .tla-home-draft__places-list { justify-content: flex-start; }
+  .tla-home-draft__service { grid-template-columns: minmax(0, 1fr) 24px; gap: 10px 14px; }
+  .tla-home-draft__service p { grid-column: 1; }
+  .tla-home-draft__service-arrow { grid-column: 2; grid-row: 1 / span 2; }
 }
 @media (max-width: 420px) {
   .tla-home-draft__inner { width: calc(100% - 40px); }
@@ -144,36 +129,30 @@ This file is a draft; saving it to Squarespace is a separate publication step.
   .tla-home-draft__hero { padding-top: 104px; }
 }
 
-/* Andy's field portrait keeps its original upright framing. */
 .tla-home-draft__andy-grid {
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1fr);
-  grid-template-areas: "portrait heading" "portrait story";
-  row-gap: 24px;
-  align-content: center;
+  width: min(1080px, calc(100% - 2 * clamp(22px, 6vw, 84px)));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
 }
-.tla-home-draft .tla-home-draft__andy h2 { color: var(--tla-paper) !important; }
-.tla-home-draft__andy-aside { grid-area: heading; align-self: end; }
-.tla-home-draft__andy-copy { grid-area: story; align-self: start; }
-.tla-home-draft__portrait { grid-area: portrait; align-self: center; width: min(100%, 380px); }
-.tla-home-draft__portrait img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; }
-.tla-home-draft__portrait figcaption {
-  display: flex; align-items: center; gap: 12px; padding-top: 12px;
-  color: var(--tla-gold); font-size: .82rem; letter-spacing: .04em;
-}
-.tla-home-draft__portrait figcaption::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+.tla-home-draft .tla-home-draft__andy h2 { color: var(--tla-paper) !important; font-size: clamp(2.6rem, 3.7vw, 3.5rem); }
+.tla-home-draft__andy-copy p { margin-top: 16px; }
+.tla-home-draft__andy-copy .tla-home-draft__question { font: 500 clamp(1.5rem, 2.3vw, 2.1rem)/1.15 'Cormorant Garamond', Georgia, serif; color: var(--tla-paper); }
+.tla-home-draft__portrait :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; }
+.tla-home-draft__frame { overflow: hidden; }
+.tla-home-draft__portrait [hidden] { display: none !important; }
+.tla-home-draft__portrait figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; border-bottom: 1px solid #63788c; color: var(--tla-paper); font-size: .86rem; }
+.tla-home-draft__portrait button { color: inherit; background: transparent; border: 0; padding: 7px 3px; display: inline-flex; gap: 9px; align-items: center; min-height: 44px; font: inherit; cursor: pointer; }
+.tla-home-draft__portrait button span:first-child { border: 1px solid var(--tla-gold); border-radius: 50%; width: 26px; height: 26px; display: grid; place-items: center; font-size: .7rem; }
+.tla-home-draft__signoff { color: var(--tla-gold); border-top: 1px solid #63788c; padding-top: 16px; }
+.tla-home-draft__andy .tla-home-draft__button { margin-top: 20px; background: var(--tla-paper); border-color: var(--tla-paper); color: var(--tla-midnight) !important; }
+.tla-home-draft__andy .tla-home-draft__button:hover { background: white; }
+.tla-home-draft #meet-andy { scroll-margin-top: 80px; }
 @media (max-width: 760px) {
-  .tla-home-draft__andy-grid {
-    grid-template-columns: 1fr;
-    grid-template-areas: "heading" "portrait" "story";
-    row-gap: 28px;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .tla-home-draft__portrait.is-in-view { animation: tla-portrait-arrive .65s ease-out both; }
-  @keyframes tla-portrait-arrive {
-    from { transform: translateY(8px); opacity: .88; }
-    to { transform: translateY(0); opacity: 1; }
-  }
+  .tla-home-draft__andy-grid { grid-template-columns: 1fr; gap: 24px; }
+  .tla-home-draft__andy-copy { display: contents; }
+  .tla-home-draft__andy-intro { grid-row: 1; }
+  .tla-home-draft__portrait { grid-row: 2; width: min(100%, 420px); }
 }
 </style>
 
@@ -183,7 +162,7 @@ This file is a draft; saving it to Squarespace is a separate publication step.
       <div class="tla-home-draft__hero-copy">
         <p class="tla-home-draft__eyebrow">Andy Eisenmann · Personal Travel Advisor</p>
         <h1 id="tla-home-title">Travel, conducted <span>around you.</span></h1>
-        <p class="tla-home-draft__intro">Andy listens first and shapes the trip around the traveler’s interests, pace and people.</p>
+        <p class="tla-home-draft__intro">Private journeys, group travel, and firsthand hotel advice. I’ll shape the details around who’s coming along and how you want each day to feel.</p>
         <div class="tla-home-draft__actions">
           <a class="tla-home-draft__button" href="/contact">Plan My Trip <span aria-hidden="true">→</span></a>
           <a class="tla-home-draft__text-link" href="#meet-andy">Meet Andy <span aria-hidden="true">↓</span></a>
@@ -205,70 +184,113 @@ This file is a draft; saving it to Squarespace is a separate publication step.
       <div class="tla-home-draft__section-head">
         <div>
           <p class="tla-home-draft__eyebrow">Ways to travel</p>
-          <h2 id="tla-home-services-title">A good trip starts with what matters to you.</h2>
+          <h2 id="tla-home-services-title">How would you like to travel?</h2>
         </div>
-        <p>From the first idea to the details that make a stay feel right, choose the kind of help you need and start a conversation.</p>
+        <p>Start with a place you love, a reason to get everyone together, or a hotel you’ve been curious about.</p>
       </div>
       <a class="tla-home-draft__service" href="/bespoke">
-        <span class="tla-home-draft__number">01</span><h3>Private journeys</h3>
-        <p>Made-to-measure travel shaped around your pace, interests, and people.</p><span class="tla-home-draft__service-arrow" aria-hidden="true">→</span>
+        <h3>Private journeys</h3>
+        <p>A food-led week in Japan or slow mornings on the Greek coast, with an itinerary built around your interests.</p><span class="tla-home-draft__service-arrow" aria-hidden="true">→</span>
       </a>
       <a class="tla-home-draft__service" href="/corporate">
-        <span class="tla-home-draft__number">02</span><h3>Group travel</h3>
-        <p>Small-group journeys and shared experiences, planned with care.</p><span class="tla-home-draft__service-arrow" aria-hidden="true">→</span>
+        <h3>Group travel</h3>
+        <p>Bring friends, family, or colleagues together. I’ll coordinate the stays, transfers, and time you share.</p><span class="tla-home-draft__service-arrow" aria-hidden="true">→</span>
       </a>
       <a class="tla-home-draft__service" href="/collections">
-        <span class="tla-home-draft__number">03</span><h3>Andy's Stay Edits</h3>
-        <p>Firsthand hotel perspective, room guidance, and thoughtful recommendations.</p><span class="tla-home-draft__service-arrow" aria-hidden="true">→</span>
+        <h3>Andy's Stay Edits</h3>
+        <p>From Chiang Mai to Baja, see which rooms I’d book again and what to know before checking in.</p><span class="tla-home-draft__service-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
 
   <section class="tla-home-draft__andy" id="meet-andy" aria-labelledby="tla-home-andy-title">
     <div class="tla-home-draft__inner tla-home-draft__andy-grid">
-      <div class="tla-home-draft__andy-aside">
-        <p class="tla-home-draft__eyebrow">The person behind the plan</p>
-        <h2 id="tla-home-andy-title">Travel is personal. So is the planning.</h2>
-      </div>
       <figure class="tla-home-draft__portrait">
-        <img src="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/697dd58b-30f4-4b61-bfca-d43ca3e66896/andy-la-fortuna-UPRIGHT.jpg" alt="Andy at the base of La Fortuna Waterfall in Costa Rica" width="1431" height="1908" loading="lazy" decoding="async">
-        <figcaption>La Fortuna, Costa Rica</figcaption>
+        <div class="tla-home-draft__frame" id="tla-welcome-frame">
+        <img src="https://raw.githubusercontent.com/bikram726/Travel-Like-Andy/22667b0a064c44007efb797b7b50b5be8479ee39/assets/photos/corrected/andy-red-carpet-UPRIGHT.jpg" alt="Andy smiling in a navy suit at the Asia Pillars Film Connection" width="1430" height="1907" loading="lazy" decoding="async">
+        <!-- Set the hosted film URL when commercial-use footage is ready. -->
+        <video id="tla-welcome-film" data-film-url="" preload="metadata" muted playsinline hidden aria-label="Silent portrait of Andy at the Asia Pillars Film Connection"></video>
+        </div>
+        <figcaption>
+          <button type="button" hidden aria-controls="tla-welcome-frame"><span aria-hidden="true">▶</span><span>Play welcome</span></button>
+          <span class="tla-home-draft__film-info">Asia Pillars Film Connection</span>
+        </figcaption>
       </figure>
       <div class="tla-home-draft__andy-copy">
-        <p>I’m Andy Eisenmann, a <strong>Certified Fora Travel Partner</strong>. I’ve sung opera for the King of Thailand, hiked in the Himalayas, hunted down crispy pork at midnight street stalls in Chiang Mai, and inspected oceanfront suites from Baja to the Andaman Sea.</p>
-        <p>My approach is simple: listen to what excites you, recommend hotels where I know how the stay genuinely feels, unlock Fora Travel partner perks where they matter, and leave breathing room for the unscripted moments you’ll talk about for decades.</p>
-        <p class="tla-home-draft__andy-mark">No call centers. No templates. Just great planning.</p>
+        <div class="tla-home-draft__andy-intro">
+          <span class="tla-home-draft__eyebrow">Meet Andy</span>
+          <h2 id="tla-home-andy-title">Welcome.<br>I’m Andy Eisenmann.</h2>
+          <p class="tla-home-draft__question">What do you remember most about your last great trip?</p>
+        </div>
+        <div>
+          <p>Perhaps it was a remarkable dinner, or a moment you never could have planned.</p>
+          <p>Before I planned travel, I was a classical conductor. I learned to listen closely. As a Certified Fora Travel Partner, that’s where I start with you.</p>
+          <p>Tell me what made that trip yours. I’ll talk you through the places I know firsthand and the hotels I’d choose for you.</p>
+          <p class="tla-home-draft__signoff">No call centers. No templates. Just great planning.</p>
+          <a class="tla-home-draft__button" href="/contact">Plan My Trip <span aria-hidden="true">→</span></a>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="tla-home-draft__places" aria-labelledby="tla-home-places-title">
-    <div class="tla-home-draft__inner tla-home-draft__places-row">
-      <div><p class="tla-home-draft__eyebrow">Start anywhere</p><h2 id="tla-home-places-title">Where are you drawn to?</h2></div>
-      <p class="tla-home-draft__places-list" aria-label="Destination inspiration"><span class="tla-home-draft__place">Italy</span><span class="tla-home-draft__place">Japan</span><span class="tla-home-draft__place">Thailand</span><span class="tla-home-draft__place">Greece</span><span class="tla-home-draft__place">Somewhere new</span></p>
-    </div>
-  </section>
-
-  <section class="tla-home-draft__closing" aria-labelledby="tla-home-closing-title">
-    <div class="tla-home-draft__inner">
-      <p class="tla-home-draft__eyebrow">Your trip, your way</p>
-      <h2 id="tla-home-closing-title">Tell me what you have in mind.</h2>
-      <p>A place you can’t stop thinking about, a reason to get everyone together, or simply a feeling you want the trip to have. We can start there.</p>
-      <a class="tla-home-draft__button" href="/contact">Plan My Trip <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </div>
 <script>
 (() => {
-  const portrait = document.querySelector('#meet-andy .tla-home-draft__portrait');
-  if (!portrait || !('IntersectionObserver' in window) ||
-      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-  const observer = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) {
-      portrait.classList.add('is-in-view');
-      observer.disconnect();
-    }
-  }, { threshold: 0.15 });
-  observer.observe(portrait);
+  const film = document.getElementById('tla-welcome-film');
+  if (!film) return;
+  const figure = film.closest('figure');
+  const photo = figure.querySelector('img');
+  const button = figure.querySelector('button');
+  const info = figure.querySelector('.tla-home-draft__film-info');
+  const caption = info.textContent;
+  function setControl(label, playing = false) {
+    button.firstElementChild.textContent = playing ? 'Ⅱ' : '▶';
+    button.lastElementChild.textContent = label;
+  }
+  // The original portrait can play independently of the optional hosted film.
+  if (!film.dataset.filmUrl) {
+    if (!photo.animate) return;
+    const movement = photo.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.045)' }],
+      { duration: 8000, easing: 'ease-in-out', fill: 'forwards' });
+    movement.cancel();
+    info.textContent = 'Silent portrait · 8 sec';
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (movement.playState === 'running') {
+        movement.pause();
+        setControl('Play welcome');
+      } else {
+        movement.play();
+        setControl('Pause welcome', true);
+      }
+    });
+    movement.onfinish = () => setControl('Replay welcome');
+    return;
+  }
+  function showPhoto() {
+    film.hidden = true;
+    photo.hidden = false;
+    button.hidden = true;
+    info.textContent = caption;
+  }
+  function updateControl() {
+    setControl(film.ended ? 'Replay welcome' : film.paused ? 'Play welcome' : 'Pause welcome', !film.paused);
+  }
+  film.addEventListener('loadedmetadata', () => {
+    button.hidden = false;
+    info.textContent = 'Silent film · ' + film.duration.toFixed(1) + ' sec';
+  });
+  film.addEventListener('playing', () => {
+    film.hidden = false;
+    photo.hidden = true;
+    updateControl();
+  });
+  film.addEventListener('pause', updateControl);
+  film.addEventListener('ended', updateControl);
+  film.addEventListener('error', showPhoto);
+  button.addEventListener('click', () => {
+    if (film.paused) film.play().catch(showPhoto);
+    else film.pause();
+  });
+  film.src = film.dataset.filmUrl;
 })();
 </script>
