@@ -1,8 +1,8 @@
 # Cinematic homepage release
 
-## Review status
+## Production status
 
-The December 2 private preview places the supplied silent film after Andy Eisenmann’s original portrait. Visitors start the film with a button and can use native playback and fullscreen controls. The text description, poster and direct MP4 link are available independently of the script. The release preserves the native site shell and uses the repository wordmark within the homepage.
+The December 2 public homepage places the supplied silent film after Andy Eisenmann’s original portrait. Visitors start the film with a button and can use native playback and fullscreen controls. The text description, poster and direct MP4 link are available independently of the script. The release preserves the native site shell and uses the repository wordmark within the homepage.
 
 On December 2, 2026, the site owner approved the homepage design and confirmed both checks for this release. The film, poster and gallery photographs are cleared for commercial use on the Travel Like Andy website. The owner confirmed that the film contains no Autodesk Education-plan footage. This record reflects the owner's confirmation. The supplied MP4 has SHA-256 `0d65ef6d1f0a18e591f7b7f49497b9aa8ef6fc31a033b050768a5bf17e1b5aab`. The original poster JPEG has SHA-256 `c99035e6d757ded642d23153b6b68fd30bda65ec64ca5a7fbbf5685ea47e51ad`.
 
@@ -24,15 +24,17 @@ Squarespace now hosts all five files at the listed `/s/` paths. Each returned HT
 
 ## Verification
 
-The reviewed Code Block was saved to the password-protected duplicate on December 2. A visitor entered its review password on the public domain, played the complete film and restarted it with Replay film. Squarespace’s mobile preview displayed the portrait, poster and moving footage. The public root still serves the previous homepage. Physical iPhone Safari testing and approval of this hosted preview are pending.
+The reviewed Code Block was saved to the password-protected duplicate on December 2. A visitor entered its review password on the public domain, played the complete film and restarted it with Replay film. Squarespace’s mobile preview displayed the portrait, poster and moving footage. After owner approval, the existing Home Code Block was updated on December 2. A signed-out request to the public root contained the exact reviewed block. The title, canonical, description and Open Graph values matched the production backup. The footer retained its CST disclosure.
+
+On the public homepage, Chrome loaded Andy’s portrait, followed the Meet Andy anchor and played the film at 360, 390, 768, 1280 and 1440 CSS pixels. All five widths had zero horizontal overflow and three inquiry links. The 1440-pixel run played through the full 17.83 seconds and replayed. The 390-pixel keyboard and reduced-motion test passed deferred loading, contrast, play and replay. Physical iPhone Safari verification is outstanding.
 
 The private preview uses the public site's captured header, Fluid Engine container, footer and styles. Platform scripts and analytics are excluded from the private copy. QA covered Chrome and Windows WebKit at 320, 360, 390, 768, 1280 and 1440 CSS pixels. Both engines loaded the poster, deferred the MP4 until interaction, played and replayed the film, and entered fullscreen. All twelve checks found one H1, working keyboard focus and no measured horizontal overflow or page errors. Chrome also passed a full-duration viewing, a forced media error and recovery, and a check of the direct link with scripting disabled. The review recording shows playback inside this homepage.
 
-At 390 pixels the three-run Chrome median LCP was 2.09 seconds versus 2.12 seconds for the prior block, on the same local shell with 4× CPU throttling, 75 ms latency and a 10 Mbps download limit. In a separate unthrottled Windows WebKit comparison, median LCP was 4.49 seconds versus 3.15 seconds for the previous block. Its largest element was the existing hero image. This exceeds the 2.5-second goal. Check actual iPhone Safari performance on the protected Squarespace preview before release. Production field performance remains unmeasured.
+At 390 pixels the three-run Chrome median LCP was 2.09 seconds versus 2.12 seconds for the prior block, on the same local shell with 4× CPU throttling, 75 ms latency and a 10 Mbps download limit. In a separate unthrottled Windows WebKit comparison, median LCP was 4.49 seconds versus 3.15 seconds for the previous block. Its largest element was the existing hero image. This exceeds the 2.5-second goal. A physical iPhone Safari measurement on the public homepage is outstanding. Production field performance remains unmeasured.
 
 For a repeatable smoke test with Chrome and Playwright available, run `node scripts/check_homepage_film.cjs <preview-url>`. It checks the primary heading, contrast, width, deferred loading and keyboard playback and replay.
 
-The current public home, About, Bespoke, Groups, Collections, Contact and Privacy Policy routes all returned HTTP 200. All three homepage inquiry CTAs target `/contact`. The staging version keeps the Stay Edits description visible as plain text. The old service link led to the group departures page and the candidate hotel-review route returned HTTP 404. The native About navigation currently points at `/about`; the homepage “Meet Andy” link targets its integrated story.
+The current public home, About, Bespoke, Groups, Collections, Contact and Privacy Policy routes all returned HTTP 200. All three homepage inquiry CTAs target `/contact`. The staging version keeps the Stay Edits description visible as plain text. The old service link led to the group departures page and the candidate hotel-review route returned HTTP 404. The homepage “Meet Andy” link targets its integrated story. The standalone About page still appears in the public header. The editor registered the drag, but kept the page in Main Navigation after release and refresh. The remaining change is to move About to Not Linked and verify the header and the original `/about` URL in a fresh public session.
 
 ## Production and rollback
 
