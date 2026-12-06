@@ -1253,7 +1253,7 @@
         didPrefill = true;
       }
       if (hotelParam && tripForm.elements.namedItem("occasion")) {
-        tripForm.elements.namedItem("occasion").value = "Interested in " + hotelParam;
+        tripForm.elements.namedItem("occasion").value = topicParam ? topicParam + " - " + hotelParam : "Interested in " + hotelParam;
         if (!topicParam && tripForm.elements.namedItem("travel_type")) {
           tripForm.elements.namedItem("travel_type").value = "Hotel / Stay Edit Inquiry";
         }
