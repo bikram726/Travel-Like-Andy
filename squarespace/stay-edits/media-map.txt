@@ -1,0 +1,12 @@
+UPLOAD_URL__eastin-tan-andy-lobby-art  assets/photos/stay-edits/eastin-tan/eastin-tan-andy-lobby-art.jpg
+UPLOAD_URL__eastin-tan-covered-pool  assets/photos/stay-edits/eastin-tan/eastin-tan-covered-pool.jpg
+UPLOAD_URL__eastin-tan-mixing-station  assets/photos/stay-edits/eastin-tan/eastin-tan-mixing-station.jpg
+UPLOAD_URL__eastin-tan-public-lounge  assets/photos/stay-edits/eastin-tan/eastin-tan-public-lounge.jpg
+UPLOAD_URL__eastin-tan-reception-team  assets/photos/stay-edits/eastin-tan/eastin-tan-reception-team.jpg
+UPLOAD_URL__eastin-tan-room-721-balcony-view  assets/photos/stay-edits/eastin-tan/eastin-tan-room-721-balcony-view.jpg
+UPLOAD_URL__eastin-tan-suite-bathtub  assets/photos/stay-edits/eastin-tan/eastin-tan-suite-bathtub.jpg
+UPLOAD_URL__eastin-tan-suite-bedroom  assets/photos/stay-edits/eastin-tan/eastin-tan-suite-bedroom.jpg
+UPLOAD_URL__eastin-tan-t-cafe  assets/photos/stay-edits/eastin-tan/eastin-tan-t-cafe.jpg
+UPLOAD_URL__eastin-tan-welcome-fruit-note  assets/photos/stay-edits/eastin-tan/eastin-tan-welcome-fruit-note.jpg
+UPLOAD_URL__withai-p3-05  assets/photos/withai-2027/withai-p3-05.jpg
+UPLOAD_URL__withai-p6-13  assets/photos/withai-2027/withai-p6-13.jpg
