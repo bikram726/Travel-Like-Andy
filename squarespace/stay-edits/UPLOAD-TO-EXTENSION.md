@@ -6,11 +6,13 @@ Andy uses “FQ” in holiday emails and wants readers to land directly on his d
 **Files:** https://github.com/bikram726/Travel-Like-Andy/tree/release/stay-edits-squarespace/squarespace/stay-edits  
 **Approved design:** https://www.figma.com/design/HHae23ViB2MeWI0yQsvQCj
 
+**Release status:** The operator found no FQ anchor on the live Collections page and no definition on the separate Fabulous Quotient page. Hold the holiday email until the signed-out checks below pass. Await Andy’s authorization before changing the site.
+
 ## 1. Get the holiday email link working first
 
 In the signed-in editor, verify the site name and locate the existing page whose URL slug is `/collections`. Inspect its current sections, save a rollback copy of the current block and settings privately, and search for an existing `fq` anchor. If it already shows the following wording, verify the public link instead of adding another section.
 
-If the full redesign is going live in the same release, the supplied collections block already includes this section. Otherwise add just this HTML Code Block on the existing page. Preserve its other content. Use one `id="fq"` on the page.
+If the full redesign is going live in the same release, the supplied collections block already includes this section. Otherwise use [fq-only.html](https://github.com/bikram726/Travel-Like-Andy/blob/release/stay-edits-squarespace/squarespace/stay-edits/fq-only.html), reproduced below, as an HTML Code Block on the existing page. Preserve its other content. Use one `id="fq"` on the page.
 
 ```html
 <section id="fq" aria-labelledby="andy-fq-title" style="scroll-margin-top:7rem;background:#0C2464;color:white;padding:clamp(1.5rem,4vw,3rem)">
