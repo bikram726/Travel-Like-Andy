@@ -1,0 +1,26 @@
+<style>
+#fq[aria-labelledby="andy-fq-title"] {
+  width:var(--tla-viewport-width,100vw); position:relative;
+  left:calc(50% - var(--tla-viewport-width,100vw) / 2);
+  box-sizing:border-box; scroll-margin-top:0;
+  background:#0C2464; color:#fff; padding:clamp(24px,5vw,64px);
+}
+#fq:target[aria-labelledby="andy-fq-title"] { padding-top:calc(var(--andy-fq-header,84px) + 24px); }
+#fq > div { max-width:1100px; margin:auto; }
+#andy-fq-title { margin-top:0; color:inherit; font-size:1.5rem; }
+</style>
+<section id="fq" aria-labelledby="andy-fq-title"><div>
+<h2 id="andy-fq-title">FQ / FABULOUS QUOTIENT</h2>
+<p>FQ is my personal, experience-led score out of 100 for how welcome, cared for and at ease a stay made me feel. It is not a hotel star rating or a measure of room cost.</p>
+<p><em>Did the stay make me feel fabulous—or did it make me manage the experience?</em></p>
+</div></section>
+<script>
+(() => {
+  const panel = document.getElementById('fq');
+  const header = document.getElementById('header');
+  if (!panel || !header) return;
+  const measure = () => panel.style.setProperty('--andy-fq-header', header.getBoundingClientRect().height + 'px');
+  measure();
+  new ResizeObserver(measure).observe(header);
+})();
+</script>
