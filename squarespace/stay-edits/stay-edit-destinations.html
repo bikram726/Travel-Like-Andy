@@ -2,7 +2,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap');
 :root:not(:has(#siteWrapper)) body { margin: 0; background: #FAF7F2; }
-.fluid-engine { grid-template-rows: repeat(999, minmax(0px, auto)) !important; row-gap: 0 !important; }
+.fluid-engine:has(> .fe-block .tla-ed-wrap) { grid-template-rows: repeat(999, minmax(0px, auto)) !important; row-gap: 0 !important; }
 .tla-ed-wrap {
   --tla-teal-deep: #075E68;
   --tla-teal-hover: #05464E;

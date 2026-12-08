@@ -14,7 +14,7 @@ The block uses Andy’s approved wording and a proposed neutral credit, Harborli
 
 ## 2. Stage the approved redesign
 
-Use duplicates or disabled draft pages first. Use the HTML file contents from the GitHub folder above (choose **Raw**). In Squarespace 7.1, use HTML Code Blocks with “Display Source” off and center the block horizontally in Fluid Engine. Keep the existing site navigation, footer and seller-of-travel disclosures. Save a private rollback copy before changing any existing page.
+Keep the redesign unpublished. On disabled duplicates, place each draft in its own Fluid Engine section. Verify its grid spacing and confirm adjacent sections retain their original row heights and gaps at phone and desktop widths. The grid override now targets only a grid containing a Stay Edits block. Use the HTML file contents from the GitHub folder above (choose **Raw**). In Squarespace 7.1, use HTML Code Blocks with “Display Source” off and center the block horizontally in Fluid Engine. Keep the existing site navigation, footer and seller-of-travel disclosures. Save a private rollback copy before changing any existing page.
 
 | Page slug | File in the GitHub folder | Purpose |
 |---|---|---|
