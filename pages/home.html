@@ -154,6 +154,50 @@ This file is a draft; saving it to Squarespace is a separate publication step.
   .tla-home-draft__andy-intro { grid-row: 1; }
   .tla-home-draft__portrait { grid-row: 2; width: min(100%, 420px); }
 }
+
+/* Fabulous Quotient homepage bridge — editorial footer section */
+.tla-fq {
+  padding: clamp(64px, 9vw, 112px) 24px;
+  background: var(--tla-midnight, #12355B);
+  color: var(--tla-paper, #F4EFE6);
+  text-align: center;
+}
+.tla-fq__inner { width: min(760px, 100%); margin: 0 auto; }
+.tla-fq__eyebrow {
+  color: var(--tla-gold, #C9A96E);
+  font-size: .72rem; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.tla-fq h2 {
+  margin: 18px auto 14px;
+  color: var(--tla-paper, #F4EFE6);
+  font: 500 clamp(2.6rem, 5.4vw, 4.5rem)/1.02 'Cormorant Garamond', Georgia, serif;
+}
+.tla-fq p {
+  max-width: 54ch; margin: 0 auto;
+  color: rgba(244,239,230,.84); font-size: 1.05rem;
+}
+.tla-fq__link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; margin-top: 26px; padding: 12px 22px;
+  border: 1px solid var(--tla-gold, #C9A96E);
+  color: var(--tla-paper, #F4EFE6) !important;
+  font-size: .76rem; font-weight: 700; letter-spacing: .12em;
+  text-decoration: none !important; text-transform: uppercase;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+.tla-fq__link:hover, .tla-fq__link:focus-visible {
+  background: var(--tla-gold, #C9A96E); color: #12355B !important;
+  transform: translateY(-2px);
+}
+.tla-fq__note {
+  margin-top: 18px !important; color: rgba(244,239,230,.64) !important;
+  font-size: .85rem !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tla-fq__link { transition: none; }
+}
+
 </style>
 
 <div class="tla-home-draft">
@@ -229,6 +273,21 @@ This file is a draft; saving it to Squarespace is a separate publication step.
           <a class="tla-home-draft__button" href="/contact">Plan My Trip <span aria-hidden="true">→</span></a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!--
+    FQ homepage section scaffold.
+    IMPORTANT: Insert Andy's exact, approved Fabulous Quotient definition here
+    before replacing the current short bridge copy. The live /collections#fq
+    content is not present in the repository source, so no definition is invented.
+  -->
+  <section class="tla-fq" id="fq-home" aria-labelledby="tla-fq-title">
+    <div class="tla-fq__inner">
+      <p class="tla-fq__eyebrow">A little travel philosophy</p>
+      <h2 id="tla-fq-title">FQ — The Fabulous Quotient</h2>
+      <p>Discover Andy's definition of the Fabulous Quotient and the idea behind it.</p>
+      <a class="tla-fq__link" href="/collections#fq">Discover the FQ <span aria-hidden="true">&nbsp;→</span></a>
     </div>
   </section>
 </div>
