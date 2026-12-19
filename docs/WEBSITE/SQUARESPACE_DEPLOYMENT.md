@@ -1,5 +1,36 @@
 # Squarespace 7.1 Deployment
 
+## 19 December 2026 · Current release decision
+
+**Hold for explicit approval.** The admin connection identifies www.travellikeandy.com. The browser host could not open a signed-in editor. Public HTML captures are comparison material only. Never restore an entire response as a Code Block. No editor rollback has been verified.
+
+1. In the authenticated Squarespace 7.1 editor choose the site whose public domain is www.travellikeandy.com. Confirm the domain in settings, compare both published and disabled versions and capture page IDs, slugs, navigation, SEO, mappings, permissions, section positions, global CSS, both injections and the original block source. Keep dated private copies and hashes. Compare with inventory/sha256.txt and current public responses. Stop on newer edits and merge them first. Verify native restore steps.
+2. Review the exact local candidates in %LOCALAPPDATA%/TravelLikeAndy/2026-12-19/Squarespace against sha256.txt. Request approval for the reviewed versions. The Git versions intentionally omit form routing. Do not paste a blank routing value over a working integration.
+3. Only after approval, open the existing Code Block, choose HTML, leave display-source off and replace its entire contents with one block. Scripts may not run inside the editor. Never delete an apparently blank block. Center the block horizontally within Fluid Engine at both breakpoints. Check its midpoint against the viewport within one pixel. Preview signed out after each approved save at 390, 768 and 1440 including the mobile menu, footer and sticky header.
+4. First use 00-collections-priority-only.html on /collections while the older hosted offer remains. Compare against the editor because this patch was reconstructed from public markup. Verify POST, disabled-script contact fallback and retry. Compare footer-content.html against the shared footer injection, retain one legal notice, the viewport script and unrelated integrations. Leave the native header, global CSS and lock settings alone unless separately reviewed.
+5. Review privacy-policy.html against the native /privacy-policy text, retaining its effective date only if approved. Preserve the native block unless a separately approved conversion is necessary. Apply contact-before-advisor.html to /contact. Verify seven Bespoke topics and hotel context. Then apply groups.html to /corporate and check #priority-list, #withai, all six inquiries, 14 days and the gallery. Confirm the intended recipient and obtain explicit approval for one synthetic receipt per workflow before any real submission.
+6. Create centered, single-block pages for /stay-edit-eastin-tan and /stay-edit-destinations using their matching files. Review as disabled drafts. After clearance, publish them together with collections-before-advisor.html at /collections. Verify the reciprocal links, #fq, #eastin-tan, filters and PDF request. Keep /collections as canonical and label it Andy’s Stay Edits in native navigation. Apply home.html at the existing root and about.html at /about after the hub works. Verify /home canonicalizes to /, the film and fallback play, all three inquiry actions work and portrait frames are uncut.
+7. After separate workflow approval publish advisor-resources.html at /advisor-resources. Verify access requests, then replace both temporary variants with contact.html and collections.html. Keep the library and documents offline until the security report's tests pass. Never use Not Linked as access control.
+8. Keep /journal off navigation and preserve prior article routes. Keep /leisure pointing to /bespoke. Retain live Bespoke and Access & Care unless a reviewed change is needed. Hold Travel Book, general destinations and separate itinerary or duplicate hub URLs. With approval, map /fabulous-quotient to /collections#fq and /tour-withai to /corporate#withai. Verify that mappings preserve fragments in a fresh browser. Do not remove existing pages until rollback and redirect behavior are demonstrated.
+9. After each change check canonical URL, one H1, sharing card, sitemap, search exclusion, consent, legal disclosures and signed-out functionality. On a regression restore incoming links first, then the original affected code and native settings from step 1. Withdraw exposed files at origin immediately. Repeat Home, Contact, Groups, FQ, Journal and disclosure checks.
+
+### Proposed native search fields for Andy’s review
+
+| Path | Title | Description |
+|---|---|---|
+| / | Travel Like Andy · Personal travel planning | Meet Andy Eisenmann and explore private journeys, hosted departures and firsthand hotel advice. |
+| /about | About Andy Eisenmann | See how a career in performance shaped Andy’s approach to travel planning. |
+| /corporate | Group travel and hosted departures | Explore retreats, celebrations and the Wisconsin to Thailand itinerary. Ask about future departures. |
+| /collections | Andy’s Stay Edits | Browse Andy’s firsthand hotel notes and learn how the Fabulous Quotient works. |
+| /stay-edit-destinations | Stay Edits by destination | Find Andy’s hotel notes by place, beginning in Chiang Mai. |
+| /stay-edit-eastin-tan | Eastin Tan Chiang Mai · Andy’s Stay Edit | Read Andy’s room notes, who the hotel suits and what to consider before booking. |
+| /contact | Plan a trip with Andy | Tell Andy where you want to go and what matters most to you. |
+| /advisor-resources | Travel advisor access request | Send your professional contact details to Andy for individual review. |
+
+Use an approved page photograph for each social card. Keep unpublished pages and the advisor request out of search until approved. No index or sitemap changes have been made.
+
+## Earlier record
+
 ## Source map
 
 | Repository file | Squarespace destination |

@@ -1,5 +1,26 @@
 # Website Engineering Progress
 
+## 19 December 2026 · Website release review
+
+Website-only revision 4bef861 on the existing default branch claude/quirky-ritchie-z102u6 was pushed and verified by remote SHA. The working tree also contains unrelated development. Do not use a bulk add.
+
+| Plan | State | Evidence or next step |
+|---|---|---|
+| 01 | Blocked | Public pages and prior local versions captured. Editor and unpublished drafts still require comparison. |
+| 02–03 | Pushed to GitHub | Explicit block selection and fresh output directories. Journal preserved. No portal, auth or PDF copies in the review build. |
+| 04–05 | Tested locally | Four mocked delivery paths including the temporary Collections patch. Footer comparison and contrast passed. Real receipts outstanding. |
+| 06–09 | Pushed to GitHub | Home, About, Contact and Groups passed local checks. Group claims and recipient confirmation pending. |
+| 10–12 | Tested locally | Hub, hotel browser, feature, PDF request and advisor request. Native menu, approvals and download pending. |
+| 13 | Blocked | Native access and per-file denial unverified. No private deployment. |
+| 14–16 | Tested locally | Responsive checks and preserved service pages. Gallery and guides held for review. |
+| 17 | Implemented locally | Metadata and mappings proposed in deployment instructions. Native settings unchanged. |
+| 18 | Pushed to GitHub | Release evidence in the accompanying reports. |
+| 19 | Pending | No new unverified properties or studio credit. |
+
+Ready for Squarespace applies to technical candidates only after review. No new work reached Published or Verified live. Existing live features are counted separately. Andy owns content clearance. Review again before any deployment or on 26 December 2026, whichever comes first.
+
+## Earlier record
+
 **Updated:** 2026-12-01
 
 ## Completed this cycle
@@ -11,14 +32,16 @@
 - Ran Lighthouse 13.6.0 on live mobile and desktop; ran axe-core 4.14.1 on eight live pages.
 - Fixed unsupported claims in the integrated draft, added a standalone-preview width correction, pinned the hero image to an immutable commit, and saved local draft screenshots.
 - Created and pushed metadata-free WebP hero derivatives at 480/768/1431 px; the largest is 76 KB versus 358 KB for the source JPEG. Updated the draft with a responsive `srcset` and original JPEG fallback.
-- Verified the responsive source selection at all five viewports, confirmed the hero image decoded, and reran axe-core on the local Code Block fragment. The only local fragment findings remain the outer page's title/lang.
+- Verified the responsive source selection at all five homepage viewports and confirmed the hero image decoded.
+- Ran local axe-core 4.14.1 against 12 public-facing page sources at 390 and 1440 CSS px: 24 cases, 0 violations, 470 passes, 20 incomplete/manual checks. Evidence is `docs/WEBSITE/evidence/axe-local-source-2026-12-01.json`.
+- Rendered the About triptych on mobile and desktop; confirmed all three photos decode. Fixed the phone layout from two columns with an orphaned card to a single-column stack and verified card alignment/no overflow at 390 CSS px.
 - Completed source-only security review; found advisor portal content without source-level access control and kept it out of the release scope.
 
 ## Current status
 
 **Production release: HOLD.** Squarespace OAuth reauthentication is required; the computer-use browser host is unavailable. The live `tlah-*` homepage Code Block does not match the tracked local homepage source. No live edits or publication occurred.
 
-The website-only preparation package was committed and pushed to `origin/claude/quirky-ritchie-z102u6` as `7d1a06f` (`Prepare Travel Like Andy homepage release`). Optimized hero derivatives were pushed in `7b8290b`; no app/demo files were included. The latest draft `srcset` and its verification are being committed separately.
+The website-only preparation package is pushed to `origin/claude/quirky-ritchie-z102u6`; the latest recorded commit is `7c5593a` (`Serve responsive optimized hero photography`). No app/demo paths were included in those commits. The current working tree has extensive additional uncommitted website and app changes; none were staged or pushed in this cycle.
 
 ## Next actions
 
@@ -29,6 +52,20 @@ The website-only preparation package was committed and pushed to `origin/claude/
 5. Keep advisor trade reports unpublished until native page/file protection is confirmed.
 6. Publish only the reviewed website files; rerun live browser, axe, Lighthouse, forms, and route checks.
 
+## Current uncommitted website review
+
+- Corrected local `pages/home.html` to the approved headline and supporting message, added the `#meet-andy` anchor/action, and changed local About navigation/footer anchors to `/#meet-andy`. The Squarespace native navigation and live Code Block still require editor reconciliation.
+- Updated the current local website page sources, global CSS, and footer to use the approved Cormorant Garamond + Source Sans 3 typography and midnight/gold/sandstone tokens. Token-level foreground/background contrast calculations passed at 5.51:1 or higher for six checked pairs; this is not a rendered-page accessibility certification.
+- Chromium DevTools Protocol checks of the local homepage wrapper at 320/390/768/1280/1440 CSS px found no document horizontal overflow; one `h1` was present and the hero image loaded. Screenshots are `docs/WEBSITE/screenshots/home-current-{390,1440}.png`.
+- About source wrapper at 390 CSS px: triptych computes to one 335 px column, all three images decoded (1430/720/1431 px natural width), and document `scrollWidth` is 390 px. At 1440 px, the three cards render in one row. The local axe scan is pre-grid-tweak; live Squarespace remains untested.
+- `/travel-book`, `/destinations`, and `/advisor-resources` return 404 live. Advisor-facing pages/files remain unprotected and must not be published.
+- Large data-URI image payloads remain in several local page blocks; their runtime impact has not been measured.
+- Squarespace OAuth still requires reauthentication, and the browser automation host remains unavailable. No live edits or publication occurred.
+
 ## Scope guard
 
 No files under `app/` or `sites/travellikeandy-demo/` were changed. Existing unrelated modified/untracked files remain in the working tree and must not be staged as part of the website-only release.
+
+## 19 December 2026 execution update
+
+In progress. Production administrator role confirmed for www.travellikeandy.com. Browser host unavailable for signed-in editor comparison. Public responses and local baseline retained outside Git. Journal text matches the tracked version. Restored the cinematic release and isolated the private portal. See FINAL_WEBSITE_RELEASE_REPORT.md for the release decision.

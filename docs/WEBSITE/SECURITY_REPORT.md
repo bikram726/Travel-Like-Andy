@@ -1,5 +1,17 @@
 # Website Security Report
 
+## 19 December 2026 · Website release review
+
+The public Collections signup still lacks an explicit POST method. A script failure can put inquiry data in the URL. Prioritize the local 00-collections-priority-only patch. It binds before showing fields, defaults to POST, provides a contact fallback, rejects duplicates and times out. The migrated form uses the shared inquiry code. The initial risk remains on production until an approved save.
+
+The public exporter now uses named sources and a fresh destination. No private portal or PDF is generated. Local preview runs on loopback with temporary output, rejects malformed or oversized inputs and discards mock data. The stale standalone portal block is outside pages/. Legacy archives, unapproved PDFs and local authentication state must remain offline. A public 404 does not demonstrate protection. Use a harmless fixture to test authorization at both page and file origin, signed out and signed in, after logout, expiration and password changes. No client-only gate is accepted.
+
+Reviewed staged additions for key assignments, credentials, tokens, personal contact strings, portal references and PDFs. Matches were test data, illustrative field placeholders, exclusions and an existing public tourism research link. No new runtime dependency or website lockfile. The preview checks use existing development tools. No third-party provider audit or claim of complete history scanning. Public Web3Forms routing is omitted from Git and retained only in local candidates. Restrict the routing to the intended domain at the provider and confirm recipients. The advisor candidate uses the same existing route pending confirmation.
+
+Drafts retain only destination, traveler count, trip type and lodging preference in tab storage. Names, direct contact details, dates, budget and messages are excluded. Verify provider retention, consent and the business's actual handling before approving privacy copy. Do not collect passport, payment or medical documents through inquiry fields.
+
+## Earlier record
+
 **Date:** 2026-12-01
 **Scope:** Read-only review of root website files and current public pages. App and nested demo excluded.
 
