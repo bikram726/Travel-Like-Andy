@@ -1,5 +1,9 @@
 # Website Code Review Report
 
+## 19 December 2026 · Phase 1 publication update
+
+Matched the public Collections replacement to the checked ZIP and confirmed the remaining six backed-up page sources matched the preflight captures after normalization. The new CSS targets only the existing native Privacy Policy page and heading. The registered page ID and measured header variable were verified in the public layout.
+
 ## 19 December 2026 · Website release review
 
 Reviewed the selected changes against 8f74752, the cinematic and Bespoke branches and current public content. Independent review caught a duplicate referrer tag and outdated lock navigation. Retained one tag, kept Journal off the menu and added control over the requested logo animation. Retained the exact shared seller disclosures and viewport observer. Verified the Journal and Bespoke text against public HTML. No mass export, Journal-to-gallery redirect, inline advisor library or unguarded GET form remains in the reviewed source list.

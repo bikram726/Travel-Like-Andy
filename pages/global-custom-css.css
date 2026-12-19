@@ -464,3 +464,8 @@ footer img[src*="logo-main-transparent-preview-dark"],
     padding: 2rem 1.1rem 3rem;
   }
 }
+
+/* Native Privacy Policy heading sits beneath the fixed site header. */
+#collection-6ac6a70aac859e58d13541c2 main .sqs-block-html h1 {
+  padding-top: calc(var(--tla-header-height, 132px) + 32px);
+}

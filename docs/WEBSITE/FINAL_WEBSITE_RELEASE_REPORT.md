@@ -1,5 +1,9 @@
 # Travel Like Andy Website Release Report
 
+## 19 December 2026 · Phase 1 publication update
+
+**Verified live** on [Collections](https://www.travellikeandy.com/collections#fq). The parallel browser extension published the priority form correction. A fresh signed-out fetch matched the reviewed patch after HTML and whitespace normalization. Six browser checks passed at 390, 768 and 1440 px with scripts enabled and disabled. The remaining deployment has not been published. The signup correction protects an existing feature, so the feature counts remain 13/16 local and 9/16 live. The previous report below describes the pre-publication state.
+
 ## 19 December 2026 · Current release decision
 
 **13 of 16 local outcomes (81.25%). Nine of 16 published and verified (56.25%).** This uses the master plan’s equally weighted outcomes. The added local outcome is Journal. The native navigation portion of item 8, the approved PDF in item 10 and the protected library in item 12 remain open. Approval gates also apply to completed prototypes. No Squarespace content was saved or published.

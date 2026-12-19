@@ -1,5 +1,11 @@
 # Website QA Report
 
+## 19 December 2026 · Phase 1 publication update
+
+A fresh audit matched the original Collections block against the supplied rollback before the extension saved the patch. The replacement then matched the reviewed candidate after DOM normalization. Live desktop, tablet and phone checks passed with JavaScript on and off. The Contact fallback appeared only with scripts off. The published HTML passed a separate isolated rejection, duplicate, retry and success test. No real inquiry was sent. The reported Brave chunk error did not recur during the clean Chrome check.
+
+Rechecked both package manifests, rollback checksums, all 14 local pages and shared blocks. Eight deployment candidates were temporarily rendered in public page layouts at 390, 768 and 1440. All 24 checks passed for centering, overflow, H1, image loading, footer count and applicable visible POST forms. Exercised 17 unique inquiry URLs. Live policy H1 text overlapped the fixed header. With the scoped CSS correction, clearance at 320, 390, 768, 1024, 1280, 1440 and 1920 px was 41, 41, 25, 23, 22, 21 and 18 px. Zero overflow. Evidence is local in the publication subdirectory.
+
 ## 19 December 2026 · Website release review
 
 Chrome tested 14 page bodies and the lock component at 320, 390, 768, 1024, 1280, 1440 and 1920 CSS pixels. All 105 checks passed for horizontal overflow and image decoding. No page exceptions or console errors in the isolated harness. Each page had one H1. The lock component belongs within the native screen. scripts/audit_browser.js ran at all sizes. Axe WCAG A/AA checks at 390, 768 and 1440 yielded zero violations in 45 layouts. The isolated test intercepts external requests. Screen readers, real devices and post-save behavior remain unverified.

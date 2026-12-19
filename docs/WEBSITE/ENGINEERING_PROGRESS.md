@@ -1,5 +1,9 @@
 # Website Engineering Progress
 
+## 19 December 2026 · Phase 1 publication update
+
+Published and Verified live for the Collections-only signup patch through the parallel browser extension. Rechecked all configured forms with intercepted delivery. Tested locally for the native policy heading fix. Keep other changes pending the decision on deployment scope. Earlier status entries below predate the live patch.
+
 ## 19 December 2026 · Website release review
 
 Website-only revision 4bef861 on the existing default branch claude/quirky-ritchie-z102u6 was pushed and verified by remote SHA. The working tree also contains unrelated development. Do not use a bulk add.

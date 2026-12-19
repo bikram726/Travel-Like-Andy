@@ -1,5 +1,9 @@
 # Website Security Report
 
+## 19 December 2026 · Phase 1 publication update
+
+The Collections GET fallback described below was corrected in production. The public priority form now declares POST, starts hidden and shows a Contact link when scripts are disabled. Fresh signed-out checks and offline submission tests passed. No live delivery attempt. Retain this patch as the new rollback baseline until the Groups migration is verified.
+
 ## 19 December 2026 · Website release review
 
 The public Collections signup still lacks an explicit POST method. A script failure can put inquiry data in the URL. Prioritize the local 00-collections-priority-only patch. It binds before showing fields, defaults to POST, provides a contact fallback, rejects duplicates and times out. The migrated form uses the shared inquiry code. The initial risk remains on production until an approved save.

@@ -1,5 +1,9 @@
 # Travel Like Andy website execution plan
 
+## 19 December 2026 · Phase 1 publication update
+
+Task 04 is now Verified live for the existing Collections form fallback. Provider delivery is still unverified. The native Privacy Policy heading fix is Tested locally and awaits installation. No other rollout status changed. The next stage is footer, privacy and interim Contact before Groups.
+
 **19 December 2026 · Squarespace 7.1 · Planning baseline for www.travellikeandy.com**
 
 **Release decision — hold changes to production.** Preserve the approved cinematic homepage. First protect inquiry data, Journal and private material. Move hosted travel to Groups before replacing Collections. Open the public hotel journey independently of the private library. Keep the gallery unpublished until its selection is cleared.

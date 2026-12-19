@@ -1,5 +1,9 @@
 # Squarespace 7.1 Deployment
 
+## 19 December 2026 · Phase 1 publication update
+
+Step 4's Collections-only patch is already verified live. Do not reapply it. Capture the patched editor source before a later hub replacement. For the privacy layout change append only the final scoped Privacy Policy rule in pages/global-custom-css.css to the current native CSS after comparison and approval. Keep the native policy text unchanged pending wording confirmation. The original deployment ZIP is unchanged.
+
 ## 19 December 2026 · Current release decision
 
 **Hold for explicit approval.** The admin connection identifies www.travellikeandy.com. The browser host could not open a signed-in editor. Public HTML captures are comparison material only. Never restore an entire response as a Code Block. No editor rollback has been verified.
