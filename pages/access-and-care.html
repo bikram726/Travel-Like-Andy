@@ -1,6 +1,6 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap');
-.tla-access-wrap { width:100vw; position:relative; left:calc(-50vw + 50%); overflow:hidden; }
+.tla-access-wrap { width:var(--tla-viewport-width,100vw); position:relative; left:calc(50% - var(--tla-viewport-width,100vw) / 2); overflow:hidden; }
 .tla-access {
   --midnight:#12355B; --gold:#C9A96E; --gold-deep:#7a5a2e; --sandstone:#F4EFE6; --white:#FFFFFF;
   --voyage:#0EA5D9; --sunrise:#F26A21; --canopy:#3C9565;
@@ -44,8 +44,8 @@
 
 .tla-access .tlac2-close { background:var(--white); text-align:center; padding:clamp(4.5rem,10vh,7rem) 1.5rem; }
 .tla-access .tlac2-close h2 { font-style:italic; margin-bottom:2rem; color:var(--midnight); }
-.tla-access .tlac2-btn { display:inline-block; font-family:'Source Sans 3',sans-serif; font-weight:600; font-size:0.82rem; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; padding:1em 2.4em; border-radius:8px; background:var(--sunrise); color:var(--white); border:1px solid var(--sunrise); transition:background 0.3s ease-out, border-color 0.3s ease-out; }
-.tla-access .tlac2-btn:hover { background:#d85a15; border-color:#d85a15; }
+.tla-access .tlac2-btn { display:inline-block; font-family:'Source Sans 3',sans-serif; font-weight:600; font-size:0.82rem; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; padding:1em 2.4em; border-radius:8px; background:var(--midnight); color:var(--white); border:1px solid var(--midnight); transition:background 0.3s ease-out, border-color 0.3s ease-out; }
+.tla-access .tlac2-btn:hover { background:var(--gold-deep); border-color:var(--gold-deep); }
 .tla-access .tla-cue-mark { display:flex; align-items:center; justify-content:center; margin:2.4rem 0 0.6rem; }
 .tla-access .tla-cue-mark-svg { width:150px; height:34px; overflow:visible; color:var(--gold); }
 .tla-access .tla-cue-mark-line { fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; stroke-dasharray:140; stroke-dashoffset:140; transition:stroke-dashoffset 0.6s cubic-bezier(.22,.61,.36,1); }
@@ -70,7 +70,7 @@
    was always visible, just without the intended animation. */
 .tla-access.js-reveal .tlac2-reveal { opacity:0; transform:translateY(24px); transition:opacity 0.45s cubic-bezier(.22,.61,.36,1), transform 0.45s cubic-bezier(.22,.61,.36,1); }
 .tla-access.js-reveal .tlac2-reveal.tlac2-in { opacity:1; transform:translateY(0); }
-@media (prefers-reduced-motion: reduce) { .tla-access.js-reveal .tlac2-reveal { opacity:1; transform:none; transition:none; } }
+@media (prefers-reduced-motion: reduce) { .tla-access .tlac2-btn { transition:none; } .tla-access.js-reveal .tlac2-reveal { opacity:1; transform:none; transition:none; } }
 @media (max-width:767px) {
   .tla-access .tlac2-grid { grid-template-columns:1fr; }
 }
@@ -112,7 +112,7 @@
 
   <section class="tlac2-close tlac2-reveal">
     <h2>Let&rsquo;s plan around what matters.</h2>
-    <a href="/contact" class="tlac2-btn">Send an Inquiry</a>
+    <a href="/contact?topic=Accessible%20%26%20Care-Conscious%20Planning" class="tlac2-btn">Send an Inquiry</a>
     <div class="tla-cue-mark" aria-hidden="true">
       <svg class="tla-cue-mark-svg" viewBox="0 0 150 34" focusable="false">
         <path class="tla-cue-mark-line" d="M2 26 L108 10"/>
@@ -126,6 +126,7 @@
 </div></div>
 <script>
 (function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var wrap = document.querySelector('.tla-access');
   if (wrap) { wrap.classList.add('js-reveal'); }
   var els = document.querySelectorAll('.tlac2-reveal');

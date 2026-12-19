@@ -1,417 +1,147 @@
+<!-- Squarespace 7.1 · Bespoke · HTML Code Block -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600;700&display=swap');
 
-/* FLUID ENGINE ROW-HEIGHT FIX (added 2026-08-25, verified live) -- this
-   Code Block's page-section reserves a fixed 243 Fluid Engine grid rows
-   regardless of actual content height. Each row has a real minimum
-   height that scales with viewport width and never caps, so the dead
-   space below the content grows with the screen. Making every row track
-   `minmax(0px, auto)` instead of a fixed minimum lets empty rows
-   collapse to zero and the occupied ones size to the content's real
-   height. Scoped to `.fluid-engine` unqualified is safe here because
-   this Code Block is the only thing on the /bespoke page, and Custom
-   CSS embedded in a Code Block only ever executes on the page that
-   block is placed on.
-   `row-gap: 0` added same day -- minmax(0px, auto) zeroes each empty
-   track's height but not the ~11px gap between tracks, so leftover
-   empty rows below the content each still added a gap: (243 minus the
-   block's real occupied rows) x 11px, which is ~308px at desktop widths
-   and, on the first live check, a much larger ~1375px on mobile (there
-   the native row count was smaller, so forcing 243 handed it far more
-   empty rows than it naturally had). With a single block filling the
-   section, zeroing row-gap is free -- there's no second block for a
-   gap to visually separate. */
-.fluid-engine { grid-template-rows: repeat(243, minmax(0px, auto)) !important; row-gap: 0 !important; }
-
-.tla-bespoke-wrap { width:100vw; position:relative; left:calc(-50vw + 50%); overflow:hidden; }
-.tla-bespoke {
-  --midnight:#12355B; --gold:#C9A96E; --gold-deep:#7a5a2e; --sandstone:#F4EFE6; --white:#FFFFFF;
-  --voyage:#0EA5D9; --sunrise:#F26A21; --canopy:#3C9565;
-  --muted-on-light:rgba(18,53,91,0.72); --muted-on-dark:rgba(244,239,230,0.75);
-  font-family:'Source Sans 3',sans-serif; font-weight:400; width:100%;
+.fluid-engine:has(.andy-bespoke) { grid-template-rows: auto !important; grid-auto-rows: auto; row-gap: 0 !important; }
+.fluid-engine:has(.andy-bespoke) > .fe-block:has(.andy-bespoke) { grid-row: 1 !important; }
+.andy-bespoke {
+  --night: #162a36; --paper: #f7f3ea; --gold: #e3c78d; --bronze: #735a2d; --rule: #c9bfac;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  position: relative; width: var(--tla-viewport-width, 100vw);
+  left: calc(50% - var(--tla-viewport-width, 100vw) / 2);
+  background: var(--paper); color: var(--night);
+  font: 400 17px/1.55 "Source Sans 3", sans-serif; text-align: left;
 }
-.tla-bespoke * { box-sizing:border-box; margin:0; padding:0; }
-.tla-bespoke h1,.tla-bespoke h2,.tla-bespoke h3 { font-family:'Cormorant Garamond',serif; font-weight:600; margin:0; }
-.tla-bespoke h1 { font-size:clamp(2.6rem,6vw,4.6rem); line-height:1.0; letter-spacing:-0.02em; }
-.tla-bespoke h2 { font-size:clamp(2.2rem,4.5vw,3.4rem); line-height:1.05; letter-spacing:-0.015em; }
-.tla-bespoke h3 { font-size:1.3rem; }
-.tla-bespoke em { font-style:normal; color:var(--gold); }
-.tla-bespoke p { font-size:1.05rem; line-height:1.65; }
-.tla-bespoke .tlab-eyebrow { font-family:'Source Sans 3',sans-serif; font-weight:600; font-size:0.78rem; line-height:1.3; letter-spacing:0.16em; text-transform:uppercase; margin-bottom:0.6rem; }
-.tla-bespoke .tlab-lockup { display:flex; flex-direction:column; align-items:center; gap:0.35rem; margin-bottom:2rem; }
-.tla-bespoke .tlab-lockup-word { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:1.6rem; color:var(--white); letter-spacing:0.01em; }
-.tla-bespoke .tlab-lockup-division { font-family:'Source Sans 3',sans-serif; font-weight:600; font-size:0.72rem; letter-spacing:0.26em; text-transform:uppercase; color:var(--gold); }
-
-/* 2026-08-25: .tlab-hero and .tlab-intro share the exact same sandstone
-   background with no visual break between them, so their two full
-   section paddings were stacking into one oversized blank gap between
-   the headline and the intro copy below it -- read as broken/empty
-   space rather than intentional spacing. Split hero's padding so its
-   bottom is smaller, and reduced .tlab-process's top to match it, so
-   the gap above the intro copy (hero-bottom + intro-top) and the gap
-   below it (intro-bottom + process-top) come out equal. Still holds
-   after the hero's manifesto line moved into the intro section as
-   copy (2026-08-25) -- this is about section padding, not content. */
-.tla-bespoke .tlab-hero { background:var(--sandstone); color:#000000; min-height:60vh; display:flex; align-items:center; justify-content:center; padding:clamp(4rem,10vh,7rem) 1.5rem clamp(2.5rem,6vh,4rem); text-align:center; }
-.tla-bespoke .tlab-hero-inner { max-width:760px; }
-.tla-bespoke .tlab-hero .tlab-eyebrow { color:var(--gold-deep); margin:0 0 1.4rem; }
-.tla-bespoke .tlab-hero .tlab-lockup-word { color:var(--midnight); }
-.tla-bespoke .tlab-hero .tlab-lockup-division,
-.tla-bespoke .tlab-hero h1 em { color:var(--gold-deep); }
-
-.tla-bespoke .tlab-intro { background:var(--sandstone); padding:clamp(3rem,7vh,4.5rem) 1.5rem; text-align:center; }
-.tla-bespoke .tlab-intro p { max-width:700px; margin:0 auto 1.3rem; font-family:'Cormorant Garamond',serif; font-style:normal; font-weight:400; color:#000000; font-size:clamp(1.2rem,2.4vw,1.6rem); line-height:1.7; }
-.tla-bespoke .tlab-intro p:last-child { margin-bottom:0; }
-
-.tla-bespoke .tlab-process { background:var(--white); padding:clamp(2.5rem,6vh,4rem) 1.5rem clamp(4rem,10vh,7rem); text-align:center; }
-.tla-bespoke .tlab-process-head { max-width:640px; margin:0 auto clamp(2.5rem,6vh,3.5rem); }
-.tla-bespoke .tlab-process-head .tlab-eyebrow { color:var(--gold-deep); display:block; margin:0 0 1rem; }
-.tla-bespoke .tlab-process-head h2 { color:var(--midnight); font-style:italic; }
-.tla-bespoke .tlab-process-head h2 em { color:var(--gold-deep); }
-.tla-bespoke .tlab-process-grid { max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; text-align:left; }
-.tla-bespoke .tlab-step-num { font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold-deep); font-size:1.6rem; margin-bottom:0.6rem; display:block; }
-.tla-bespoke .tlab-process-grid h3 { color:var(--midnight); margin-bottom:0.5rem; }
-.tla-bespoke .tlab-process-grid p { color:var(--muted-on-light); font-size:0.96rem; }
-.tla-bespoke .tlab-process-cta { margin-top:clamp(2.5rem,6vh,3.5rem); }
-
-.tla-bespoke .tlab-services { background:var(--sandstone); padding:clamp(4rem,10vh,7rem) 1.5rem; }
-.tla-bespoke .tlab-services-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
-.tla-bespoke .tlab-service-card { background:var(--white); border-radius:12px; padding:2.4rem 1.7rem; transition:transform 0.32s cubic-bezier(.22,.61,.36,1), box-shadow 0.32s cubic-bezier(.22,.61,.36,1); }
-.tla-bespoke .tlab-service-card:hover { transform:translateY(-4px); box-shadow:0 20px 40px rgba(18,53,91,0.1); }
-.tla-bespoke .tlab-service-card h3 { color:var(--midnight); margin-bottom:0.6rem; }
-.tla-bespoke .tlab-service-card p { color:var(--muted-on-light); font-size:0.92rem; margin:0; }
-
-.tla-bespoke .tlab-btn { display:inline-block; font-family:'Source Sans 3',sans-serif; font-weight:600; font-size:0.82rem; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; padding:1em 2.4em; border-radius:8px; transition:all 0.3s ease-out; border:1px solid #b6430d; background:#b6430d; color:var(--white); }
-.tla-bespoke .tlab-btn:hover { background:#963608; border-color:#963608; }
-.tla-bespoke .tlab-btn-secondary { background:transparent; color:var(--midnight); border:1px solid var(--midnight); }
-.tla-bespoke .tlab-btn-secondary:hover { background:rgba(18,53,91,0.08); }
-
-.tla-bespoke .tlab-partners { background:var(--midnight); color:var(--white); padding:clamp(4rem,9vh,6rem) 1.5rem; text-align:center; }
-.tla-bespoke .tlab-partners .tlab-eyebrow { color:var(--gold); margin:0 0 1rem; }
-.tla-bespoke .tlab-partners h2 { color:var(--white); margin:0 0 3rem; font-style:italic; }
-.tla-bespoke .tlab-partners-grid { max-width:1080px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:0.7rem; }
-.tla-bespoke .tlab-partner { aspect-ratio:3/2; border-radius:8px; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(201,169,110,0.35); transition:transform 0.32s cubic-bezier(.22,.61,.36,1), box-shadow 0.32s cubic-bezier(.22,.61,.36,1); }
-.tla-bespoke .tlab-partner-in { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:var(--sandstone); padding:1.2rem; }
-.tla-bespoke .tlab-partner-in img { max-width:100%; max-height:100%; object-fit:contain; display:block; }
-.tla-bespoke .tlab-partner:hover { transform:translateY(-3px); box-shadow:inset 0 0 0 1px var(--gold), 0 14px 28px rgba(0,0,0,0.3); }
-
-.tla-bespoke .tlab-places { background:var(--white); padding:clamp(4rem,9vh,6rem) 1.5rem; text-align:center; }
-.tla-bespoke .tlab-places .tlab-eyebrow { color:var(--gold-deep); margin:0 0 1rem; }
-.tla-bespoke .tlab-places h2 { color:var(--midnight); margin:0 0 3rem; font-style:italic; }
-.tla-bespoke .tlab-places h2 em { color:var(--gold-deep); }
-.tla-bespoke .tlab-places-grid { max-width:1080px; margin:0 auto; column-count:3; column-gap:0.6rem; }
-.tla-bespoke .tlab-place { position:relative; overflow:hidden; break-inside:avoid; display:block; width:100%; margin:0 0 0.6rem; padding:0; border-radius:12px; border:none; background:none; font:inherit; text-align:left; cursor:zoom-in; appearance:none; -webkit-appearance:none; }
-.tla-bespoke .tlab-place img { width:100%; height:auto; display:block; transition:transform 0.8s ease; }
-.tla-bespoke .tlab-place:hover img { transform:scale(1.05); }
-.tla-bespoke .tlab-place:focus-visible { outline:2px solid var(--voyage); outline-offset:2px; }
-.tla-bespoke .tlab-place-hint { position:absolute; inset:auto 0 0 0; padding:0.6rem 0.8rem; background:linear-gradient(0deg, rgba(18,53,91,0.75), transparent); color:#fff; font-size:0.66rem; letter-spacing:0.14em; text-transform:uppercase; opacity:0; transition:opacity 0.35s ease; pointer-events:none; }
-.tla-bespoke .tlab-place:hover .tlab-place-hint, .tla-bespoke .tlab-place:focus-visible .tlab-place-hint { opacity:1; }
-/* "Reflections at Palmilla" (bespoke-onlyandonly-palmilla-reflection.jpg)
-   is stored upside-down -- found via a live audit 2026-08-02. A clean
-   180deg point-reflection corrects it with zero distortion/cropping
-   (its natural aspect ratio matches the grid cell exactly). Scoped to
-   this one file only; the entrance photo uses a different filename.
-   The hover-scale rule above also sets `transform`, which would replace
-   (not add to) this rotation on hover without the second rule below --
-   this keeps the correction in place through the hover zoom too. */
-.tla-bespoke img[src*="palmilla-reflection"] { transform:rotate(180deg); }
-.tla-bespoke .tlab-place:hover img[src*="palmilla-reflection"] { transform:rotate(180deg) scale(1.05); }
-@media (max-width:900px){ .tla-bespoke .tlab-places-grid { column-count:2; } }
-@media (max-width:560px){ .tla-bespoke .tlab-places-grid { column-count:1; } }
-
-.tla-bespoke .tlab-lightbox { position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:5vh 1.5rem; background:rgba(18,53,91,0.94); }
-.tla-bespoke .tlab-lightbox.tlab-lb-open { display:flex; }
-.tla-bespoke .tlab-lb-dialog { position:relative; max-width:min(1100px,92vw); max-height:90vh; }
-.tla-bespoke .tlab-lb-dialog img { max-width:100%; max-height:72vh; width:auto; height:auto; margin:0 auto; display:block; object-fit:contain; border-radius:12px; }
-.tla-bespoke .tlab-lb-cap { text-align:center; padding:1.2rem 1rem 0; color:var(--white); }
-.tla-bespoke .tlab-lb-cap-title { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.3rem; margin:0 0 0.3rem; }
-.tla-bespoke .tlab-lb-cap-loc { font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin:0; }
-.tla-bespoke .tlab-lb-close, .tla-bespoke .tlab-lb-prev, .tla-bespoke .tlab-lb-next { position:absolute; z-index:2; top:50%; transform:translateY(-50%); width:2.8rem; height:2.8rem; border-radius:50%; background:rgba(18,53,91,0.6); border:1px solid rgba(255,255,255,0.35); color:var(--white); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.3rem; line-height:1; transition:background 0.3s ease, border-color 0.3s ease; }
-.tla-bespoke .tlab-lb-close:hover, .tla-bespoke .tlab-lb-prev:hover, .tla-bespoke .tlab-lb-next:hover { background:rgba(201,169,110,0.4); border-color:var(--gold); }
-.tla-bespoke .tlab-lb-close:focus-visible, .tla-bespoke .tlab-lb-prev:focus-visible, .tla-bespoke .tlab-lb-next:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
-.tla-bespoke .tlab-lb-close { top:0.6rem; right:0.6rem; transform:none; width:2.4rem; height:2.4rem; font-size:1.1rem; }
-.tla-bespoke .tlab-lb-prev { left:0.6rem; }
-.tla-bespoke .tlab-lb-next { right:0.6rem; }
-@media (prefers-reduced-motion: reduce) { .tla-bespoke .tlab-lightbox, .tla-bespoke .tlab-lb-close, .tla-bespoke .tlab-lb-prev, .tla-bespoke .tlab-lb-next, .tla-bespoke .tlab-place-hint { transition:none; } }
-
-.tla-bespoke .tlab-close { background:var(--midnight); color:var(--white); text-align:center; padding:clamp(4.5rem,10vh,7rem) 1.5rem; }
-.tla-bespoke .tlab-close h2 { color:var(--white); font-style:italic; margin-bottom:2rem; }
-.tla-bespoke .tla-cue-mark { display:flex; align-items:center; justify-content:center; margin:2.2rem 0 0.6rem; }
-.tla-bespoke .tla-cue-mark-svg { width:150px; height:34px; overflow:visible; color:var(--gold); }
-.tla-bespoke .tla-cue-mark-line { fill:none; stroke:currentColor; stroke-width:1.2; stroke-linecap:round; stroke-dasharray:140; stroke-dashoffset:140; transition:stroke-dashoffset 0.6s cubic-bezier(.22,.61,.36,1); }
-.tla-bespoke .tla-cue-mark-star { fill:currentColor; opacity:0; transition:opacity 0.3s ease-out; }
-.tla-bespoke .tla-cue-mark-star.s1 { transition-delay:0.55s; }
-.tla-bespoke .tla-cue-mark-star.s2 { transition-delay:0.68s; }
-.tla-bespoke .tla-cue-mark-star.s3 { transition-delay:0.81s; }
-.tla-bespoke .tla-cue-mark.tla-cue-play .tla-cue-mark-line { stroke-dashoffset:0; }
-.tla-bespoke .tla-cue-mark.tla-cue-play .tla-cue-mark-star { opacity:1; }
-@media (prefers-reduced-motion: reduce) {
-  .tla-bespoke .tla-cue-mark-line { stroke-dashoffset:0 !important; transition:none !important; }
-  .tla-bespoke .tla-cue-mark-star { opacity:1 !important; transition:none !important; }
-}
-.tla-bespoke .tlab-sig { font-family:'Cormorant Garamond',serif; font-style:italic; margin:0; color:var(--muted-on-dark); }
-
-.tla-bespoke .tlab-reveal { opacity:1; transform:none; }
-/* 2026-08-25: selector bug found via live audit -- the JS adds
-   "js-reveal" to .tla-bespoke itself, not a wrapper around it, but this
-   rule required it as a separate descendant (".tla-bespoke .js-reveal
-   ...", with a space). It never matched, so the fade-in animation was
-   dead on every page that shares this pattern (same bug confirmed and
-   fixed the same way on about/contact/groups/home/access-and-care).
-   Fails open, not closed -- content was always visible, just without
-   the intended animation, so this wasn't user-facing broken, just
-   inert. Removed the space so "js-reveal" is read as a second class on
-   .tla-bespoke rather than a descendant selector. */
-.tla-bespoke.js-reveal .tlab-reveal { opacity:0; transform:translateY(24px); transition:opacity 0.45s cubic-bezier(.22,.61,.36,1), transform 0.45s cubic-bezier(.22,.61,.36,1); }
-.tla-bespoke.js-reveal .tlab-reveal.tlab-in { opacity:1; transform:translateY(0); }
-@media (prefers-reduced-motion: reduce) { .tla-bespoke.js-reveal .tlab-reveal { opacity:1; transform:none; transition:none; } }
-@media (max-width:900px) { .tla-bespoke .tlab-partners-grid { grid-template-columns:repeat(3,1fr); } }
-@media (max-width:767px) {
-  .tla-bespoke .tlab-process-grid { grid-template-columns:1fr; gap:2.2rem; }
-  .tla-bespoke .tlab-services-grid { grid-template-columns:1fr; }
-  .tla-bespoke .tlab-partners-grid { grid-template-columns:repeat(2,1fr); }
+.andy-bespoke *, .andy-bespoke *::after { box-sizing: border-box; }
+.andy-bespoke :is(h1,h2,h3,p,figure,ol) { margin: 0; color: inherit; }
+.andy-bespoke :is(h1,h2,h3,summary) { font-family: var(--serif); font-weight: 600; letter-spacing: -.035em; line-height: 1.06; }
+.andy-bespoke .bj-inner { width: min(1200px, 88%); margin-inline: auto; }
+.andy-bespoke .bj-overline { font-size: .74em; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--bronze); }
+.andy-bespoke .bj-hero { display: grid; grid-template-columns: .91fr 1.09fr; background: var(--night); color: var(--paper); }
+#siteWrapper .andy-bespoke .bj-hero { padding-top: var(--header-height, var(--tla-header-height, 84px)); }
+.andy-bespoke .bj-intro { align-self: center; padding: clamp(44px,6.2vw,105px) clamp(24px,4vw,74px) clamp(44px,6.2vw,105px) max(6vw,calc((100vw - 1200px) / 2)); }
+.andy-bespoke .bj-intro .bj-overline { color: var(--gold); }
+.andy-bespoke h1 { margin-block: .28em; font-size: clamp(56px,6.1vw,104px); line-height: .96; }
+.andy-bespoke h1 span { display: block; color: var(--gold); }
+.andy-bespoke .bj-intro > p:not(.bj-overline) { max-width: 37ch; font-size: clamp(17px,1.4vw,21px); }
+.andy-bespoke .bj-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 26px; }
+.andy-bespoke a { color: inherit; }
+.andy-bespoke .bj-button { display: inline-flex; align-items: center; justify-content: center; gap: 1em; min-height: 48px; padding: 11px 21px; background: var(--gold); color: var(--night); font-weight: 700; text-decoration: none; }
+.andy-bespoke .bj-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.andy-bespoke .bj-button:hover { background: #f2deae; }
+.andy-bespoke .bj-link:hover { text-decoration-thickness: 2px; }
+.andy-bespoke :is(a,summary):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.andy-bespoke .bj-button:focus-visible { outline-color: var(--gold); }
+.andy-bespoke .bj-cover { position: relative; min-height: clamp(420px,42vw,680px); }
+.andy-bespoke .bj-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: rotate(180deg); } /* The hosted Palmilla reflection is upside down. */
+.andy-bespoke .bj-cover figcaption { position: absolute; bottom: 0; left: 0; margin: 0; padding: 8px 16px; background: var(--night); color: var(--paper); font-size: 14px; }
+.andy-bespoke .bj-guide { display: grid; grid-template-columns: .84fr 1.16fr; align-items: start; gap: clamp(32px,7vw,110px); padding-block: clamp(50px,7vw,104px); }
+.andy-bespoke [id] { scroll-margin-top: 120px; }
+.andy-bespoke h2 { font-size: clamp(42px,4.4vw,70px); }
+.andy-bespoke .bj-guide h2 { max-width: 11ch; margin: .17em 0 .5em; }
+.andy-bespoke .bj-detail-photo img { display: block; width: 100%; max-height: 420px; aspect-ratio: 1.13; object-fit: cover; object-position: 50% 54%; }
+.andy-bespoke .bj-detail-photo figcaption { padding-top: 8px; color: #535751; font-size: 14px; }
+.andy-bespoke details { border-top: 1px solid var(--rule); }
+.andy-bespoke details:last-child { border-bottom: 1px solid var(--rule); }
+.andy-bespoke summary { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 18px 3px; font-size: clamp(25px,2.4vw,38px); cursor: pointer; list-style: none; }
+.andy-bespoke summary::-webkit-details-marker { display: none; }
+.andy-bespoke summary::after { content: "+"; flex: none; color: var(--bronze); font: 400 23px/1 sans-serif; }
+.andy-bespoke details[open] > summary::after { content: "−"; }
+.andy-bespoke details > div { max-width: 54ch; padding: 0 3px 16px; }
+.andy-bespoke details .bj-link { color: var(--bronze); margin-top: 4px; }
+.andy-bespoke .bj-process { background: #eae3d5; padding-block: clamp(42px,5vw,76px); }
+.andy-bespoke .bj-process h2 { margin-bottom: .5em; }
+.andy-bespoke ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(20px,4vw,64px); }
+.andy-bespoke li { border-top: 1px solid #aa9b81; padding-block: 16px 0; }
+.andy-bespoke h3 { margin-bottom: 8px; font-size: 31px; }
+.andy-bespoke .bj-close { background: var(--night); color: var(--paper); }
+.andy-bespoke .bj-close .bj-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: clamp(42px,5vw,80px); }
+.andy-bespoke .bj-close h2 { max-width: 17ch; }
+.andy-bespoke .bj-close .bj-button { flex: none; }
+@media (max-width: 760px) {
+  .andy-bespoke .bj-hero, .andy-bespoke .bj-guide { grid-template-columns: 1fr; }
+  .andy-bespoke .bj-intro { padding: 32px 6% 30px; }
+  .andy-bespoke h1 { font-size: clamp(53px,10vw,73px); }
+  .andy-bespoke .bj-actions { margin-top: 16px; }
+  .andy-bespoke .bj-cover { min-height: 0; aspect-ratio: 1.75; }
+  .andy-bespoke .bj-guide { gap: 12px; }
+  .andy-bespoke .bj-guide h2 { max-width: none; }
+  .andy-bespoke .bj-guide header { display: contents; }
+  .andy-bespoke .bj-guide h2 { margin: 0 0 6px; }
+  .andy-bespoke .bj-detail-photo { order: 1; margin-top: 18px; }
+  .andy-bespoke .bj-detail-photo img { aspect-ratio: 1.55; }
+  .andy-bespoke ol { grid-template-columns: 1fr; gap: 16px; }
+  .andy-bespoke .bj-close .bj-inner { align-items: start; flex-direction: column; }
 }
 </style>
-<div class="tla-bespoke-wrap"><div class="tla-bespoke">
-  <section class="tlab-hero"><div class="tlab-hero-inner">
-    <div class="tlab-lockup">
-      <span class="tlab-lockup-word">travellikeandy</span>
-      <span class="tlab-lockup-division">Bespoke</span>
-    </div>
-    <p class="tlab-eyebrow">Private Journeys</p>
-    <h1>Every journey, <em>curated personally</em>, from the ground up.</h1>
-  </div></section>
 
-  <section class="tlab-intro tlab-reveal">
-    <p>Clients don’t come to me for packaged holidays. They come for personal, discreetly arranged experiences—for themselves and the people they love most.</p>
-    <p>I know my Bespoke clients. I understand what it means to step away from a demanding life and truly reset. For those seeking the best of the best, I offer access, authenticity, and experiences that stay with you long after you return home.</p>
-    <p>The photographs you bring back aren’t simply vacation photos. They are moments from your life. I don’t take that trust lightly.</p>
-    <p>Welcome to our intimate community of global travelers.</p>
-  </section>
-
-  <section class="tlab-process tlab-reveal">
-    <div class="tlab-process-head">
-      <span class="tlab-eyebrow">How It Works</span>
-      <h2>Three steps. <em>Curated personally.</em></h2>
-    </div>
-    <div class="tlab-process-grid">
-      <div>
-        <span class="tlab-step-num">I</span>
-        <h3>We talk.</h3>
-        <p>A real conversation about how you want to feel, not just where you want to go.</p>
-      </div>
-      <div>
-        <span class="tlab-step-num">II</span>
-        <h3>I design.</h3>
-        <p>A considered itinerary, built from places I have actually visited and people I actually know.</p>
-      </div>
-      <div>
-        <span class="tlab-step-num">III</span>
-        <h3>You travel.</h3>
-        <p>I remain reachable across time zones for as long as your journey lasts.</p>
+<div class="andy-bespoke">
+  <section class="bj-hero" aria-labelledby="bespoke-title">
+    <div class="bj-intro">
+      <p class="bj-overline">Bespoke travel with Andy Eisenmann</p>
+      <h1 id="bespoke-title">Private journeys, <span>at your pace.</span></h1>
+      <p>Tell me where you’d like to linger. I’ll find the right room, shape the route and leave time for the parts of the trip you want to call your own.</p>
+      <div class="bj-actions">
+        <a class="bj-button" href="/contact">Plan my trip <span aria-hidden="true">→</span></a>
+        <a class="bj-link" href="#journey-guide">Explore the journeys</a>
       </div>
     </div>
-    <div class="tlab-process-cta">
-      <a href="/contact" class="tlab-btn tlab-btn-secondary">Start the Conversation</a>
+    <figure class="bj-cover">
+      <img src="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/788fb2ec-7300-4616-8c2b-83ed44868d98/bespoke-onlyandonly-palmilla-reflection.jpg?format=1000w" srcset="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/788fb2ec-7300-4616-8c2b-83ed44868d98/bespoke-onlyandonly-palmilla-reflection.jpg?format=750w 750w, https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/788fb2ec-7300-4616-8c2b-83ed44868d98/bespoke-onlyandonly-palmilla-reflection.jpg?format=1000w 1000w, https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/788fb2ec-7300-4616-8c2b-83ed44868d98/bespoke-onlyandonly-palmilla-reflection.jpg?format=1500w 1500w" sizes="(max-width: 760px) 100vw, 55vw" width="1430" height="1073" fetchpriority="high" alt="Palms reflected in a still pool overlooking the Sea of Cortez">
+      <figcaption>One&amp;Only Palmilla · Los Cabos, Mexico</figcaption>
+    </figure>
+  </section>
+  <section class="bj-inner bj-guide" id="journey-guide" aria-labelledby="guide-title">
+    <header>
+      <p class="bj-overline">Travel specialties</p>
+      <h2 id="guide-title">What are you planning?</h2>
+      <figure class="bj-detail-photo">
+        <img src="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/3271a4c6-a1ed-4616-bb43-902689fa786d/bespoke-cabo-palm-table-dinner-UPRIGHT.jpg?format=750w" width="1431" height="1908" loading="lazy" decoding="async" alt="A long outdoor dinner table set for guests under the palms">
+        <figcaption>Dinner by the water · Cabo San Lucas, Mexico</figcaption>
+      </figure>
+    </header>
+    <div class="bj-services">
+      <details id="luxury" open>
+        <summary>Luxury travel</summary>
+        <div><p>A quiet room after a long flight. Breakfast worth taking slowly. I choose hotels for the way you’ll spend your days and check which breakfast, credit or upgrade benefits are available for your stay.</p><a class="bj-link" href="/contact?topic=Luxury%20Travel">Plan a luxury stay</a></div>
+      </details>
+      <details id="ultra-luxe">
+        <summary>Ultra-luxe travel</summary>
+        <div><p>For a private villa, yacht or multi-stop journey, I coordinate the handoffs between homes, guides and transfers so your group can settle in at each stop.</p><a class="bj-link" href="/contact?topic=Ultra-Luxe%20Travel">Discuss a private itinerary</a></div>
+      </details>
+      <details id="honeymoons">
+        <summary>Honeymoons &amp; romantic escapes</summary>
+        <div><p>A few lively nights in town, then an island where the only plan is lunch. We’ll choose the balance together, down to the view from your room.</p><a class="bj-link" href="/contact?topic=Honeymoon%20or%20Romantic%20Escape">Plan a trip for two</a></div>
+      </details>
+      <details id="family">
+        <summary>Family &amp; multigenerational travel</summary>
+        <div><p>Connecting rooms, a short drive after landing and a place for everyone at dinner. We’ll plan around the ages, mobility and interests of the people coming with you.</p><a class="bj-link" href="/contact?topic=Family%20Vacation">Plan a family trip</a></div>
+      </details>
+      <details id="groups">
+        <summary>Curated group travel</summary>
+        <div><p>Bring your own group for a celebration or retreat. I’ll arrange shared meals, local guides and space in the itinerary for people to go their own way.</p><a class="bj-link" href="/contact?topic=Group%20Travel">Plan a group journey</a></div>
+      </details>
+      <details id="custom">
+        <summary>Custom vacations</summary>
+        <div><p>Tell me what’s worth spending on for you. We might choose a suite for a longer stay in Chiang Mai and a simpler base for a short stop between cities.</p><a class="bj-link" href="/contact?topic=Custom%20Vacation">Design a custom vacation</a></div>
+      </details>
+      <details id="destinations-expertise">
+        <summary>Destination expertise</summary>
+        <div><p>Ask me about a neighborhood, an island crossing or which side of a hotel faces the mountains. Firsthand details can change where you stay and how long you spend there.</p><a class="bj-link" href="/contact?topic=Destination%20Planning">Talk destinations with Andy</a></div>
+      </details>
     </div>
   </section>
-
-  <section class="tlab-services tlab-reveal">
-    <div class="tlab-services-grid">
-      <div class="tlab-service-card"><h3>Family Vacations</h3><p>Itineraries that work for every generation, from the youngest to the most particular.</p></div>
-      <div class="tlab-service-card"><h3>Honeymoons</h3><p>The first journey of a marriage, designed around the two people taking it.</p></div>
-      <div class="tlab-service-card"><h3>Cruises</h3><p>From intimate small-ship sailings to the grand classics, mapped to how you actually want to travel.</p></div>
-      <div class="tlab-service-card"><h3>Resort Stays</h3><p>The right resort, the right room category, the right week &mdash; not just any week.</p></div>
-      <div class="tlab-service-card"><h3>Fora Hotel Upgrades</h3><p>Access to upgrades, amenities, and attention through my Fora Travel partnership.</p></div>
-      <div class="tlab-service-card"><h3>Private Access</h3><p>Private dining, jet and charter coordination, and rooms that are never listed publicly.</p></div>
+  <section class="bj-process" aria-labelledby="process-title">
+    <div class="bj-inner">
+      <h2 id="process-title">Planning with Andy</h2>
+      <ol role="list">
+        <li><h3>We talk.</h3><p>Who’s coming? What made your last trip memorable? We’ll talk dates, budget and what a good day away feels like to you.</p></li>
+        <li><h3>I narrow the choices.</h3><p>I bring you a route and a shortlist of stays, explain why each fits, and work through the details with you.</p></li>
+        <li><h3>You set off.</h3><p>I share your preferences with the hotel before you arrive and stay in touch while you travel.</p></li>
+      </ol>
     </div>
   </section>
-
-  <section class="tlab-partners tlab-reveal">
-    <p class="tlab-eyebrow">In Partnership With</p>
-    <h2>The world's most <em>extraordinary</em> names.</h2>
-    <div class="tlab-partners-grid">
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/e67e1a3c-244a-4b21-9a6f-9dbb9fd9887f/taj-hotels.png" alt="Taj Hotels, Resorts &amp; Palaces" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/4062930e-2c72-4fc1-a327-e593486c21f3/mandarin-oriental.png" alt="Mandarin Oriental" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/71d7fa83-832d-42ff-b48c-4a25b8baba99/aman.png" alt="Aman" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/c1f7e745-a6df-4e81-bcd4-a86ce750a0fa/rosewood.png" alt="Rosewood Hotels &amp; Resorts" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/2416c7bc-edcb-4e2d-8ed5-d0722b5d4edd/four-seasons.png" alt="Four Seasons" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/c14ba250-2ad4-4168-856f-0b5e22b1aeee/capella.png" alt="Capella Hotels &amp; Resorts" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/31f06392-c5d5-4666-91fb-a4beeb014763/one-and-only.png" alt="One&amp;Only Resorts" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/a5f31408-3155-46a6-a93d-9b9f1b085809/marina-bay-sands.png" alt="Marina Bay Sands" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/99a17f7a-4478-475a-9100-05f6b64db45a/auberge-resorts.png" alt="Auberge Resorts Collection" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/fc10547e-bb00-49aa-beb5-d39d2609661a/relais-chateaux.png" alt="Relais &amp; Ch&acirc;teaux" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/c0e68fb2-8404-419c-a42b-e57a05dedb34/leading-hotels-of-the-world.png" alt="The Leading Hotels of the World" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/58a5a204-2f1a-4e7f-bf30-e7b41e4d82b2/hyatt-prive.png" alt="Hyatt Priv&eacute;" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/36b580a5-ccc7-4eb4-b047-885ed71aa6be/marriott-stars-luminous.png" alt="Marriott STARS &amp; Luminous" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/b6a66828-be60-49c2-8a75-f6b6a97c5b2b/virtuoso.png" alt="Virtuoso" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/c65622d2-c76a-4935-b0ff-cdf5caf4c7d1/elaine-macy-collective.png" alt="The Elaine Macy Collective" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/d55dc839-aaaf-4f3b-ba56-57667f3d5bf7/viking-cruises.png" alt="Viking Cruises" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/ca046cfc-2aae-4b8a-b32d-e8c782789f84/photo-crystal-cruise.jpeg" alt="Crystal Cruises — Exceptional at Sea" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/6a26e275-01d9-401f-99ec-c27f60af3f1c/seabourn.png" alt="Seabourn" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/e2325b8e-383f-442a-96e7-87bb532213c2/photo-private-jet.png" alt="Private jet charter" loading="lazy"></div></div>
-      <div class="tlab-partner"><div class="tlab-partner-in"><img src="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/4000ee0f-4bf1-4869-bfcb-ce5db355002f/photo-yacht.jpeg" alt="Four Seasons Yachts" loading="lazy"></div></div>
-    </div>
+  <section class="bj-close" aria-labelledby="inquiry-title">
+    <div class="bj-inner"><h2 id="inquiry-title">Where shall we begin?</h2><a class="bj-button" href="/contact">Tell Andy about your trip <span aria-hidden="true">→</span></a></div>
   </section>
-
-  <section class="tlab-places tlab-reveal">
-    <p class="tlab-eyebrow">The World, First-Hand</p>
-    <h2>Every place here, <em>Andy has stood.</em></h2>
-    <div class="tlab-places-grid">
-      <button type="button" class="tlab-place" data-cap-title="A Table on the Sand" data-cap-location="Cabo San Lucas, Mexico" aria-label="View photo — A Table on the Sand"><img src="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/3271a4c6-a1ed-4616-bb43-902689fa786d/bespoke-cabo-palm-table-dinner-UPRIGHT.jpg" alt="Long dinner table set beachside among palm trees at dusk" loading="lazy"><span class="tlab-place-hint">View</span></button>
-      <button type="button" class="tlab-place" data-cap-title="One&amp;Only Palmilla" data-cap-location="Los Cabos, Mexico" aria-label="View photo — One and Only Palmilla"><img src="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/5d1e2052-9307-49f9-8bd9-cfa992ee8b17/bespoke-onlyandonly-palmilla-entrance-UPRIGHT.jpg" alt="One&amp;Only Palmilla entrance with lit urn and blooming oleander" loading="lazy"><span class="tlab-place-hint">View</span></button>
-      <button type="button" class="tlab-place" data-cap-title="Reflections at Palmilla" data-cap-location="Los Cabos, Mexico" aria-label="View photo — Reflections at Palmilla"><img src="https://images.squarespace-cdn.com/content/6a32bf267be05025358cf396/788fb2ec-7300-4616-8c2b-83ed44868d98/bespoke-onlyandonly-palmilla-reflection.jpg" alt="Palm trees reflected in still pool water at sunset" loading="lazy"><span class="tlab-place-hint">View</span></button>
-      <button type="button" class="tlab-place" data-cap-title="Infinity Pool" data-cap-location="" aria-label="View photo — Infinity Pool"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/6c2f6a84-f653-49b7-aad8-bb770c030429/infinity_pool.png" alt="Infinity pool at the water's edge" loading="lazy"><span class="tlab-place-hint">View</span></button>
-      <button type="button" class="tlab-place" data-cap-title="Rainbow Over Green Hills" data-cap-location="" aria-label="View photo — Rainbow Over Green Hills"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/46830cb4-55c2-4cea-969a-bce43f5c3bf8/rainbow.png" alt="Rainbow over green hills" loading="lazy"><span class="tlab-place-hint">View</span></button>
-      <button type="button" class="tlab-place" data-cap-title="Fiery Sunset" data-cap-location="" aria-label="View photo — Fiery Sunset"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/18101fe0-2d50-46a5-83c6-13a6731278b5/fiery_sunset.png" alt="Fiery sunset over the mountains" loading="lazy"><span class="tlab-place-hint">View</span></button>
-      <button type="button" class="tlab-place" data-cap-title="Sky Bridge" data-cap-location="" aria-label="View photo — Sky Bridge"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/62dea9ae-ba38-4d17-ae0c-0cc264529394/sky_bridge_real.png" alt="Mountain sky bridge above the rainforest" loading="lazy"><span class="tlab-place-hint">View</span></button>
-      <button type="button" class="tlab-place" data-cap-title="Macaque &amp; Baby" data-cap-location="" aria-label="View photo — Macaque and Baby"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/d44d9b68-3ee8-4f31-9d03-f6b54c61e265/monkey.png" alt="Macaque and her baby in the wild" loading="lazy"><span class="tlab-place-hint">View</span></button>
-      <button type="button" class="tlab-place" data-cap-title="Jungle River" data-cap-location="" aria-label="View photo — Jungle River"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/9037e70c-018d-4377-af2d-29d0c8b7c3ee/jungle_river.png" alt="River winding through the jungle" loading="lazy"><span class="tlab-place-hint">View</span></button>
-      <button type="button" class="tlab-place" data-cap-title="Above the Clouds" data-cap-location="" aria-label="View photo — Above the Clouds"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/f191727c-48ea-4a21-ace3-96e17af7a773/above_clouds.png" alt="Above the clouds from the window seat" loading="lazy"><span class="tlab-place-hint">View</span></button>
-      <button type="button" class="tlab-place" data-cap-title="Skyline at Dusk" data-cap-location="" aria-label="View photo — Skyline at Dusk"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/3e448949-cda4-4186-a0f4-58bab701740c/sky_bridge.png" alt="City skyline at dusk" loading="lazy"><span class="tlab-place-hint">View</span></button>
-      <button type="button" class="tlab-place" data-cap-title="Lantern-Lit Cavern" data-cap-location="" aria-label="View photo — Lantern-Lit Cavern"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/a94cfe4c-d227-455c-92e7-5feba0586d15/cavern.png" alt="Lantern-lit cavern" loading="lazy"><span class="tlab-place-hint">View</span></button>
-    </div>
-  </section>
-
-  <section class="tlab-close tlab-reveal">
-    <h2>Every itinerary begins with a conversation.</h2>
-    <a href="/contact" class="tlab-btn">Send an Inquiry</a>
-    <div class="tla-cue-mark" aria-hidden="true">
-      <svg class="tla-cue-mark-svg" viewBox="0 0 150 34" focusable="false">
-        <path class="tla-cue-mark-line" d="M2 26 L108 10"/>
-        <path class="tla-cue-mark-star s1" d="M124 6 C125 10 125 10 129 11 C125 12 125 12 124 16 C123 12 123 12 119 11 C123 10 123 10 124 6 Z"/>
-        <path class="tla-cue-mark-star s2" d="M136 14 C136.7 16.5 136.7 16.5 139 17.2 C136.7 17.9 136.7 17.9 136 20.4 C135.3 17.9 135.3 17.9 133 17.2 C135.3 16.5 135.3 16.5 136 14 Z"/>
-        <path class="tla-cue-mark-star s3" d="M118 18 C118.6 20 118.6 20 120.6 20.6 C118.6 21.2 118.6 21.2 118 23.2 C117.4 21.2 117.4 21.2 115.4 20.6 C117.4 20 117.4 20 118 18 Z"/>
-      </svg>
-    </div>
-    <p class="tlab-sig">Curated Personally.</p>
-  </section>
-
-  <div class="tlab-lightbox" id="tlab-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
-    <div class="tlab-lb-dialog">
-      <button type="button" class="tlab-lb-close" aria-label="Close">&times;</button>
-      <button type="button" class="tlab-lb-prev" aria-label="Previous photo">&#8249;</button>
-      <button type="button" class="tlab-lb-next" aria-label="Next photo">&#8250;</button>
-      <img id="tlab-lb-img" src="" alt="">
-      <div class="tlab-lb-cap">
-        <p class="tlab-lb-cap-title" id="tlab-lb-title"></p>
-        <p class="tlab-lb-cap-loc" id="tlab-lb-loc"></p>
-      </div>
-    </div>
-  </div>
-</div></div>
-<script>
-function tlabInitReveal(){
-  var wrap = document.querySelector('.tla-bespoke');
-  if (wrap) { wrap.classList.add('js-reveal'); }
-  var els = document.querySelectorAll('.tlab-reveal');
-  if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('tlab-in'); }); return; }
-  var revealed = false;
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){ if (entry.isIntersecting) { revealed = true; entry.target.classList.add('tlab-in'); io.unobserve(entry.target); } });
-  }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
-  els.forEach(function(e){ io.observe(e); });
-  // FAILSAFE. Adding js-reveal above set every .tlab-reveal to opacity:0,
-  // so from that point only this observer can make content visible again.
-  // If it never fires -- background tab, throttling in-app browser, an
-  // error after this line -- the page stays blank while looking finished.
-  // Reveal everything after 2s, but ONLY if the observer has not fired
-  // once, which tells a dead observer apart from a user who has not
-  // scrolled yet. Where the observer works, this does nothing.
-  window.setTimeout(function(){
-    if (revealed) { return; }
-    els.forEach(function(e){ e.classList.add('tlab-in'); });
-  }, 2000);
-}
-if (document.readyState !== "loading") { tlabInitReveal(); }
-else { document.addEventListener("DOMContentLoaded", tlabInitReveal); }
-</script>
-<script>
-(function(){
-  var cues = document.querySelectorAll('.tla-cue-mark');
-  if (!cues.length) { return; }
-  if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    cues.forEach(function(c){ c.classList.add('tla-cue-play'); });
-    return;
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (entry.isIntersecting) { entry.target.classList.add('tla-cue-play'); io.unobserve(entry.target); }
-    });
-  }, { threshold: 0.4 });
-  cues.forEach(function(c){ io.observe(c); });
-})();
-</script>
-<script>
-(function(){
-  var shots = Array.prototype.slice.call(document.querySelectorAll('.tlab-place'));
-  var lb = document.getElementById('tlab-lightbox');
-  if (!shots.length || !lb) { return; }
-
-  var imgEl = document.getElementById('tlab-lb-img');
-  var titleEl = document.getElementById('tlab-lb-title');
-  var locEl = document.getElementById('tlab-lb-loc');
-  var closeBtn = lb.querySelector('.tlab-lb-close');
-  var prevBtn = lb.querySelector('.tlab-lb-prev');
-  var nextBtn = lb.querySelector('.tlab-lb-next');
-  var focusables = [prevBtn, nextBtn, closeBtn];
-
-  var current = -1;
-  var lastTrigger = null;
-
-  function render(i){
-    var shot = shots[i];
-    var img = shot.querySelector('img');
-    imgEl.src = img.src;
-    imgEl.alt = img.alt || '';
-    titleEl.textContent = shot.getAttribute('data-cap-title') || img.alt || '';
-    var loc = shot.getAttribute('data-cap-location') || '';
-    locEl.textContent = loc;
-    locEl.style.display = loc ? '' : 'none';
-  }
-
-  function open(i, trigger){
-    current = i;
-    lastTrigger = trigger || null;
-    render(current);
-    lb.classList.add('tlab-lb-open');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    closeBtn.focus();
-    document.addEventListener('keydown', onKeydown);
-  }
-
-  function close(){
-    lb.classList.remove('tlab-lb-open');
-    lb.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    document.removeEventListener('keydown', onKeydown);
-    if (lastTrigger) { lastTrigger.focus(); }
-  }
-
-  function step(delta){
-    current = (current + delta + shots.length) % shots.length;
-    render(current);
-  }
-
-  function onKeydown(e){
-    if (e.key === 'Escape') { close(); return; }
-    if (e.key === 'ArrowLeft') { step(-1); return; }
-    if (e.key === 'ArrowRight') { step(1); return; }
-    if (e.key === 'Tab') {
-      var idx = focusables.indexOf(document.activeElement);
-      e.preventDefault();
-      var next = e.shiftKey ? (idx <= 0 ? focusables.length - 1 : idx - 1) : (idx === focusables.length - 1 ? 0 : idx + 1);
-      focusables[next].focus();
-    }
-  }
-
-  shots.forEach(function(shot, i){
-    shot.addEventListener('click', function(){ open(i, shot); });
-  });
-  closeBtn.addEventListener('click', close);
-  prevBtn.addEventListener('click', function(){ step(-1); });
-  nextBtn.addEventListener('click', function(){ step(1); });
-  lb.addEventListener('click', function(e){ if (e.target === lb) { close(); } });
-})();
-</script>
+</div>

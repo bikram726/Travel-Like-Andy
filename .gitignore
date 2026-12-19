@@ -43,3 +43,13 @@ Thumbs.db
 config.json
 *.key
 *.pem
+
+# Website review material, local routing and private originals
+/pages/advisor-portal.html
+/assets/pdfs/
+/output/
+/replacement/private_advisor/
+/replacement/.advisor_auth.json
+/replacement/*.jsonl
+/replacement/*.zip
+/replacement/*.tar.gz

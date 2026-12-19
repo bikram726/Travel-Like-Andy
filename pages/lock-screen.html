@@ -234,6 +234,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   width:max-content;
   animation:tlab-lock-marquee 36s linear infinite;
 }
+#tlab-pause:checked ~ .tlab-lock-partners .tlab-lock-partners-track,
 .tlab-lock-partners:hover .tlab-lock-partners-track {
   animation-play-state:paused;
 }
@@ -275,6 +276,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .tlab-lock-partner { padding:0.85rem 1.3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  #tlab-pause, label[for="tlab-pause"] { display:none; }
   .tlab-lock-partner { transition:none; }
   .tlab-lock-partners-track { animation:none; width:auto; flex-wrap:wrap; justify-content:center; }
   .tlab-lock-partners { overflow-x:auto; -webkit-mask-image:none; mask-image:none; }
@@ -372,11 +374,13 @@ input[type="password"]:focus { outline:none !important; border-bottom-color:#C9A
   <a href="/about">About</a>
   <a href="/bespoke">Bespoke</a>
   <a href="/corporate">Groups</a>
-  <a href="/collections">Collections</a>
-  <a href="/journal">Journal</a>
+  <a href="/collections">Andy’s Stay Edits</a>
+  <a href="/contact">Plan My Trip</a>
 </nav>
 
 <p class="tlab-lock-partners-eyebrow">In Partnership With</p>
+<input type="checkbox" id="tlab-pause">
+<label for="tlab-pause">Pause partner logos</label>
 <div class="tlab-lock-partners">
   <div class="tlab-lock-partners-track">
   <div class="tlab-lock-partner"><img src="https://images.squarespace-cdn.com/content/v1/6a32bf267be05025358cf396/e67e1a3c-244a-4b21-9a6f-9dbb9fd9887f/taj-hotels.png" alt="Taj Hotels, Resorts &amp; Palaces"></div>
