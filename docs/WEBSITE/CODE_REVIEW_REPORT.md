@@ -65,3 +65,7 @@ The working tree now contains a separate, large redesign in `pages/*.html`. Thes
 | P2 | Local source accessibility evidence was incomplete in earlier reports. | The 2026-12-01 axe run covers 12 local public-facing sources at 390 and 1440 CSS px: 24 cases, 0 violations, 470 passes, 20 incomplete/manual checks. The machine record is `evidence/axe-local-source-2026-12-01.json`. It predates the final About grid tweak and does not clear the live Squarespace contrast findings. |
 
 The uncommitted redesign now has the approved homepage copy, anchor, navigation targets, fonts, and color tokens. A local Chromium DevTools Protocol wrapper test at 320, 390, 768, 1280, and 1440 CSS px found `scrollWidth` equal to the document client width at every tested width; the homepage had one `h1`, and its hero image loaded. Screenshots are `screenshots/home-current-390.png` and `screenshots/home-current-1440.png`. These checks cover the local Code Block source in a wrapper, not the native Squarespace shell. The live site was not edited; the independent source review did not submit forms or certify WCAG conformance. Production remains **HOLD** pending live source reconciliation, the 404 routes, advisor protection, and restored Squarespace access.
+
+## Phase 4 review · 2026-12-20
+
+The v2 patch missed one embedded handler and two Groups headings rendered white on white. Synced the handler, scoped navy to priority headings and repeated the checks.

@@ -877,7 +877,7 @@
 }
 .tla-ed-wrap .form-notice a, .tla-ed-wrap .verify-banner a:not(.btn), .tla-ed-wrap [data-inquiry-fallback] a { color:#12355B; text-decoration:underline; }
 .tla-ed-wrap .channel-link, .tla-ed-wrap .verify-banner { overflow-wrap:anywhere; }
-.tla-ed-wrap .field, .tla-ed-wrap fieldset, .tla-ed-wrap .channel-link > span { min-width:0; }
+.tla-ed-wrap .field, .tla-ed-wrap fieldset, .tla-ed-wrap .channel-link > span, .tla-ed-wrap .inquiry-studio > *, .tla-ed-wrap .trip-form :is(input, select, textarea, .form-row-2) { min-width:0; }
 @media(max-width:640px) {
   .tla-ed-wrap .form-row-2, .tla-ed-wrap .tier-pills { grid-template-columns:minmax(0,1fr); }
   .tla-ed-wrap .channel-link { flex-wrap:wrap; }
@@ -900,7 +900,7 @@
 
             <div class="direct-channels" aria-label="Direct ways to reach Andy Eisenmann">
               <div class="channel-link">
-                <span><small>Business Email</small><strong><a class="js-protected-email" href="/contact" data-u="andy" data-d="travellikeandy.com">andy [at] travellikeandy.com</a></strong></span>
+                <span><small>Business Email</small><strong><a class="js-protected-email" href="mailto:andy@travellikeandy.com" data-u="andy" data-d="travellikeandy.com">andy [at] travellikeandy.com</a></strong></span>
                 <span class="ed-link">Email &nearr;</span>
               </div>
               <a class="channel-link" href="tel:+17605090169">
@@ -924,12 +924,13 @@
 
           <div class="inquiry-card">
             <h2 class="display-sm" style="margin-bottom:6px;">Tell Andy About Your Trip</h2>
-            <p style="color:var(--tla-muted); font-size:14px; margin:0 0 22px;">If your browser allows it, this tab saves a draft until you send it or close the tab.</p>
+            <p style="color:var(--tla-muted); font-size:14px; margin:0 0 22px;">This tab can remember your destination, traveler count, trip type and accommodation preference until you send your inquiry or close the tab. Your browser may restore the tab. On shared devices, clear site data after use.</p>
 
             <p data-inquiry-fallback>To inquire without the online form, <a href="https://wa.me/14422348624">contact Andy on WhatsApp</a>.</p>
             <form id="tla-trip-form" class="trip-form" method="post" style="display:none" novalidate aria-describedby="form-privacy-note">
-              <div class="hp-trap" aria-hidden="true">
+              <div class="hp-trap" hidden aria-hidden="true">
                 <label for="f-company-url">Leave this field empty</label>
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden aria-label="Leave unchecked">
                 <input id="f-company-url" name="company_url" type="text" tabindex="-1" autocomplete="off">
               </div>
 
@@ -1008,6 +1009,11 @@
               </div>
 
               <div class="field">
+                <label for="cref">Referred by <span>Optional</span></label>
+                <input id="cref" name="referred_by" type="text" placeholder="Who sent you here" autocomplete="off" maxlength="120">
+              </div>
+
+              <div class="field">
                 <label for="f-notes">What are you dreaming about for this trip? <span>Required</span></label>
                 <textarea id="f-notes" name="message" required maxlength="3000" placeholder="Tell Andy what you love on vacation&#8212;food, pace, neighborhood energy vs. beach seclusion, or must-have experiences."></textarea>
               </div>
@@ -1074,6 +1080,18 @@
   function deliverInquiry(payload, onSuccess, onFallback) {
     var endpoint = isLocalServer ? "/api/inquiry" : WEB3FORMS_Endpoint;
     var reqBody = Object.assign({}, payload);
+    var form = payload.form_kind === "group_priority" ? groupForm : tripForm;
+    var widget = payload.form_kind !== "advisor_access_request" && form.querySelector(".h-captcha, .cf-turnstile");
+    if (widget) {
+      var field = widget.classList.contains("h-captcha") ? "h-captcha-response" : "cf-turnstile-response";
+      var token = form.elements.namedItem(field);
+      if (!token || !token.value) {
+        form.querySelector('button[type="submit"]').disabled = false;
+        renderBanner(form === tripForm ? tripFeedback : groupFeedback, "Please complete the spam check.", "", true);
+        return;
+      }
+      reqBody[field] = token.value;
+    }
     if (!isLocalServer) {
       reqBody.access_key = WEB3FORMS_PUBLIC_KEY;
     }
@@ -1254,7 +1272,8 @@
       e.preventDefault();
       if (tripForm.querySelector('button[type="submit"]:disabled')) return;
       var hp = tripForm.elements.namedItem("company_url");
-      if (hp && hp.value) return;
+      var bot = tripForm.elements.namedItem("botcheck");
+      if ((hp && hp.value) || (bot && bot.checked)) return;
 
       ["name", "email", "destination", "message"].forEach(function (k) {
         var el = tripForm.elements.namedItem(k);
@@ -1298,11 +1317,14 @@
 
       var styleEl = tripForm.querySelector('input[name="accommodation_style"]:checked');
       var styleVal = styleEl ? styleEl.value : "Luxury";
+      var referral = tripForm.elements.namedItem("referred_by");
+      var referredBy = referral ? referral.value.trim().slice(0, 120) : "";
       var lines = [
         "Name: " + name,
         "Email: " + email,
         "Phone/WhatsApp: " + ((tripForm.elements.namedItem("phone").value || "").trim() || "Not provided"),
         "Destination(s): " + dest,
+        "Referred by: " + (referredBy || "Not provided"),
         "Dates / Flexibility: " + ((tripForm.elements.namedItem("dates").value || "").trim() || "Flexible"),
         "Travelers: " + ((tripForm.elements.namedItem("travelers").value || "").trim() || "Not specified"),
         "Travel Type: " + tripForm.elements.namedItem("travel_type").value,
@@ -1328,6 +1350,7 @@
           email: email,
           phone: (tripForm.elements.namedItem("phone").value || "").trim(),
           destination: dest,
+          referred_by: referredBy,
           dates: (tripForm.elements.namedItem("dates").value || "").trim(),
           travelers: (tripForm.elements.namedItem("travelers").value || "").trim(),
           travel_type: tripForm.elements.namedItem("travel_type").value,
@@ -1405,7 +1428,8 @@
       e.preventDefault();
       if (groupForm.querySelector('button[type="submit"]:disabled')) return;
       var hp = groupForm.elements.namedItem("company_url");
-      if (hp && hp.value) return;
+      var bot = groupForm.elements.namedItem("botcheck");
+      if ((hp && hp.value) || (bot && bot.checked)) return;
       var nameEl = groupForm.elements.namedItem("name");
       var emailEl = groupForm.elements.namedItem("email");
       var msgEl = groupForm.elements.namedItem("message");

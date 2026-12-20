@@ -66,3 +66,7 @@ Root `pages/` is the canonical paste-ready source. Git push does not publish to 
 The Squarespace app connection returns `UNAUTHORIZED` with `TRIGGER_REAUTHENTICATION`; the desktop browser access host is unavailable. No Squarespace edits or publication were made. The public site remains available for read-only audits. Reauthenticate the existing Squarespace account, then resume from the backed-up homepage and compare the live `tlah-*` Code Block against the local draft before any replacement.
 
 The public homepage backup and pre-release screenshots are in `docs/WEBSITE/evidence/` and `docs/WEBSITE/screenshots/`. See [`WEBSITE_AUDIT.md`](WEBSITE_AUDIT.md) and [`WEBSITE_HANDOFF.md`](WEBSITE_HANDOFF.md) for the current route, performance, accessibility, and advisor-protection blockers.
+
+## Phase 4 review · 2026-12-20
+
+Use private v3 interim Contact and Groups blocks. Confirm policy wording and effective date and take fresh editor backups before activation. Repository templates have empty routing and future advisor content.

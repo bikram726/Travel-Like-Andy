@@ -91,3 +91,7 @@ After Squarespace access is restored, retain copies of the current Home Code Blo
 The uncommitted page sources now use the approved homepage headline/supporting copy, `#meet-andy` target, navigation targets, Cormorant Garamond + Source Sans 3, and midnight/gold/sandstone tokens. Local homepage wrapper checks at 320/390/768/1280/1440 CSS px found no document horizontal overflow, one homepage `h1`, and a loaded hero image. A 12-page local axe scan at mobile and desktop widths found 0 violations (24 cases; 470 passes; 20 incomplete checks); it does not replace live Squarespace validation. The About triptych was additionally rendered at 390/1440; all images decoded, and a mobile single-column fix removed its orphaned third card. Homepage screenshots are in `screenshots/home-current-390.png` and `screenshots/home-current-1440.png`. The Squarespace native navigation and live Code Block remain unchanged. The footer still links to live 404 routes (`/travel-book`, `/destinations`, `/advisor-resources`); advisor access is unverified. Several page files still contain base64 images, and no live performance result has been measured for this worktree.
 
 **No publication, new Squarespace site, domain change, or app change is claimed.**
+
+## Phase 4 review · 2026-12-20
+
+Phase 4 passed local preview tests. No publication. Advisor resources, Stay Edit destinations, Eastin Tan, Travel Book and destinations still returned 404. Keep restricted material private.

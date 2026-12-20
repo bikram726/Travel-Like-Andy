@@ -37,6 +37,18 @@
   function deliverInquiry(payload, onSuccess, onFallback) {
     var endpoint = isLocalServer ? "/api/inquiry" : WEB3FORMS_Endpoint;
     var reqBody = Object.assign({}, payload);
+    var form = payload.form_kind === "group_priority" ? groupForm : tripForm;
+    var widget = payload.form_kind !== "advisor_access_request" && form.querySelector(".h-captcha, .cf-turnstile");
+    if (widget) {
+      var field = widget.classList.contains("h-captcha") ? "h-captcha-response" : "cf-turnstile-response";
+      var token = form.elements.namedItem(field);
+      if (!token || !token.value) {
+        form.querySelector('button[type="submit"]').disabled = false;
+        renderBanner(form === tripForm ? tripFeedback : groupFeedback, "Please complete the spam check.", "", true);
+        return;
+      }
+      reqBody[field] = token.value;
+    }
     if (!isLocalServer) {
       reqBody.access_key = WEB3FORMS_PUBLIC_KEY;
     }
@@ -217,7 +229,8 @@
       e.preventDefault();
       if (tripForm.querySelector('button[type="submit"]:disabled')) return;
       var hp = tripForm.elements.namedItem("company_url");
-      if (hp && hp.value) return;
+      var bot = tripForm.elements.namedItem("botcheck");
+      if ((hp && hp.value) || (bot && bot.checked)) return;
 
       ["name", "email", "destination", "message"].forEach(function (k) {
         var el = tripForm.elements.namedItem(k);
@@ -261,11 +274,14 @@
 
       var styleEl = tripForm.querySelector('input[name="accommodation_style"]:checked');
       var styleVal = styleEl ? styleEl.value : "Luxury";
+      var referral = tripForm.elements.namedItem("referred_by");
+      var referredBy = referral ? referral.value.trim().slice(0, 120) : "";
       var lines = [
         "Name: " + name,
         "Email: " + email,
         "Phone/WhatsApp: " + ((tripForm.elements.namedItem("phone").value || "").trim() || "Not provided"),
         "Destination(s): " + dest,
+        "Referred by: " + (referredBy || "Not provided"),
         "Dates / Flexibility: " + ((tripForm.elements.namedItem("dates").value || "").trim() || "Flexible"),
         "Travelers: " + ((tripForm.elements.namedItem("travelers").value || "").trim() || "Not specified"),
         "Travel Type: " + tripForm.elements.namedItem("travel_type").value,
@@ -291,6 +307,7 @@
           email: email,
           phone: (tripForm.elements.namedItem("phone").value || "").trim(),
           destination: dest,
+          referred_by: referredBy,
           dates: (tripForm.elements.namedItem("dates").value || "").trim(),
           travelers: (tripForm.elements.namedItem("travelers").value || "").trim(),
           travel_type: tripForm.elements.namedItem("travel_type").value,
@@ -368,7 +385,8 @@
       e.preventDefault();
       if (groupForm.querySelector('button[type="submit"]:disabled')) return;
       var hp = groupForm.elements.namedItem("company_url");
-      if (hp && hp.value) return;
+      var bot = groupForm.elements.namedItem("botcheck");
+      if ((hp && hp.value) || (bot && bot.checked)) return;
       var nameEl = groupForm.elements.namedItem("name");
       var emailEl = groupForm.elements.namedItem("email");
       var msgEl = groupForm.elements.namedItem("message");

@@ -35,3 +35,7 @@ Drafts retain only destination, traveler count, trip type and lodging preference
 ## Handling decision
 
 Keep advisor portal sources and PDFs out of any website release commit. Keep passwords out of frontend code. Do not call the advisor area private until server-enforced protection and direct unauthenticated denial are verified in Squarespace.
+
+## Phase 4 review · 2026-12-20
+
+Verified the configured Web3Forms recipient. Owner confirms forwarding. Delivery untested. No account changes. Configured blocks and backups remain private.

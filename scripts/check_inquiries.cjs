@@ -23,6 +23,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright"),
         calls++;
         a.equal(r.request().method(), "POST");
         a.ok(!r.request().postDataJSON().access_key);
+        if (name === "contact")
+          a.equal(r.request().postDataJSON().referred_by, "Test referral");
         if (mode === "timeout") return;
         await new Promise((done) => setTimeout(done, 100));
         await r.fulfill({ json: { success: mode === "ok" } });
@@ -38,6 +40,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright"),
       a.equal(await f.getAttribute("method"), "post");
       if (name === "contact") {
         a.equal(await find("destination").inputValue(), "Chiang Mai");
+        await find("referred_by").fill("Test referral");
         a.match(await find("occasion").inputValue(), /Eastin Tan/);
       }
       const submit = () => f.evaluate((el) => el.requestSubmit());
@@ -83,6 +86,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright"),
                   "occasion",
                   "dates",
                   "budget_range",
+                  "referred_by",
                 ].includes(k),
               ),
             ),

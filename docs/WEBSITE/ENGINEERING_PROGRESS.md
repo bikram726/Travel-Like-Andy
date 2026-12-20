@@ -77,3 +77,7 @@ No files under `app/` or `sites/travellikeandy-demo/` were changed. Existing unr
 ## 19 December 2026 execution update
 
 In progress. Production administrator role confirmed for www.travellikeandy.com. Browser host unavailable for signed-in editor comparison. Public responses and local baseline retained outside Git. Journal text matches the tracked version. Restored the cinematic release and isolated the private portal. See FINAL_WEBSITE_RELEASE_REPORT.md for the release decision.
+
+## Phase 4 review · 2026-12-20
+
+Synced all embedded inquiry handlers, restored optional referral and improved Groups focus and scroll restoration.

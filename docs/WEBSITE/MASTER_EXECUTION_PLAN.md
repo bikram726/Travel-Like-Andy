@@ -163,3 +163,7 @@ Local execution reviewed. Production administrator role confirmed for www.travel
 - Local 13/16 (81.25%). Journal restored. Item 8 still needs native navigation. Items 10 and 12 need document approval and protected delivery.
 - GitHub 19/19 retained sources match 4bef861. Of the original 20 entries, 19 match and the second hub draft was intentionally retired. Staging the duplicate would conflict with task 11.
 - Published 9/16 and verified live 9/16 (56.25% each). No Squarespace writes. See [current report](FINAL_WEBSITE_RELEASE_REPORT.md) and [task states](ENGINEERING_PROGRESS.md).
+
+## Phase 4 review · 2026-12-20
+
+Contact and Groups v3 tested locally. Native Privacy text and publication pending. Preserve forwarding and Phase 3A layout.

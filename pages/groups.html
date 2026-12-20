@@ -55,7 +55,7 @@
 .tla-groups .tlgr-section { background:var(--white); padding:clamp(4rem,10vh,7.5rem) 1.5rem; }
 .tla-groups .tlgr-section-head { text-align:center; max-width:640px; margin:0 auto clamp(2.5rem,6vh,4rem); }
 .tla-groups .tlgr-section-head .tlgr-eyebrow { color:var(--gold-deep); display:block; margin:0 0 1rem; }
-.tla-groups .tlgr-section-head h2 { color:var(--midnight); }
+.tla-groups #priority-list > :is(h2,h3), .tla-groups .tlgr-section-head h2 { color:var(--midnight); }
 .tla-groups .tlgr-section-head h2 em { color:var(--gold-deep); }
 .tla-groups .tlgr-section-head p { color:var(--muted-on-light); margin-top:1.25rem; }
 .tla-groups .tlgr-photo-grid { max-width:1140px; margin:2.5rem auto 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.75rem; }
@@ -166,6 +166,7 @@
   .tla-groups .tlgr-btn { margin:0.35rem; }
 }
 
+.tla-groups .tlgr-hero {padding-top:max(clamp(4rem,9vh,7rem),calc(var(--tla-header-height,132px) + 24px))}
 .tla-groups :is(#priority-list,#withai) {scroll-margin-top:calc(var(--tla-header-height,84px) + 20px)}
 .tla-groups .tlgr-departure-head em {color:var(--gold-deep)}
 .tla-groups .tlgr-btn {max-width:95%;white-space:normal;cursor:pointer}
@@ -229,16 +230,17 @@
     </div>
   </section>
 
-  <section id="priority-list" class="tlgr-section">
+  <section id="priority-list" tabindex="-1" class="tlgr-section">
     <h2>Hosted departures</h2>
     <p>Andy travels each route and visits the hotels himself. Join the priority list to hear when new departures open. Tell Andy which region or season interests you.</p>
     <p><a href="#withai">WITHAI Thailand 14-day route</a></p>
     <h3>Join the priority list</h3>
-    <p>This request does not create a reservation, booking or travel contract. We use your details to respond to your inquiry. <a href="/privacy-policy">Read our Privacy Policy</a>.</p>
+    <p id="grp-privacy"><strong>Please omit passport, payment and medical details.</strong> This request does not create a reservation, booking or travel contract. We use your details to respond to your inquiry. <a href="/privacy-policy">Read our Privacy Policy</a>.</p>
     <p data-inquiry-fallback>To inquire without the online form, <a href="https://wa.me/14422348624">contact Andy on WhatsApp</a>.</p>
-            <form id="tla-group-priority-form" class="trip-form" method="post" style="display:none" novalidate>
+            <form id="tla-group-priority-form" aria-describedby="grp-privacy" class="trip-form" method="post" style="display:none" novalidate>
               <div hidden aria-hidden="true">
                 <label for="grp-hp">Leave empty</label>
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden aria-label="Leave unchecked">
                 <input id="grp-hp" name="company_url" type="text" tabindex="-1" autocomplete="off">
               </div>
               <div class="form-row-2">
@@ -260,9 +262,9 @@
             </form>
     <p><a href="#withai">Preview the Thailand journey</a></p>
   </section>
-  <section id="withai" class="tlgr-departure tlgr-reveal">
+  <section id="withai" tabindex="-1" class="tlgr-departure tlgr-reveal">
     <div class="tlgr-departure-head">
-      <span class="tlgr-eyebrow">Signature Thailand Journey &middot; Collecting interest</span>
+      <span class="tlgr-eyebrow">Proposed Thailand Journey &middot; Collecting interest</span>
       <h2>From Wisconsin to <em>Thailand.</em></h2>
       <p>Temples, private river sanctuaries, mountain estates, and quiet Andaman islands &mdash; fourteen days across four destinations. The proposed travel window is late October to early November.</p>
     </div>
@@ -440,6 +442,7 @@ else { document.addEventListener("DOMContentLoaded", tlgrInitReveal); }
   var focusables = [prevBtn, nextBtn, closeBtn];
   var current = -1;
   var lastTrigger = null;
+  var previousOverflow;
   function render(i){
     var shot = shots[i];
     var img = shot.querySelector('img');
@@ -457,6 +460,7 @@ else { document.addEventListener("DOMContentLoaded", tlgrInitReveal); }
     render(current);
     lb.classList.add('tlab-lb-open');
     lb.setAttribute('aria-hidden', 'false');
+    previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeBtn.focus();
     document.addEventListener('keydown', onKeydown);
@@ -464,7 +468,7 @@ else { document.addEventListener("DOMContentLoaded", tlgrInitReveal); }
   function close(){
     lb.classList.remove('tlab-lb-open');
     lb.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    document.body.style.overflow = previousOverflow;
     document.removeEventListener('keydown', onKeydown);
     if (lastTrigger) { lastTrigger.focus(); }
   }
@@ -544,6 +548,18 @@ else { document.addEventListener("DOMContentLoaded", tlgrInitReveal); }
   function deliverInquiry(payload, onSuccess, onFallback) {
     var endpoint = isLocalServer ? "/api/inquiry" : WEB3FORMS_Endpoint;
     var reqBody = Object.assign({}, payload);
+    var form = payload.form_kind === "group_priority" ? groupForm : tripForm;
+    var widget = payload.form_kind !== "advisor_access_request" && form.querySelector(".h-captcha, .cf-turnstile");
+    if (widget) {
+      var field = widget.classList.contains("h-captcha") ? "h-captcha-response" : "cf-turnstile-response";
+      var token = form.elements.namedItem(field);
+      if (!token || !token.value) {
+        form.querySelector('button[type="submit"]').disabled = false;
+        renderBanner(form === tripForm ? tripFeedback : groupFeedback, "Please complete the spam check.", "", true);
+        return;
+      }
+      reqBody[field] = token.value;
+    }
     if (!isLocalServer) {
       reqBody.access_key = WEB3FORMS_PUBLIC_KEY;
     }
@@ -724,7 +740,8 @@ else { document.addEventListener("DOMContentLoaded", tlgrInitReveal); }
       e.preventDefault();
       if (tripForm.querySelector('button[type="submit"]:disabled')) return;
       var hp = tripForm.elements.namedItem("company_url");
-      if (hp && hp.value) return;
+      var bot = tripForm.elements.namedItem("botcheck");
+      if ((hp && hp.value) || (bot && bot.checked)) return;
 
       ["name", "email", "destination", "message"].forEach(function (k) {
         var el = tripForm.elements.namedItem(k);
@@ -768,11 +785,14 @@ else { document.addEventListener("DOMContentLoaded", tlgrInitReveal); }
 
       var styleEl = tripForm.querySelector('input[name="accommodation_style"]:checked');
       var styleVal = styleEl ? styleEl.value : "Luxury";
+      var referral = tripForm.elements.namedItem("referred_by");
+      var referredBy = referral ? referral.value.trim().slice(0, 120) : "";
       var lines = [
         "Name: " + name,
         "Email: " + email,
         "Phone/WhatsApp: " + ((tripForm.elements.namedItem("phone").value || "").trim() || "Not provided"),
         "Destination(s): " + dest,
+        "Referred by: " + (referredBy || "Not provided"),
         "Dates / Flexibility: " + ((tripForm.elements.namedItem("dates").value || "").trim() || "Flexible"),
         "Travelers: " + ((tripForm.elements.namedItem("travelers").value || "").trim() || "Not specified"),
         "Travel Type: " + tripForm.elements.namedItem("travel_type").value,
@@ -798,6 +818,7 @@ else { document.addEventListener("DOMContentLoaded", tlgrInitReveal); }
           email: email,
           phone: (tripForm.elements.namedItem("phone").value || "").trim(),
           destination: dest,
+          referred_by: referredBy,
           dates: (tripForm.elements.namedItem("dates").value || "").trim(),
           travelers: (tripForm.elements.namedItem("travelers").value || "").trim(),
           travel_type: tripForm.elements.namedItem("travel_type").value,
@@ -875,7 +896,8 @@ else { document.addEventListener("DOMContentLoaded", tlgrInitReveal); }
       e.preventDefault();
       if (groupForm.querySelector('button[type="submit"]:disabled')) return;
       var hp = groupForm.elements.namedItem("company_url");
-      if (hp && hp.value) return;
+      var bot = groupForm.elements.namedItem("botcheck");
+      if ((hp && hp.value) || (bot && bot.checked)) return;
       var nameEl = groupForm.elements.namedItem("name");
       var emailEl = groupForm.elements.namedItem("email");
       var msgEl = groupForm.elements.namedItem("message");
