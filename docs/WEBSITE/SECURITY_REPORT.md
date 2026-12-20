@@ -39,3 +39,7 @@ Keep advisor portal sources and PDFs out of any website release commit. Keep pas
 ## Phase 4 review · 2026-12-20
 
 Verified the configured Web3Forms recipient. Owner confirms forwarding. Delivery untested. No account changes. Configured blocks and backups remain private.
+
+## Phase 4 published · 2026-12-20
+
+Collections, Contact and Groups use POST. Routing, spam controls and forwarding unchanged. No real inquiry sent or forwarding delivery verified. Backups remain local.

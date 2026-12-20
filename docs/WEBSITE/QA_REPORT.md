@@ -88,3 +88,7 @@ The 15 px desktop/tablet difference is the classic scrollbar: `scrollWidth` equa
 ## Phase 4 review · 2026-12-20
 
 All 14 interim Contact and Groups previews passed the project contrast, overflow and image checks in Chrome at 320, 390, 768, 1024, 1280, 1440 and 1920 px. Mobile menu checked at 390. Mocked submission tests passed.
+
+## Phase 4 published · 2026-12-20
+
+Checked all three live pages at 320, 390, 768, 1024, 1280, 1440 and 1920 px. No horizontal overflow. Settled Privacy heading clearance was 18 to 41 px. Contact and Groups each had one visible POST form and one legal footer. Mobile navigation, both Groups anchors and keyboard gallery checks passed. Outbound submissions were blocked.

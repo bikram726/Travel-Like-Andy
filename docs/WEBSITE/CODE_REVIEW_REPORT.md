@@ -69,3 +69,7 @@ The uncommitted redesign now has the approved homepage copy, anchor, navigation 
 ## Phase 4 review · 2026-12-20
 
 The v2 patch missed one embedded handler and two Groups headings rendered white on white. Synced the handler, scoped navy to priority headings and repeated the checks.
+
+## Phase 4 published · 2026-12-20
+
+Public HTML contains both configured v3 blocks verbatim after line ending normalization. Native Privacy retained all five link targets and eight section headings. The three approved passages matched.

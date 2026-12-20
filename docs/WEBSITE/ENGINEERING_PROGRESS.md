@@ -81,3 +81,7 @@ In progress. Production administrator role confirmed for www.travellikeandy.com.
 ## Phase 4 review · 2026-12-20
 
 Synced all embedded inquiry handlers, restored optional referral and improved Groups focus and scroll restoration.
+
+## Phase 4 published · 2026-12-20
+
+Published v3 to the existing Contact and Groups blocks and revised native Privacy text. Kept the original page structure and routing.

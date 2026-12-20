@@ -167,3 +167,7 @@ Local execution reviewed. Production administrator role confirmed for www.travel
 ## Phase 4 review · 2026-12-20
 
 Contact and Groups v3 tested locally. Native Privacy text and publication pending. Preserve forwarding and Phase 3A layout.
+
+## Phase 4 published · 2026-12-20
+
+Verified live for Phase 4 v3 — interim Contact, Groups and the coordinated native Privacy Policy update. Advisor activation and final Contact remain separate.

@@ -95,3 +95,7 @@ The uncommitted page sources now use the approved homepage headline/supporting c
 ## Phase 4 review · 2026-12-20
 
 Phase 4 passed local preview tests. No publication. Advisor resources, Stay Edit destinations, Eastin Tan, Travel Book and destinations still returned 404. Keep restricted material private.
+
+## Phase 4 published · 2026-12-20
+
+Phase 4 v3 published and verified on all three public pages at seven widths. Source baseline efaad07. Evidence in the local Downloads archive Travel-Like-Andy-Phase-4-v3-Live-2026-12-20.zip. Delivery to the inbox remains untested.

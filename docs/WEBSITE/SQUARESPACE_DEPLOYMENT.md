@@ -70,3 +70,7 @@ The public homepage backup and pre-release screenshots are in `docs/WEBSITE/evid
 ## Phase 4 review · 2026-12-20
 
 Use private v3 interim Contact and Groups blocks. Confirm policy wording and effective date and take fresh editor backups before activation. Repository templates have empty routing and future advisor content.
+
+## Phase 4 published · 2026-12-20
+
+Published private v3 interim Contact at /contact and Groups at /corporate after updating /privacy-policy in the classic text block. The effective date is December 20, 2026. Rollback HTML is under %LOCALAPPDATA%/TravelLikeAndy/phase4-20261220. Keep configured files private.
