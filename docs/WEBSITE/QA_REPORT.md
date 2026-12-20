@@ -1,5 +1,9 @@
 # Website QA Report
 
+## Phase 3A · Verified live
+
+Signed-out Chrome showed title clearance of 41, 41, 25, 23, 22, 21 and 18 px respectively at 320, 390, 768, 1024, 1280, 1440 and 1920 px after publication. The effective date was visible, the block centered, and overflow zero at all widths. Keyboard focus moved between links and scrolling passed. Text and links matched the before capture, including eight section headings. Rechecked one matching footer and absence of unintended style injection on Home, About, Groups, Collections and Contact. Collections retained POST and its fallback. Local evidence is in Downloads/Travel-Like-Andy-Phase-3A-Live.zip.
+
 ## 19 December 2026 · Phase 1 publication update
 
 A fresh audit matched the original Collections block against the supplied rollback before the extension saved the patch. The replacement then matched the reviewed candidate after DOM normalization. Live desktop, tablet and phone checks passed with JavaScript on and off. The Contact fallback appeared only with scripts off. The published HTML passed a separate isolated rejection, duplicate, retry and success test. No real inquiry was sent. The reported Brave chunk error did not recur during the clean Chrome check.

@@ -1,5 +1,9 @@
 # Website Security Report
 
+## Phase 3A · Verified live
+
+Phase 3A changed only the page-specific heading style. No provider setting, privacy language or form handling changed. Public Collections still declares POST with the Contact fallback.
+
 ## 19 December 2026 · Phase 1 publication update
 
 The Collections GET fallback described below was corrected in production. The public priority form now declares POST, starts hidden and shows a Contact link when scripts are disabled. Fresh signed-out checks and offline submission tests passed. No live delivery attempt. Retain this patch as the new rollback baseline until the Groups migration is verified.

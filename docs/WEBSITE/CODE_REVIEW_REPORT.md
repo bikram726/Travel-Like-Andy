@@ -1,5 +1,9 @@
 # Website Code Review Report
 
+## Phase 3A · Verified live
+
+Verified the single rule from ec74272 against Privacy-3A-Page-Header.html and confirmed its selector matches the native Privacy Policy body ID. The page header field was empty. Exactly one scoped rule was present on the live page after saving.
+
 ## 19 December 2026 · Phase 1 publication update
 
 Matched the public Collections replacement to the checked ZIP and confirmed the remaining six backed-up page sources matched the preflight captures after normalization. The new CSS targets only the existing native Privacy Policy page and heading. The registered page ID and measured header variable were verified in the public layout.

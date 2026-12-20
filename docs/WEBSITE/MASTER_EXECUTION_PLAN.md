@@ -1,5 +1,9 @@
 # Travel Like Andy website execution plan
 
+## Phase 3A · Verified live
+
+Phases 1, 2 and 3A are Verified live. The Collections signup, shared footer and native Privacy Policy heading layout are complete. The remaining policy wording and Phase 4 forms are pending separate approval.
+
 ## 19 December 2026 · Phase 1 publication update
 
 Task 04 is now Verified live for the existing Collections form fallback. Provider delivery is still unverified. The native Privacy Policy heading fix is Tested locally and awaits installation. No other rollout status changed. The next stage is footer, privacy and interim Contact before Groups.

@@ -1,5 +1,9 @@
 # Website Engineering Progress
 
+## Phase 3A · Verified live
+
+Published and verified the Privacy Policy heading correction through the signed-in Squarespace editor. Phase 4 remains unpublished. Next compare interim Contact and Groups against fresh editor copies and coordinate policy wording before enabling the new forms.
+
 ## 19 December 2026 · Phase 1 publication update
 
 Published and Verified live for the Collections-only signup patch through the parallel browser extension. Rechecked all configured forms with intercepted delivery. Tested locally for the native policy heading fix. Keep other changes pending the decision on deployment scope. Earlier status entries below predate the live patch.

@@ -1,5 +1,9 @@
 # Squarespace 7.1 Deployment
 
+## Phase 3A · Verified live
+
+The earlier proposed global CSS append is superseded. The tested rule from ec74272 is installed only under Privacy Policy → Page Settings → Advanced → Page Header Code Injection. Do not duplicate it in sitewide CSS. For rollback remove only that style block, preserving any later additions. The previous injection was empty. Native layout was unchanged.
+
 ## 19 December 2026 · Phase 1 publication update
 
 Step 4's Collections-only patch is already verified live. Do not reapply it. Capture the patched editor source before a later hub replacement. For the privacy layout change append only the final scoped Privacy Policy rule in pages/global-custom-css.css to the current native CSS after comparison and approval. Keep the native policy text unchanged pending wording confirmation. The original deployment ZIP is unchanged.

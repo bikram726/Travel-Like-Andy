@@ -1,5 +1,9 @@
 # Travel Like Andy Website Release Report
 
+## Phase 3A · Verified live
+
+**Published and verified** the [Privacy Policy](https://www.travellikeandy.com/privacy-policy) spacing fix. Phases 1 and 2 remain verified. No policy copy, date, navigation, global CSS or other page changed in Phase 3A. Contact and Groups remain pending. See [QA evidence](QA_REPORT.md).
+
 ## 19 December 2026 · Phase 1 publication update
 
 **Verified live** on [Collections](https://www.travellikeandy.com/collections#fq). The parallel browser extension published the priority form correction. A fresh signed-out fetch matched the reviewed patch after HTML and whitespace normalization. Six browser checks passed at 390, 768 and 1440 px with scripts enabled and disabled. The remaining deployment has not been published. The signup correction protects an existing feature, so the feature counts remain 13/16 local and 9/16 live. The previous report below describes the pre-publication state.
