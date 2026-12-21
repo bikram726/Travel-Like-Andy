@@ -73,3 +73,7 @@ The v2 patch missed one embedded handler and two Groups headings rendered white 
 ## Phase 4 published · 2026-12-20
 
 Public HTML contains both configured v3 blocks verbatim after line ending normalization. Native Privacy retained all five link targets and eight section headings. The three approved passages matched.
+
+## Phase 5 published · 2026-12-20
+
+All five live blocks matched verified files after line ending normalization. Used collections-before-advisor. Home links to /collections and About omits the broken Travel Book link.

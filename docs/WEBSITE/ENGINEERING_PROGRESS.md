@@ -85,3 +85,7 @@ Synced all embedded inquiry handlers, restored optional referral and improved Gr
 ## Phase 4 published · 2026-12-20
 
 Published v3 to the existing Contact and Groups blocks and revised native Privacy text. Kept the original page structure and routing.
+
+## Phase 5 published · 2026-12-20
+
+Published two new Not Linked pages using a saved Home section and replaced their placeholder blocks before saving. Updated Collections, Home and About.

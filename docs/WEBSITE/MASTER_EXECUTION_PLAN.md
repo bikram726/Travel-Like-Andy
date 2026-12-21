@@ -171,3 +171,7 @@ Contact and Groups v3 tested locally. Native Privacy text and publication pendin
 ## Phase 4 published · 2026-12-20
 
 Verified live for Phase 4 v3 — interim Contact, Groups and the coordinated native Privacy Policy update. Advisor activation and final Contact remain separate.
+
+## Phase 5 published · 2026-12-20
+
+Verified live for Phase 5. Hosted priority signup uses /corporate#priority-list. Advisor request and Travel Book remain separate.

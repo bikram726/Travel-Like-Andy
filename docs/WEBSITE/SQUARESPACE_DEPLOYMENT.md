@@ -74,3 +74,7 @@ Use private v3 interim Contact and Groups blocks. Confirm policy wording and eff
 ## Phase 4 published · 2026-12-20
 
 Published private v3 interim Contact at /contact and Groups at /corporate after updating /privacy-policy in the classic text block. The effective date is December 20, 2026. Rollback HTML is under %LOCALAPPDATA%/TravelLikeAndy/phase4-20261220. Keep configured files private.
+
+## Phase 5 published · 2026-12-20
+
+Backups under %LOCALAPPDATA%/TravelLikeAndy/phase5-20261220 (.before.html is Home). New pages /stay-edit-eastin-tan and /stay-edit-destinations. Original page and menu titles were Collections. Disabled the empty FQ page and added /fabulous-quotient -> https://www.travellikeandy.com/collections#fq 301. Preserved /leisure -> /bespoke 301.

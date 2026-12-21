@@ -92,3 +92,7 @@ All 14 interim Contact and Groups previews passed the project contrast, overflow
 ## Phase 4 published · 2026-12-20
 
 Checked all three live pages at 320, 390, 768, 1024, 1280, 1440 and 1920 px. No horizontal overflow. Settled Privacy heading clearance was 18 to 41 px. Contact and Groups each had one visible POST form and one legal footer. Mobile navigation, both Groups anchors and keyboard gallery checks passed. Outbound submissions were blocked.
+
+## Phase 5 published · 2026-12-20
+
+Verified five live routes at 320, 390, 768, 1024, 1280, 1440 and 1920 px. One H1 and legal footer each, no horizontal overflow, images loaded. At 390 and 1440 the FQ redirect cleared the header, filters returned 1, 3 and 4 cards and film playback started by keyboard. Mobile navigation opened.

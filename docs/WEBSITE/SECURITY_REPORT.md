@@ -43,3 +43,7 @@ Verified the configured Web3Forms recipient. Owner confirms forwarding. Delivery
 ## Phase 4 published · 2026-12-20
 
 Collections, Contact and Groups use POST. Routing, spam controls and forwarding unchanged. No real inquiry sent or forwarding delivery verified. Backups remain local.
+
+## Phase 5 published · 2026-12-20
+
+No advisor material published, provider changes or inquiries sent. The FQ redirect uses explicit HTTPS.

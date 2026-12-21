@@ -99,3 +99,7 @@ Phase 4 passed local preview tests. No publication. Advisor resources, Stay Edit
 ## Phase 4 published · 2026-12-20
 
 Phase 4 v3 published and verified on all three public pages at seven widths. Source baseline efaad07. Evidence in the local Downloads archive Travel-Like-Andy-Phase-4-v3-Live-2026-12-20.zip. Delivery to the inbox remains untested.
+
+## Phase 5 published · 2026-12-20
+
+All five pages published and verified. Navigation uses Andy’s Stay Edits at /collections. Evidence in Downloads/Travel-Like-Andy-Phase-5-Live.zip.
