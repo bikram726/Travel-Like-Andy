@@ -89,3 +89,17 @@ Published v3 to the existing Contact and Groups blocks and revised native Privac
 ## Phase 5 published · 2026-12-20
 
 Published two new Not Linked pages using a saved Home section and replaced their placeholder blocks before saving. Updated Collections, Home and About.
+## Phase 6 preparation · 2026-12-20
+
+Owner-reported baseline: 83% of the original 12 deployment tasks; 10 completed, 2 remaining; five approved phases published; eight pages published or updated; 56/56 Phase 4–5 responsive checks passed. The owner report explicitly leaves actual email delivery, physical-device testing, and full-site QA unverified.
+
+Branch `feature/phase6-advisor-request` starts from repository commit `184f449be3496dcecdee64e2c2ee8987174e8c41`, the recorded Phase 5 Stay Edits/FQ release. It does not merge the earlier homepage FQ/studio-credit draft branch.
+
+- Refactored the public advisor request page to use a dedicated form handler rather than carrying unrelated trip, group-priority, and Travel Book handlers.
+- Preserved the single canonical request route `/advisor-resources`; clarified the existing advisor CTAs on Contact and Stay Edits to point to that route.
+- Kept the Web3Forms key blank in Git. The existing approved routing must be restored only in the private Squarespace deployment copy; do not overwrite it with the blank repository version.
+- Added regression tests and a Phase 6 release/security checklist.
+- No Squarespace edits, page creation, publication, real form submissions, or email tests were performed.
+- `/advisor-portal`, advisor-only content, and PDFs remain excluded. Native page and file authorization have not been demonstrated.
+
+**Phase 6 status: implementation candidate prepared; publication and operational delivery are not verified.**
